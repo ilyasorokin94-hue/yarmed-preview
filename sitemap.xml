@@ -113,7 +113,6 @@
   <url><loc>https://yarmed.com/catalog/3d-i-2d-rentgen-apparaty/genoray/</loc></url>
   <url><loc>https://yarmed.com/catalog/ortopantomograf-/genoray/</loc></url>
   <url><loc>https://yarmed.com/catalog/ortopantomograf-/pointnix/</loc></url>
-  <url><loc>https://yarmed.com/catalog/nastennye-i-mobilnye-rentgeny/durr-dental/</loc></url>
   <url><loc>https://yarmed.com/catalog/nastennye-i-mobilnye-rentgeny/carestream-dental/</loc></url>
   <url><loc>https://yarmed.com/catalog/nastennye-i-mobilnye-rentgeny/genoray/</loc></url>
   <url><loc>https://yarmed.com/catalog/radioviziografy-i-skanery-fosfornykh-plastin/vatech/</loc></url>
@@ -138,6 +137,7 @@
   <url><loc>https://yarmed.com/catalog/mikromotory-i-perekhodniki/kavo/</loc></url>
   <url><loc>https://yarmed.com/catalog/mikromotory-i-perekhodniki/nsk/</loc></url>
   <url><loc>https://yarmed.com/catalog/mikromotory-i-perekhodniki/w-h/</loc></url>
+  <url><loc>https://yarmed.com/catalog/mikromotory-i-perekhodniki/medtorg-plus/</loc></url>
   <url><loc>https://yarmed.com/catalog/apparaty-dlya-chistki-smazki-nakonechnikov/kavo/</loc></url>
   <url><loc>https://yarmed.com/catalog/apparaty-dlya-chistki-smazki-nakonechnikov/w-h/</loc></url>
   <url><loc>https://yarmed.com/catalog/apparaty-air-flow/kavo/</loc></url>
@@ -180,18 +180,22 @@
   <url><loc>https://yarmed.com/catalog/apekslokatory/geosoft/</loc></url>
   <url><loc>https://yarmed.com/catalog/apekslokatory/dte/</loc></url>
   <url><loc>https://yarmed.com/catalog/polimerizatsionnye-lampy/eighteeth/</loc></url>
+  <url><loc>https://yarmed.com/catalog/polimerizatsionnye-lampy/medtorg-plus/</loc></url>
   <url><loc>https://yarmed.com/catalog/skalery/eighteeth/</loc></url>
+  <url><loc>https://yarmed.com/catalog/skalery/dte/</loc></url>
   <url><loc>https://yarmed.com/catalog/apparaty-dlya-obturatsii/coxo/</loc></url>
   <url><loc>https://yarmed.com/catalog/apparaty-dlya-obturatsii/geosoft/</loc></url>
   <url><loc>https://yarmed.com/catalog/stulya/mercury/</loc></url>
   <url><loc>https://yarmed.com/catalog/stulya/medergo/</loc></url>
+  <url><loc>https://yarmed.com/catalog/ultrazvukovye-moyki/romax/</loc></url>
+  <url><loc>https://yarmed.com/catalog/ultrazvukovye-moyki/ferroplast/</loc></url>
   <url><loc>https://yarmed.com/catalog/narkoznye-apparaty/mindray/</loc></url>
   <url><loc>https://yarmed.com/catalog/narkoznye-apparaty/drager/</loc></url>
   <url><loc>https://yarmed.com/catalog/narkoznye-apparaty/ge-healthcare/</loc></url>
   <url><loc>https://yarmed.com/catalog/lazernaya-khirurgiya/a-r-c-laser/</loc></url>
   <url><loc>https://yarmed.com/catalog/irrigatsiya-i-diagnostika/geosoft/</loc></url>
   <url><loc>https://yarmed.com/catalog/irrigatsiya-i-diagnostika/goffshtein/</loc></url>
-  <url><loc>https://yarmed.com/catalog/ultrazvukovye-moyki/ferroplast/</loc></url>
+  <url><loc>https://yarmed.com/catalog/laboratornoe-oborudovanie/greenmed/</loc></url>
   <url><loc>https://yarmed.com/catalog/gigiena-polosti-rta/revyline/</loc></url>
   <url><loc>https://yarmed.com/catalog/gigiena-polosti-rta/marvis/</loc></url>
   <url><loc>https://yarmed.com/catalog/gigiena-polosti-rta/white-secret/</loc></url>
@@ -200,6 +204,9 @@
   <url><loc>https://yarmed.com/catalog/endoskopicheskoe-oborudovanie/allgaier/</loc></url>
   <url><loc>https://yarmed.com/catalog/ultrazvukovye-sistemy/philips/</loc></url>
   <url><loc>https://yarmed.com/catalog/ultrazvukovye-sistemy/ge-healthcare/</loc></url>
+  <url><loc>https://yarmed.com/catalog/bakteritsidnye-retsirkulyatory/spds/</loc></url>
+  <url><loc>https://yarmed.com/catalog/bakteritsidnye-retsirkulyatory/armed/</loc></url>
+  <url><loc>https://yarmed.com/catalog/stomatologicheskie-lazery/medency/</loc></url>
   <url><loc>https://yarmed.com/catalog/avtomaticheskie-naruzhnye-defibrillyatory/schiller/</loc></url>
   <url><loc>https://yarmed.com/catalog/monitory-patsienta/drager/</loc></url>
   <url><loc>https://yarmed.com/catalog/monitory-patsienta/philips/</loc></url>
@@ -224,6 +231,7 @@
   <url><loc>https://yarmed.com/catalog/avtoklavy/avtoklav-stern-weber-sw-17-plus/</loc></url>
   <url><loc>https://yarmed.com/catalog/avtoklavy/avtoklav-stern-weber-sw-28-plus/</loc></url>
   <url><loc>https://yarmed.com/catalog/avtoklavy/avtoklav-stern-weber-sw-22-plus/</loc></url>
+  <url><loc>https://yarmed.com/catalog/avtoklavy/avtoklav-stern-weber-sw-28/</loc></url>
   <url><loc>https://yarmed.com/catalog/avtoklavy/avtoklav-stern-weber-sw-22/</loc></url>
   <url><loc>https://yarmed.com/catalog/3d-i-2d-rentgen-apparaty/tomograf-dentalnyy-hyperion-x9-pro-160-180-mm-myray-cefla-s-c/</loc></url>
   <url><loc>https://yarmed.com/catalog/3d-i-2d-rentgen-apparaty/myray-hyperion-x5-2d-plus3d/</loc></url>
@@ -324,6 +332,7 @@
   <url><loc>https://yarmed.com/catalog/ponizhayushchie-nakonechniki/nsk-ti-max-x-dsg20l/</loc></url>
   <url><loc>https://yarmed.com/catalog/ponizhayushchie-nakonechniki/nsk-sga-e2s/</loc></url>
   <url><loc>https://yarmed.com/catalog/ponizhayushchie-nakonechniki/nsk-sga-es/</loc></url>
+  <url><loc>https://yarmed.com/catalog/turbinnye-nakonechniki/nsk-ti-max-x65l-nakonechnik-pryamoy-1-1-s-podsvetkoy/</loc></url>
   <url><loc>https://yarmed.com/catalog/endomotory/endomotor-nsk-endo-mate-at/</loc></url>
   <url><loc>https://yarmed.com/catalog/endomotory/besprovodnoy-endomotor-nsk-endo-mate-tc2-s-golovkoy-mp-f16r/</loc></url>
   <url><loc>https://yarmed.com/catalog/endomotory/besprovodnoy-endomotor-nsk-endo-mate-tc2-mpa-s-golovkoy-mpa-f16r/</loc></url>
@@ -353,10 +362,9 @@
   <url><loc>https://yarmed.com/catalog/turbinnye-nakonechniki/turbinnyy-nakonechnik-nsk-s-max-m500-s-minigolovkoy/</loc></url>
   <url><loc>https://yarmed.com/catalog/pryamye-nakonechniki/nsk-ex-6bm/</loc></url>
   <url><loc>https://yarmed.com/catalog/turbinnye-nakonechniki/turbinnyy-nakonechnik-nsk-pana-max-su-m4/</loc></url>
+  <url><loc>https://yarmed.com/catalog/turbinnye-nakonechniki/turbinnyy-nakonechnik-pana-max-plus-qd-mu-nsk/</loc></url>
   <url><loc>https://yarmed.com/catalog/turbinnye-nakonechniki/turbinnyy-nakonechnik-nsk-pana-max-tu-m4/</loc></url>
   <url><loc>https://yarmed.com/catalog/turbinnye-nakonechniki/turbinnyy-nakonechnik-nsk-ti-max-x500l-s-minigolovkoy/</loc></url>
-  <url><loc>https://yarmed.com/catalog/nastennye-i-mobilnye-rentgeny/durr-dental-fona-xdg/</loc></url>
-  <url><loc>https://yarmed.com/catalog/nastennye-i-mobilnye-rentgeny/durr-dental-fona-x70/</loc></url>
   <url><loc>https://yarmed.com/catalog/kompressory_/durr-dental-tornado-2-3/</loc></url>
   <url><loc>https://yarmed.com/catalog/kompressory_/durr-dental-quattro-tandem/</loc></url>
   <url><loc>https://yarmed.com/catalog/kompressory_/durr-dental-quattro/</loc></url>
@@ -454,6 +462,7 @@
   <url><loc>https://yarmed.com/catalog/aspiratsionnoe-oborudovanie/aspiratsionnyy-stomatologicheskiy-motor-uni-jet-75-2v-dlya-sukhoy-aspi/</loc></url>
   <url><loc>https://yarmed.com/catalog/aspiratsionnoe-oborudovanie/aspirator-stomatologicheskiy-uni-jet-75-v-kozhukhe-cattani/</loc></url>
   <url><loc>https://yarmed.com/catalog/avtoklavy/avtoklav-euronda-e9-med/</loc></url>
+  <url><loc>https://yarmed.com/catalog/avtoklavy/avtoklav-euronda-e9-next-24-l/</loc></url>
   <url><loc>https://yarmed.com/catalog/avtoklavy/avtoklav-euronda-e9-med-18-l/</loc></url>
   <url><loc>https://yarmed.com/catalog/upakovochnye-mashiny/ustroystvo-dlya-zapechatyvaniya-paketov-euronda-200-240-shu/</loc></url>
   <url><loc>https://yarmed.com/catalog/avtoklavy/euronda-e9-recorder-24/</loc></url>
@@ -462,10 +471,8 @@
   <url><loc>https://yarmed.com/catalog/avtoklavy/euronda-e9-med-18/</loc></url>
   <url><loc>https://yarmed.com/catalog/avtoklavy/avtoklav-euronda-klassa-b-e10/</loc></url>
   <url><loc>https://yarmed.com/catalog/avtoklavy/avtoklav-euronda-klassa-b-e8/</loc></url>
-  <url><loc>https://yarmed.com/catalog/avtoklavy/avtoklav-euronda-e9-next-24-l-mocom/</loc></url>
   <url><loc>https://yarmed.com/catalog/avtoklavy/avtoklav-mocom-futura-28/</loc></url>
   <url><loc>https://yarmed.com/catalog/avtoklavy/avtoklav-mocom-futura-22/</loc></url>
-  <url><loc>https://yarmed.com/catalog/avtoklavy/avtoklav-stern-weber-sw-28-mocom/</loc></url>
   <url><loc>https://yarmed.com/catalog/avtoklavy/avtoklav-mocom-futura-17/</loc></url>
   <url><loc>https://yarmed.com/catalog/avtoklavy/avtoklav-mocom-classic-17/</loc></url>
   <url><loc>https://yarmed.com/catalog/avtoklavy/avtoklav-mocom-classic-28/</loc></url>
@@ -475,6 +482,7 @@
   <url><loc>https://yarmed.com/catalog/binokulyarnye-lupy/zeiss-eyemag-smart/</loc></url>
   <url><loc>https://yarmed.com/catalog/stomatologicheskie-mikroskopy/mikroskop-extaro-300-zeiss/</loc></url>
   <url><loc>https://yarmed.com/catalog/nalobnye-osvetiteli/zumax-slh-c-osvetitelem-hl8200/</loc></url>
+  <url><loc>https://yarmed.com/catalog/binokulyarnye-lupy/zumax-sle/</loc></url>
   <url><loc>https://yarmed.com/catalog/stomatologicheskie-mikroskopy/stomatologicheskie-mikroskopy-oms-2380-zumax/</loc></url>
   <url><loc>https://yarmed.com/catalog/stomatologicheskie-mikroskopy/stomatologicheskie-mikroskopy-oms-2350-zumax/</loc></url>
   <url><loc>https://yarmed.com/catalog/binokulyarnye-lupy/zumax-slt-kepler/</loc></url>
@@ -537,6 +545,7 @@
   <url><loc>https://yarmed.com/catalog/skalery/nakonechnik-dlya-skalera-ultramint-handpiece-eighteeth/</loc></url>
   <url><loc>https://yarmed.com/catalog/kofferdam/fotogenichnyy-kofferdam-nic-tone-eighteeth/</loc></url>
   <url><loc>https://yarmed.com/catalog/apekslokatory/eighteeth-e-pex-pro/</loc></url>
+  <url><loc>https://yarmed.com/catalog/polimerizatsionnye-lampy/eighteeth-curing-pen/</loc></url>
   <url><loc>https://yarmed.com/catalog/polimerizatsionnye-lampy/eighteeth-curingpen-e/</loc></url>
   <url><loc>https://yarmed.com/catalog/uglovye-nakonechniki/uglovoy-nakonechnik-coxo/</loc></url>
   <url><loc>https://yarmed.com/catalog/fiziodispensery/fiziodispenser-coxo/</loc></url>
@@ -592,6 +601,8 @@
   <url><loc>https://yarmed.com/catalog/stulya/stul-vracha-mercury-black/</loc></url>
   <url><loc>https://yarmed.com/catalog/stulya/stul-vracha-mercury/</loc></url>
   <url><loc>https://yarmed.com/catalog/stulya/stul-vracha-mercury-taburet-black/</loc></url>
+  <url><loc>https://yarmed.com/catalog/stulya/stul-assistenta-s-abdominalnym-uporom-v-myagkoy-obivke-mercury/</loc></url>
+  <url><loc>https://yarmed.com/catalog/stulya/stul-assistenta-s-abdominalnym-uporom-mercury/</loc></url>
   <url><loc>https://yarmed.com/catalog/stulya/stul-vracha-mercury-taburet/</loc></url>
   <url><loc>https://yarmed.com/catalog/stomatologicheskie-ustanovki/mercury-m10-detskaya/</loc></url>
   <url><loc>https://yarmed.com/catalog/stomatologicheskie-ustanovki/mercury-550-mobilnaya-rabochaya-stantsiya/</loc></url>
@@ -685,7 +696,11 @@
   <url><loc>https://yarmed.com/catalog/avtoklavy/avtoklav-romax-ys-18l-s-printerom/</loc></url>
   <url><loc>https://yarmed.com/catalog/avtoklavy/avtoklav-romax-ys-22l/</loc></url>
   <url><loc>https://yarmed.com/catalog/upakovochnye-mashiny/ustroystvo-termozapaivayushchee-romax-f300a/</loc></url>
+  <url><loc>https://yarmed.com/catalog/ultrazvukovye-moyki/ultrazvukovaya-moyka-uc-sm2021-3-2-l-belaya-romax/</loc></url>
+  <url><loc>https://yarmed.com/catalog/ultrazvukovye-moyki/ultrazvukovaya-moyka-uc-sm2021-3-2-l-chernaya-romax/</loc></url>
   <url><loc>https://yarmed.com/catalog/distillyatory/distillyator-romax-z500/</loc></url>
+  <url><loc>https://yarmed.com/catalog/ultrazvukovye-moyki/ultrazvukovaya-moyka-uc-sm2020-2-l-belaya-romax/</loc></url>
+  <url><loc>https://yarmed.com/catalog/ultrazvukovye-moyki/ultrazvukovaya-moyka-uc-sm2020-2-l-chernaya-romax/</loc></url>
   <url><loc>https://yarmed.com/catalog/apparaty-dlya-chistki-smazki-nakonechnikov/ustroystvo-dlya-smazki-nakonechnikov-romax-lub-900b/</loc></url>
   <url><loc>https://yarmed.com/catalog/upakovochnye-mashiny/ustroystvo-termozapaivayushchee-romax-f300/</loc></url>
   <url><loc>https://yarmed.com/catalog/stomatologicheskie-ustanovki/ajax-aj-18/</loc></url>
@@ -712,15 +727,14 @@
   <url><loc>https://yarmed.com/catalog/narkoznye-apparaty/apparat-dlya-sedatsii-zakisyu-azota-superstar-s8800b/</loc></url>
   <url><loc>https://yarmed.com/catalog/introoralnye-skanery/alliedstar-as-100-pictures/</loc></url>
   <url><loc>https://yarmed.com/catalog/fiziodispensery/apparat-khirurgicheskiy-ultrazvukovoy-surgery-x-led-s-funktsionalnoy-p/</loc></url>
-  <url><loc>https://yarmed.com/catalog/mashina-moyushche-dezinfitsiruyushchaya/mashina-moyushche-dezinfitsiruyushchaya/</loc></url>
+  <url><loc>https://yarmed.com/catalog/mashina-moyushche-dezinfitsiruyushchaya/mashina-moyushche-dezinfitsiruyushchaya-spds/</loc></url>
   <url><loc>https://yarmed.com/catalog/3d-printery/piocreat-pionext-ultra-3d-printer-stomatologicheskiy/</loc></url>
   <url><loc>https://yarmed.com/catalog/fiziodispensery/apparat-khirurgicheskiy-ultrazvukovoy-ultrasurgery-ds-ii-led-s-pedalyu/</loc></url>
   <url><loc>https://yarmed.com/catalog/3d-printery/3d-printer-stomatologicheskiy-piocreat-pionext-mini/</loc></url>
-  <url><loc>https://yarmed.com/catalog/binokulyarnye-lupy/ttl-vision-x-3-0/</loc></url>
+  <url><loc>https://yarmed.com/catalog/binokulyarnye-lupy/nk-vision-ttl-vision-x-3-0/</loc></url>
   <url><loc>https://yarmed.com/catalog/stulya/prestizh-medergo-773/</loc></url>
   <url><loc>https://yarmed.com/catalog/binokulyarnye-lupy/i-c-lercher-ttl-xc-view-2-8/</loc></url>
   <url><loc>https://yarmed.com/catalog/binokulyarnye-lupy/i-c-lercher-ttl-mc-view-2-8/</loc></url>
-  <url><loc>https://yarmed.com/catalog/binokulyarnye-lupy/sle/</loc></url>
   <url><loc>https://yarmed.com/catalog/lazernaya-khirurgiya/a-r-c-laser-chirolas-wolf-i-fox-khirurgicheskie-lazery-980-nm/</loc></url>
   <url><loc>https://yarmed.com/catalog/binokulyarnye-lupy/i-c-lercher-ttl-tc-view-2-5/</loc></url>
   <url><loc>https://yarmed.com/catalog/binokulyarnye-lupy/amtech-ttl5/</loc></url>
@@ -728,35 +742,28 @@
   <url><loc>https://yarmed.com/catalog/irrigatsiya-i-diagnostika/mnogofunktsionalnyy-apparat-estus-multi-plus-geosoft/</loc></url>
   <url><loc>https://yarmed.com/catalog/endomotory/endomotor-saeshin-e-cube-endo-s-golovkoy-acl-b-42ep-16-1/</loc></url>
   <url><loc>https://yarmed.com/catalog/binokulyarnye-lupy/amtech-ttl3/</loc></url>
-  <url><loc>https://yarmed.com/catalog/kozhukhi/kozhukh-dlya-kompressora-razbornyy-s-dvumya-dvertsami-kk-4/</loc></url>
+  <url><loc>https://yarmed.com/catalog/kozhukhi/kozhukh-dlya-kompressora-razbornyy-s-dvumya-dvertsami-kk-4-vzmo/</loc></url>
   <url><loc>https://yarmed.com/catalog/zubotekhnicheskie-mikromotory/saeshin-forte-400/</loc></url>
   <url><loc>https://yarmed.com/catalog/stulya/stul-s-abdominalnym-uporom-medergo-802/</loc></url>
   <url><loc>https://yarmed.com/catalog/binokulyarnye-lupy/amtech-ttl1/</loc></url>
   <url><loc>https://yarmed.com/catalog/povyshayushchie-nakonechniki/hakori-s1-5l-povyshayushchiy-nakonechnik-s-fibrooptikoy/</loc></url>
-  <url><loc>https://yarmed.com/catalog/kozhukhi/kozhukh-dlya-kompressora-razbornyy-s-dvertsey-kk-3/</loc></url>
+  <url><loc>https://yarmed.com/catalog/kozhukhi/kozhukh-dlya-kompressora-razbornyy-s-dvertsey-kk-3-vzmo/</loc></url>
   <url><loc>https://yarmed.com/catalog/opredelenie-tsveta/koungsun-e220-apparat-dlya-opredeleniya-tsveta/</loc></url>
   <url><loc>https://yarmed.com/catalog/nalobnye-osvetiteli/eschenbach-maxdetail-plus-osvetitel-headlight-led/</loc></url>
   <url><loc>https://yarmed.com/catalog/fiziodispensery/hakori-ai-x-dsg20led-ponizhayushchiy-khirurgicheskiy-nakonechnik-s-gen/</loc></url>
   <url><loc>https://yarmed.com/catalog/laboratornoe-oborudovanie/voskotopka-renfert-hotty-led-c-indikatsiey-zadannoy-i-fakticheskoy-tem/</loc></url>
-  <url><loc>https://yarmed.com/catalog/kozhukhi/kozhukh-dlya-kompressora-s-dvertsey-kk-2/</loc></url>
-  <url><loc>https://yarmed.com/catalog/kozhukhi/kozhukh-dlya-kompressora-s-ventilyatorom-kk-1/</loc></url>
-  <url><loc>https://yarmed.com/catalog/stulya/podlokotniki-stula-dlya-mikroskopa/</loc></url>
+  <url><loc>https://yarmed.com/catalog/kozhukhi/kozhukh-dlya-kompressora-s-dvertsey-kk-2-vzmo/</loc></url>
+  <url><loc>https://yarmed.com/catalog/kozhukhi/kozhukh-dlya-kompressora-s-ventilyatorom-kk-1-vzmo/</loc></url>
+  <url><loc>https://yarmed.com/catalog/stulya/podlokotniki-stula-dlya-mikroskopa-vzmo/</loc></url>
   <url><loc>https://yarmed.com/catalog/turbinnye-nakonechniki/hakori-a9-kl-vysokoskorostnoy-nakonechnik-pod-bystrosem-kavo-s-fibroop/</loc></url>
   <url><loc>https://yarmed.com/catalog/turbinnye-nakonechniki/hakori-a8-kl-vysokoskorostnoy-nakonechnik-pod-bystrosem-kavo-s-fibroop/</loc></url>
   <url><loc>https://yarmed.com/catalog/3d-printery/piocreat-pionext-cd-x3-ultrazvukovaya-moyka/</loc></url>
-  <url><loc>https://yarmed.com/catalog/stulya/stul-sedlo-jks-051/</loc></url>
-  <url><loc>https://yarmed.com/catalog/stulya/stul-assistenta-s-abdominalnym-uporom-v-myagkoy-obivke/</loc></url>
-  <url><loc>https://yarmed.com/catalog/stulya/stul-assistenta-s-abdominalnym-uporom/</loc></url>
   <url><loc>https://yarmed.com/catalog/uglovye-nakonechniki/hakori-ai-z25l-uglovoy-nakonechnik-1-1-s-fibrooptikoy/</loc></url>
   <url><loc>https://yarmed.com/catalog/uglovye-nakonechniki/nakonechnik-hakori-s1-1l-uglovoy-nakonechnik-s-fibrooptikoy-1-1/</loc></url>
   <url><loc>https://yarmed.com/catalog/binokulyarnye-lupy/eschenbach-maxdetail-teleskopicheskie-ochki/</loc></url>
-  <url><loc>https://yarmed.com/catalog/ultrazvukovye-moyki/ultrazvukovaya-moyka-uc-sm2021-3-2-l-belaya/</loc></url>
-  <url><loc>https://yarmed.com/catalog/ultrazvukovye-moyki/ultrazvukovaya-moyka-uc-sm2021-3-2-l-chernaya/</loc></url>
   <url><loc>https://yarmed.com/catalog/turbinnye-nakonechniki/hakori-a9lg-m4-vysokoskorostnoy-nakonechnik-s-generatorom-sveta/</loc></url>
   <url><loc>https://yarmed.com/catalog/turbinnye-nakonechniki/hakori-ai-m500lg-m4-vysokoskorostnoy-nakonechnik-s-generatorom-sveta-m/</loc></url>
-  <url><loc>https://yarmed.com/catalog/ultrazvukovye-moyki/ultrazvukovaya-moyka-uc-sm2020-2-l-belaya/</loc></url>
-  <url><loc>https://yarmed.com/catalog/ultrazvukovye-moyki/ultrazvukovaya-moyka-uc-sm2020-2-l-chernaya/</loc></url>
-  <url><loc>https://yarmed.com/catalog/stoly-/stol-meditsinskiy-instrumentalnyy-smi-02/</loc></url>
+  <url><loc>https://yarmed.com/catalog/stoly-/stol-meditsinskiy-instrumentalnyy-smi-02-vzmo/</loc></url>
   <url><loc>https://yarmed.com/catalog/gigiena-polosti-rta/irrigator-statsionarnyy-rl-150-white-revyline/</loc></url>
   <url><loc>https://yarmed.com/catalog/pryamye-nakonechniki/hakori-ai-fx65-pryamoy-nakonechnik/</loc></url>
   <url><loc>https://yarmed.com/catalog/uglovye-nakonechniki/hakori-ai-fx25-uglovoy-nakonechnik-1-1/</loc></url>
@@ -780,7 +787,6 @@
   <url><loc>https://yarmed.com/catalog/lazernaya-khirurgiya/a-r-c-laser-fox-khirurgicheskiy-lazer-514-nm/</loc></url>
   <url><loc>https://yarmed.com/catalog/lazernaya-khirurgiya/a-r-c-laser-nuvolas-khirurgicheskiy-lazer-532-nm-ktp/</loc></url>
   <url><loc>https://yarmed.com/catalog/lazernaya-khirurgiya/a-r-c-laser-wolf-khirurgicheskiy-lazer-1470-nm/</loc></url>
-  <url><loc>https://yarmed.com/catalog/lazernaya-khirurgiya/wolf/</loc></url>
   <url><loc>https://yarmed.com/catalog/meditsinskaya-mebel-aymed/mebel-aymed/</loc></url>
   <url><loc>https://yarmed.com/catalog/meditsinskaya-mebel-aymed/meditsinskaya-mebel-imed-s-podsvetkoy-aymed/</loc></url>
   <url><loc>https://yarmed.com/catalog/meditsinskaya-mebel-aymed/meditsinskaya-mebel-imed-aymed/</loc></url>
@@ -803,7 +809,7 @@
   <url><loc>https://yarmed.com/catalog/stomatologicheskie-ustanovki/anthos-l9/</loc></url>
   <url><loc>https://yarmed.com/catalog/bakteritsidnye-retsirkulyatory/shkaf-dlya-khraneniya-sterilnykh-endoskopov-spds-10-shsk/</loc></url>
   <url><loc>https://yarmed.com/catalog/ortopantomograf-/ortopantomograf-point-500-hd-bez-apgreyda-pointnix/</loc></url>
-  <url><loc>https://yarmed.com/catalog/aksiografy/apparat-roshchina/</loc></url>
+  <url><loc>https://yarmed.com/catalog/aksiografy/apparat-roshchina-sdi-matrix/</loc></url>
   <url><loc>https://yarmed.com/catalog/ortopantomograf-/fona-art-plus-art-plus-c/</loc></url>
   <url><loc>https://yarmed.com/catalog/stomatologicheskie-ustanovki/anthos-classe-l6-continental/</loc></url>
   <url><loc>https://yarmed.com/catalog/stomatologicheskie-ustanovki/anthos-l6-international/</loc></url>
@@ -819,7 +825,7 @@
   <url><loc>https://yarmed.com/catalog/stomatologicheskie-lazery/medency-primo/</loc></url>
   <url><loc>https://yarmed.com/catalog/avtoklavy/anthos-a-28/</loc></url>
   <url><loc>https://yarmed.com/catalog/otbelivayushchie-lampy/philips-zoom-whitespeed/</loc></url>
-  <url><loc>https://yarmed.com/catalog/avtoklavy/sterilizator-meditsinskiy-parovoy-ste-29-d/</loc></url>
+  <url><loc>https://yarmed.com/catalog/avtoklavy/sterilizator-meditsinskiy-parovoy-ste-29-d-ican/</loc></url>
   <url><loc>https://yarmed.com/catalog/bakteritsidnye-retsirkulyatory/shkaf-dlya-khraneniya-sterilnykh-endoskopov-spds-10-sh/</loc></url>
   <url><loc>https://yarmed.com/catalog/avtoklavy/anthos-a-22/</loc></url>
   <url><loc>https://yarmed.com/catalog/polimerizatsionnye-lampy/ultradent-valo-cordless/</loc></url>
@@ -827,8 +833,9 @@
   <url><loc>https://yarmed.com/catalog/meditsinskie-shkafy/donorskie-kresla-vernipoll/</loc></url>
   <url><loc>https://yarmed.com/catalog/bakteritsidnye-retsirkulyatory/shkaf-dlya-khraneniya-sterilnykh-endoskopov-spds-5-sh/</loc></url>
   <url><loc>https://yarmed.com/catalog/endomotory/endomotor-so-vstroennym-apekslokatorom-j-morita-dentaport-zx-tr-ex-ver/</loc></url>
-  <url><loc>https://yarmed.com/catalog/binokulyarnye-lupy/ttl-m-view-3-8-frame-titanium/</loc></url>
-  <url><loc>https://yarmed.com/catalog/avtoklavy/sterilizator-meditsinskiy-parovoy-ste-23-d/</loc></url>
+  <url><loc>https://yarmed.com/catalog/binokulyarnye-lupy/i-c-lercher-ttl-m-view-3-8-frame-titanium/</loc></url>
+  <url><loc>https://yarmed.com/catalog/nastennye-i-mobilnye-rentgeny/fona-xdg/</loc></url>
+  <url><loc>https://yarmed.com/catalog/avtoklavy/sterilizator-meditsinskiy-parovoy-ste-23-d-ican/</loc></url>
   <url><loc>https://yarmed.com/catalog/avtoklavy/avtoklav-ton-shuo-23b-plus-tonsor/</loc></url>
   <url><loc>https://yarmed.com/catalog/avtomaticheskie-naruzhnye-defibrillyatory/portativnyy-universalnyy-defibrillyator-heartstart-frx-philips/</loc></url>
   <url><loc>https://yarmed.com/catalog/avtoklavy/sterilizator-meditsinskiy-parovoy-ste-18-d-ican/</loc></url>
@@ -838,33 +845,31 @@
   <url><loc>https://yarmed.com/catalog/bakteritsidnye-retsirkulyatory/shkaf-dlya-khraneniya-sterilnykh-endoskopov-spds-2-sh/</loc></url>
   <url><loc>https://yarmed.com/catalog/avtoklavy/sterilizator-meditsinskiy-parovoy-ste-8-d-ican/</loc></url>
   <url><loc>https://yarmed.com/catalog/radioviziografy-i-skanery-fosfornykh-plastin/fona-cdr-powered-by-schick/</loc></url>
+  <url><loc>https://yarmed.com/catalog/avtomaticheskie-naruzhnye-defibrillyatory/mindray-beneheart-c1a-fully-auto/</loc></url>
   <url><loc>https://yarmed.com/catalog/stulya/elit-plyus-medergo-786/</loc></url>
   <url><loc>https://yarmed.com/catalog/apparaty-dlya-obturatsii/sistema-dlya-trekhmernoy-obturatsii-estus-pack-fill-geosoft/</loc></url>
   <url><loc>https://yarmed.com/catalog/apparaty-air-flow/ems-air-flow-handy-2-plus-midwest/</loc></url>
   <url><loc>https://yarmed.com/catalog/zubotekhnicheskie-mikromotory/saeshin-b110/</loc></url>
   <url><loc>https://yarmed.com/catalog/aspiratsionnoe-oborudovanie/corpus-midi/</loc></url>
-  <url><loc>https://yarmed.com/catalog/polimerizatsionnye-lampy/aktivator-svetodiodnyy-led/</loc></url>
-  <url><loc>https://yarmed.com/catalog/turbinnye-nakonechniki/ti-max-x65l-nakonechnik-pryamoy-1-1-s-podsvetkoy/</loc></url>
+  <url><loc>https://yarmed.com/catalog/polimerizatsionnye-lampy/aktivator-svetodiodnyy-led-medtorg-plus/</loc></url>
   <url><loc>https://yarmed.com/catalog/zubotekhnicheskie-mikromotory/saeshin-oz-black/</loc></url>
   <url><loc>https://yarmed.com/catalog/bakteritsidnye-retsirkulyatory/kamera-bakteritsidnaya-spds-1-k-nerzhaveyushchaya-stal-peredvizhnaya/</loc></url>
   <url><loc>https://yarmed.com/catalog/apekslokatory/apekslokator-blok-upravleniya-estus-multi-geosoft/</loc></url>
-  <url><loc>https://yarmed.com/catalog/mikromotory-i-perekhodniki/beu-01-04e-220v-s-mikromotorom-dp-4-s-tsifrovym-upravleniem/</loc></url>
+  <url><loc>https://yarmed.com/catalog/mikromotory-i-perekhodniki/beu-01-04e-220v-s-mikromotorom-dp-4-s-tsifrovym-upravleniem-medtorg-pl/</loc></url>
   <url><loc>https://yarmed.com/catalog/zubotekhnicheskie-mikromotory/saeshin-brillian-b170/</loc></url>
   <url><loc>https://yarmed.com/catalog/zubotekhnicheskie-mikromotory/saeshin-thumb-d/</loc></url>
   <url><loc>https://yarmed.com/catalog/mashina-moyushche-dezinfitsiruyushchaya/dezinfektor-clevo-dmetec/</loc></url>
-  <url><loc>https://yarmed.com/catalog/mikromotory-i-perekhodniki/beu-01-02-220v-s-mikromotorom-dp-2-03/</loc></url>
+  <url><loc>https://yarmed.com/catalog/mikromotory-i-perekhodniki/beu-01-02-220v-s-mikromotorom-dp-2-03-medtorg-plus/</loc></url>
   <url><loc>https://yarmed.com/catalog/stulya/standart-medergo-785/</loc></url>
   <url><loc>https://yarmed.com/catalog/apparaty-dlya-obturatsii/inzhektor-estus-fill-geosoft/</loc></url>
-  <url><loc>https://yarmed.com/catalog/stoly-/stol-instrumentalnyy-protsedurnyy-spetsialnyy-sips-n-01/</loc></url>
+  <url><loc>https://yarmed.com/catalog/stoly-/stol-instrumentalnyy-protsedurnyy-spetsialnyy-sips-n-01-vzmo/</loc></url>
   <url><loc>https://yarmed.com/catalog/apekslokatory/apparat-endodonticheskiy-dlya-diagnostiki-i-terapii-endoest-geosoft/</loc></url>
   <url><loc>https://yarmed.com/catalog/apekslokatory/apparat-diagnosticheskiy-endoest-3d-geosoft/</loc></url>
-  <url><loc>https://yarmed.com/catalog/elektrokhirurgicheskie-apparaty/ortos-ekps-20-1/</loc></url>
-  <url><loc>https://yarmed.com/catalog/mikromotory-i-perekhodniki/beu-01-04-220-v-s-mikromotorom-dp-4/</loc></url>
-  <url><loc>https://yarmed.com/catalog/mikromotory-i-perekhodniki/beu-01-03-220-v-s-mikromotorom-dp-3/</loc></url>
+  <url><loc>https://yarmed.com/catalog/mikromotory-i-perekhodniki/beu-01-04-220-v-s-mikromotorom-dp-4-medtorg-plus/</loc></url>
+  <url><loc>https://yarmed.com/catalog/mikromotory-i-perekhodniki/beu-01-03-220-v-s-mikromotorom-dp-3-medtorg-plus/</loc></url>
   <url><loc>https://yarmed.com/catalog/ultrazvukovye-moyki/vu-09-ya-fp-02-ferroplast/</loc></url>
   <url><loc>https://yarmed.com/catalog/bakteritsidnye-retsirkulyatory/kamera-bakteritsidnaya-spds-2-k-nerzhaveyushchaya-stal-peredvizhnaya/</loc></url>
   <url><loc>https://yarmed.com/catalog/apekslokatory/apekslokator-endoest-apex-02-c-geosoft/</loc></url>
-  <url><loc>https://yarmed.com/catalog/polimerizatsionnye-lampy/curing-pen/</loc></url>
   <url><loc>https://yarmed.com/catalog/apparaty-dlya-obturatsii/termoplagger-estus-pack-geosoft/</loc></url>
   <url><loc>https://yarmed.com/catalog/bakteritsidnye-retsirkulyatory/kamera-bakteritsidnaya-spds-1-k-peredvizhnaya/</loc></url>
   <url><loc>https://yarmed.com/catalog/skalery/endoskaler-estus-sonic-geosoft/</loc></url>
@@ -876,51 +881,51 @@
   <url><loc>https://yarmed.com/catalog/ultrazvukovye-moyki/vu-09-ya-fp-01-ferroplast/</loc></url>
   <url><loc>https://yarmed.com/catalog/irrigatsiya-i-diagnostika/geosoft-estus-pulp/</loc></url>
   <url><loc>https://yarmed.com/catalog/povyshayushchie-nakonechniki/tosi-foshan-tx-162-povyshayushchiy-uglovoy-nakonechnik-s-fibrooptikoy/</loc></url>
-  <url><loc>https://yarmed.com/catalog/stoly-/stol-instrumentalnyy-protsedurnyy-spetsialnyy-sips/</loc></url>
+  <url><loc>https://yarmed.com/catalog/stoly-/stol-instrumentalnyy-protsedurnyy-spetsialnyy-sips-vzmo/</loc></url>
   <url><loc>https://yarmed.com/catalog/otsasyvateli-khirurgicheskie/armed-7a-23b-otsasyvatel-khirurgicheskiy-armed/</loc></url>
   <url><loc>https://yarmed.com/catalog/bakteritsidnye-retsirkulyatory/retsirkulyator-uf-bakteritsidnyy-peredvizhnoy-spds-120-r/</loc></url>
   <url><loc>https://yarmed.com/catalog/bakteritsidnye-retsirkulyatory/kamera-bakteritsidnaya-spds-2-k/</loc></url>
   <url><loc>https://yarmed.com/catalog/bakteritsidnye-retsirkulyatory/kamera-bakteritsidnaya-spds-3-k-nerzhaveyushchaya-stal/</loc></url>
-  <url><loc>https://yarmed.com/catalog/mikromotory-i-perekhodniki/beu-01-e-220v-s-tsifrovym-upravleniem-bez-mikromotora/</loc></url>
-  <url><loc>https://yarmed.com/catalog/utilizatsiya-i-khranenie/utilizator-meditsinskikh-igl-umi-01-destruktor-igl/</loc></url>
-  <url><loc>https://yarmed.com/catalog/mikromotory-i-perekhodniki/beu-01-02-220v-s-mikromotorom-dp-2-01/</loc></url>
-  <url><loc>https://yarmed.com/catalog/bakteritsidnye-retsirkulyatory/retsirkulyator-uf-bakteritsidnyy-nastennyy-3/</loc></url>
+  <url><loc>https://yarmed.com/catalog/mikromotory-i-perekhodniki/beu-01-e-220v-s-tsifrovym-upravleniem-bez-mikromotora-medtorg-plus/</loc></url>
+  <url><loc>https://yarmed.com/catalog/utilizatsiya-i-khranenie/utilizator-meditsinskikh-igl-umi-01-destruktor-igl-medtorg-plus/</loc></url>
+  <url><loc>https://yarmed.com/catalog/mikromotory-i-perekhodniki/beu-01-02-220v-s-mikromotorom-dp-2-01-medtorg-plus/</loc></url>
+  <url><loc>https://yarmed.com/catalog/bakteritsidnye-retsirkulyatory/retsirkulyator-uf-bakteritsidnyy-nastennyy-spds-3/</loc></url>
   <url><loc>https://yarmed.com/catalog/apekslokatory/dte-dpex-i/</loc></url>
   <url><loc>https://yarmed.com/catalog/irrigatsiya-i-diagnostika/endoaktivator-easydo-goffshtein/</loc></url>
-  <url><loc>https://yarmed.com/catalog/bakteritsidnye-retsirkulyatory/retsirkulyator-uf-bakteritsidnyy-nastennyy-2/</loc></url>
+  <url><loc>https://yarmed.com/catalog/bakteritsidnye-retsirkulyatory/retsirkulyator-uf-bakteritsidnyy-nastennyy-spds-2/</loc></url>
   <url><loc>https://yarmed.com/catalog/bakteritsidnye-retsirkulyatory/retsirkulyator-uf-bakteritsidnyy-peredvizhnoy-spds-110-r/</loc></url>
   <url><loc>https://yarmed.com/catalog/ultrazvukovye-moyki/ultrazvukovaya-moyka-collin20/</loc></url>
-  <url><loc>https://yarmed.com/catalog/polimerizatsionnye-lampy/ledaktiv-05a-akkumulyatornyy-v-metallicheskom-korpuse/</loc></url>
-  <url><loc>https://yarmed.com/catalog/stoly-/stol-dlya-stomatologa-ss-04-01/</loc></url>
-  <url><loc>https://yarmed.com/catalog/polimerizatsionnye-lampy/ledaktiv-02p-24-v-vstraivaemaya-v-stomatologicheskuyu-ustanovku/</loc></url>
+  <url><loc>https://yarmed.com/catalog/polimerizatsionnye-lampy/medtorg-plus-ledaktiv-05a-akkumulyatornyy-v-metallicheskom-korpuse/</loc></url>
+  <url><loc>https://yarmed.com/catalog/stoly-/stol-dlya-stomatologa-ss-04-01-vzmo/</loc></url>
+  <url><loc>https://yarmed.com/catalog/polimerizatsionnye-lampy/medtorg-plus-ledaktiv-02p-24-v-vstraivaemaya-v-stomatologicheskuyu-ust/</loc></url>
   <url><loc>https://yarmed.com/catalog/zubotekhnicheskie-mikromotory/saeshin-brillian-b350/</loc></url>
   <url><loc>https://yarmed.com/catalog/otsasyvateli-khirurgicheskie/otsasyvatel-khirurgicheskiy-7e-a-armed-armed/</loc></url>
-  <url><loc>https://yarmed.com/catalog/bakteritsidnye-retsirkulyatory/retsirkulyator-uf-bakteritsidnyy-nastennyy-4/</loc></url>
+  <url><loc>https://yarmed.com/catalog/bakteritsidnye-retsirkulyatory/retsirkulyator-uf-bakteritsidnyy-nastennyy-spds-4/</loc></url>
   <url><loc>https://yarmed.com/catalog/bakteritsidnye-retsirkulyatory/retsirkulyator-uf-bakteritsidnyy-peredvizhnoy-spds-90-r/</loc></url>
   <url><loc>https://yarmed.com/catalog/bakteritsidnye-retsirkulyatory/kamera-bakteritsidnaya-spds-3-k/</loc></url>
   <url><loc>https://yarmed.com/catalog/bakteritsidnye-retsirkulyatory/retsirkulyator-uf-bakteritsidnyy-peredvizhnoy-spds-100-r/</loc></url>
-  <url><loc>https://yarmed.com/catalog/stoly-/stol-meditsinskiy-instrumentalnyy-smi02-02/</loc></url>
-  <url><loc>https://yarmed.com/catalog/bakteritsidnye-retsirkulyatory/retsirkulyator-uf-bakteritsidnyy-nastennyy/</loc></url>
+  <url><loc>https://yarmed.com/catalog/stoly-/stol-meditsinskiy-instrumentalnyy-smi02-02-vzmo/</loc></url>
+  <url><loc>https://yarmed.com/catalog/bakteritsidnye-retsirkulyatory/retsirkulyator-uf-bakteritsidnyy-nastennyy-spds/</loc></url>
   <url><loc>https://yarmed.com/catalog/bakteritsidnye-retsirkulyatory/retsirkulyator-uf-bakteritsidnyy-nastennyy-spds-60-r/</loc></url>
   <url><loc>https://yarmed.com/catalog/bakteritsidnye-retsirkulyatory/retsirkulyator-uf-bakteritsidnyy-peredvizhnoy-spds-60-r/</loc></url>
   <url><loc>https://yarmed.com/catalog/uglovye-nakonechniki/tosi-foshan-tosi-tkh-414-71-uglovoy-nakonechnik-s-generatorom-sveta/</loc></url>
   <url><loc>https://yarmed.com/catalog/gigiena-polosti-rta/nabor-revyline-rl-450-black-plus-revyline-rl-010-black/</loc></url>
   <url><loc>https://yarmed.com/catalog/gigiena-polosti-rta/nabor-revyline-rl-500-plus-revyline-rl-450/</loc></url>
   <url><loc>https://yarmed.com/catalog/gigiena-polosti-rta/nabor-revyline-rl-900-plus-revyline-rl-200/</loc></url>
-  <url><loc>https://yarmed.com/catalog/polimerizatsionnye-lampy/ledaktiv-05r-220-v/</loc></url>
-  <url><loc>https://yarmed.com/catalog/stoly-/stol-meditsinskiy-instrumentalnyy-smi02-01/</loc></url>
-  <url><loc>https://yarmed.com/catalog/polimerizatsionnye-lampy/ledaktiv-03p-24v-vstraivaemyy-v-stomatologicheskuyu-ustanovku/</loc></url>
-  <url><loc>https://yarmed.com/catalog/polimerizatsionnye-lampy/ledaktiv-03r-220v/</loc></url>
+  <url><loc>https://yarmed.com/catalog/polimerizatsionnye-lampy/medtorg-plus-ledaktiv-05r-220-v/</loc></url>
+  <url><loc>https://yarmed.com/catalog/stoly-/stol-meditsinskiy-instrumentalnyy-smi02-01-vzmo/</loc></url>
+  <url><loc>https://yarmed.com/catalog/polimerizatsionnye-lampy/medtorg-plus-ledaktiv-03p-24v-vstraivaemyy-v-stomatologicheskuyu-ustan/</loc></url>
+  <url><loc>https://yarmed.com/catalog/polimerizatsionnye-lampy/medtorg-plus-ledaktiv-03r-220v/</loc></url>
   <url><loc>https://yarmed.com/catalog/gigiena-polosti-rta/nabor-revyline-rl-800-plus-revyline-rl-010/</loc></url>
   <url><loc>https://yarmed.com/catalog/bakteritsidnye-retsirkulyatory/retsirkulyator-armed-aircube-315-24-case-plastic-t-armed/</loc></url>
   <url><loc>https://yarmed.com/catalog/gigiena-polosti-rta/nabor-revyline-rl-100-plus-revyline-rl-210/</loc></url>
   <url><loc>https://yarmed.com/catalog/gigiena-polosti-rta/irrigator-revyline-rl-500-black/</loc></url>
   <url><loc>https://yarmed.com/catalog/gigiena-polosti-rta/statsionarnyy-irrigator-revyline-rl-500/</loc></url>
-  <url><loc>https://yarmed.com/catalog/polimerizatsionnye-lampy/ledaktiv-01p-220v-s-vynosnym-pultom-upravleniya/</loc></url>
-  <url><loc>https://yarmed.com/catalog/polimerizatsionnye-lampy/ledaktiv-01p-24v-s-vynosnym-pultom-upravleniya-vstraivaemyy-v-stomatol/</loc></url>
-  <url><loc>https://yarmed.com/catalog/polimerizatsionnye-lampy/ledaktiv-02r-220-v/</loc></url>
+  <url><loc>https://yarmed.com/catalog/polimerizatsionnye-lampy/medtorg-plus-ledaktiv-01p-220v-s-vynosnym-pultom-upravleniya/</loc></url>
+  <url><loc>https://yarmed.com/catalog/polimerizatsionnye-lampy/medtorg-plus-ledaktiv-01p-24v-s-vynosnym-pultom-upravleniya-vstraivaem/</loc></url>
+  <url><loc>https://yarmed.com/catalog/polimerizatsionnye-lampy/medtorg-plus-ledaktiv-02r-220-v/</loc></url>
   <url><loc>https://yarmed.com/catalog/turbinnye-nakonechniki/tosi-foshan-tosi-tx-164-turbinnyy-nakonechnik-s-generatorom-sveta/</loc></url>
-  <url><loc>https://yarmed.com/catalog/polimerizatsionnye-lampy/ledaktiv-01r-220v/</loc></url>
+  <url><loc>https://yarmed.com/catalog/polimerizatsionnye-lampy/medtorg-plus-ledaktiv-01r-220v/</loc></url>
   <url><loc>https://yarmed.com/catalog/gigiena-polosti-rta/irrigator-revyline-rl-100-black/</loc></url>
   <url><loc>https://yarmed.com/catalog/gigiena-polosti-rta/portativnyy-irrigator-revyline-rl-610-very-peri-purple/</loc></url>
   <url><loc>https://yarmed.com/catalog/gigiena-polosti-rta/statsionarnyy-irrigator-revyline-rl-100/</loc></url>
@@ -1041,26 +1046,32 @@
   <url><loc>https://yarmed.com/catalog/ultrazvukovye-sistemy/universalnaya-ultrazvukovaya-sistema-clearvue-850-philips/</loc></url>
   <url><loc>https://yarmed.com/catalog/ultrazvukovye-sistemy/universalnaya-ultrazvukovaya-sistema-ekspertnogo-klassa-sparq-philips/</loc></url>
   <url><loc>https://yarmed.com/catalog/narkoznye-apparaty/narkoznyy-apparat-wato-ex-30-20-mindray/</loc></url>
+  <url><loc>https://yarmed.com/catalog/laboratornoe-oborudovanie/greenmed-rz-5dw/</loc></url>
   <url><loc>https://yarmed.com/catalog/stomatologicheskie-mikroskopy/alltion-am-5000vfr-s-tomatologicheskiy-mikroskop-s-varioskopom/</loc></url>
+  <url><loc>https://yarmed.com/catalog/laboratornoe-oborudovanie/greenmed-rz-5g/</loc></url>
+  <url><loc>https://yarmed.com/catalog/laboratornoe-oborudovanie/greenmed-rz-5z/</loc></url>
+  <url><loc>https://yarmed.com/catalog/stomatologicheskie-lazery/dte-d-laser-blue/</loc></url>
   <url><loc>https://yarmed.com/catalog/gigiena-polosti-rta/white-secret-dry-power-14/</loc></url>
   <url><loc>https://yarmed.com/catalog/portativnye-rentgeny/portativnyy-rentgen-apparat-dexcowin-dx-3000/</loc></url>
   <url><loc>https://yarmed.com/catalog/avtoklavy/avtoklav-ton-shuo-17b-plus-tonsor/</loc></url>
   <url><loc>https://yarmed.com/catalog/irrigatsiya-i-diagnostika/elektronnyy-shprits-geosoft-endolayn-injecta-goffshtein/</loc></url>
-  <url><loc>https://yarmed.com/catalog/bakteritsidnye-retsirkulyatory/apparat-nizkochastotnoy-fizioterapii-amplipuls-5ds/</loc></url>
+  <url><loc>https://yarmed.com/catalog/bakteritsidnye-retsirkulyatory/apparat-nizkochastotnoy-fizioterapii-amplipuls-5ds-spds/</loc></url>
+  <url><loc>https://yarmed.com/catalog/skalery/dte-d600-led/</loc></url>
   <url><loc>https://yarmed.com/catalog/endomotory/endomotor-r1-vortex-besprovodnoy-geosoft-goffshtein/</loc></url>
-  <url><loc>https://yarmed.com/catalog/stoly-/stol-tumba-sips-m-01/</loc></url>
+  <url><loc>https://yarmed.com/catalog/skalery/dte-d7-led/</loc></url>
+  <url><loc>https://yarmed.com/catalog/skalery/dte-d7/</loc></url>
+  <url><loc>https://yarmed.com/catalog/stoly-/stol-tumba-sips-m-01-vzmo/</loc></url>
   <url><loc>https://yarmed.com/catalog/apekslokatory/apekslokator-apex-03s-geosoft-goffshtein/</loc></url>
   <url><loc>https://yarmed.com/catalog/stoly-/stolik-meditsinskiy-instrumentalnyy-smi-01-04-prednaznachen-dlya-razme/</loc></url>
   <url><loc>https://yarmed.com/catalog/pryamye-nakonechniki/ex-6dm/</loc></url>
-  <url><loc>https://yarmed.com/catalog/stoly-/stol-meditsinskiy-instrumentalnyy-smi02-03/</loc></url>
-  <url><loc>https://yarmed.com/catalog/stoly-/stol-instrumentalnyy-protsedurnyy-sips-03-01-n/</loc></url>
-  <url><loc>https://yarmed.com/catalog/stoly-/stol-dlya-stomatologa-ss-04/</loc></url>
-  <url><loc>https://yarmed.com/catalog/turbinnye-nakonechniki/turbinnyy-nakonechnik-pana-max-plus-qd-mu/</loc></url>
+  <url><loc>https://yarmed.com/catalog/stoly-/stol-meditsinskiy-instrumentalnyy-smi02-03-vzmo/</loc></url>
+  <url><loc>https://yarmed.com/catalog/stoly-/stol-instrumentalnyy-protsedurnyy-sips-03-01-n-vzmo/</loc></url>
+  <url><loc>https://yarmed.com/catalog/stoly-/stol-dlya-stomatologa-ss-04-vzmo/</loc></url>
   <url><loc>https://yarmed.com/catalog/bakteritsidnye-retsirkulyatory/armed-3-115-mt-armed/</loc></url>
-  <url><loc>https://yarmed.com/catalog/stoly-/stol-meditsinskiy-instrumentalnyy-smi03-01/</loc></url>
-  <url><loc>https://yarmed.com/catalog/stoly-/stol-meditsinskiy-instrumentalnyy-smi-01v-kh/</loc></url>
-  <url><loc>https://yarmed.com/catalog/stoly-/stol-meditsinskiy-instrumentalnyy-smi03/</loc></url>
-  <url><loc>https://yarmed.com/catalog/mikromotory-i-perekhodniki/beu-01-220-v-bez-mikromotora/</loc></url>
+  <url><loc>https://yarmed.com/catalog/stoly-/stol-meditsinskiy-instrumentalnyy-smi03-01-vzmo/</loc></url>
+  <url><loc>https://yarmed.com/catalog/stoly-/stol-meditsinskiy-instrumentalnyy-smi-01v-kh-vzmo/</loc></url>
+  <url><loc>https://yarmed.com/catalog/stoly-/stol-meditsinskiy-instrumentalnyy-smi03-vzmo/</loc></url>
+  <url><loc>https://yarmed.com/catalog/mikromotory-i-perekhodniki/beu-01-220-v-bez-mikromotora-medtorg-plus/</loc></url>
   <url><loc>https://yarmed.com/catalog/gigiena-polosti-rta/portativnyy-irrigator-revyline-rl-450/</loc></url>
   <url><loc>https://yarmed.com/catalog/gigiena-polosti-rta/white-secret-intenso/</loc></url>
   <url><loc>https://yarmed.com/catalog/gigiena-polosti-rta/white-secret-strawberry-slassic/</loc></url>
@@ -1084,7 +1095,6 @@
   <url><loc>https://yarmed.com/catalog/gigiena-polosti-rta/zubnaya-pasta-myata-i-koritsa-cinnamon-mint-25ml-marvis/</loc></url>
   <url><loc>https://yarmed.com/catalog/arkhitekturnye-sistemy/nastennaya-vertikalnaya-konsol-gemina-duo-drager/</loc></url>
   <url><loc>https://yarmed.com/catalog/arkhitekturnye-sistemy/sovremennoe-osnashchenie-rabochego-mesta-drager/</loc></url>
-  <url><loc>https://yarmed.com/catalog/arkhitekturnye-sistemy/sistemy-vozdushnykh-kompressorov/</loc></url>
   <url><loc>https://yarmed.com/catalog/narkoznye-apparaty/narkozno-dykhatelnyy-apparat-mindray-a8/</loc></url>
   <url><loc>https://yarmed.com/catalog/ultrazvukovye-sistemy/ultrazvukovaya-sistema-vysokogo-klassa-dlya-kardiologii-vivid-t8-ge-he/</loc></url>
   <url><loc>https://yarmed.com/catalog/3d-i-2d-rentgen-apparaty/fona-xpan-3d/</loc></url>
@@ -1142,6 +1152,7 @@
   <url><loc>https://yarmed.com/brands/fona-dental/</loc></url>
   <url><loc>https://yarmed.com/brands/ge-healthcare/</loc></url>
   <url><loc>https://yarmed.com/brands/goffshtein/</loc></url>
+  <url><loc>https://yarmed.com/brands/greenmed/</loc></url>
   <url><loc>https://yarmed.com/brands/hakori/</loc></url>
   <url><loc>https://yarmed.com/brands/i-c-lercher/</loc></url>
   <url><loc>https://yarmed.com/brands/ican/</loc></url>
@@ -1160,7 +1171,10 @@
   <url><loc>https://yarmed.com/brands/tosi/</loc></url>
   <url><loc>https://yarmed.com/brands/white-secret/</loc></url>
   <url><loc>https://yarmed.com/brands/aymed/</loc></url>
+  <url><loc>https://yarmed.com/brands/vzmo/</loc></url>
   <url><loc>https://yarmed.com/brands/geosoft/</loc></url>
+  <url><loc>https://yarmed.com/brands/medtorg-plus/</loc></url>
+  <url><loc>https://yarmed.com/brands/spds/</loc></url>
   <url><loc>https://yarmed.com/brands/</loc></url>
   <url><loc>https://yarmed.com/catalog/</loc></url>
   <url><loc>https://yarmed.com/catalog/stomatologicheskoe-oborudovanie/</loc></url>
