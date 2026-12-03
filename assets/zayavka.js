@@ -39,6 +39,7 @@
   const val = (f, sels) => { for (const s of sels) { const el = f.querySelector(s); if (el && el.value && el.value.trim()) return el.value.trim(); } return ''; };
   const checked = (f, sels) => sels.some(s => !!f.querySelector(s + ':checked'));
   const digits = s => String(s).replace(/\D/g, '');
+  const noPfx = s => (/^\+7\s*$/.test(s) ? '' : s);
   const isEmail = s => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s);
   const isPhone = s => { const d = digits(s); return d.length >= 10 && d.length <= 15; };
 
@@ -59,7 +60,7 @@
     const items = withList(kind) ? src.map(x => ({ id: x.id, qty: x.qty || 1, name: x.name, price: x.price || null, url: x.url })) : [];
     return {
       kind, items,
-      contact: val(f, ['[name=contact]', '#c-phone', '#k-phone', '#f-phone', 'input[type=tel]', 'input[type=email]']),
+      contact: noPfx(val(f, ['[name=contact]', '#c-phone', '#k-phone', '#f-phone', 'input[type=tel]', 'input[type=email]'])),
       name: val(f, ['[name=name]', '#c-name']),
       clinic: val(f, ['[name=clinic]', '#k-clinic', '#f-clinic']),
       what: val(f, ['[name=what]', '#k-what', '#f-what', '[name=problem]']),
@@ -91,8 +92,8 @@
     if (d.kind === SELF && !d.items.length) return ['\u0421\u043f\u0438\u0441\u043e\u043a \u043f\u0443\u0441\u0442: \u0434\u043e\u0431\u0430\u0432\u044c\u0442\u0435 \u043e\u0431\u043e\u0440\u0443\u0434\u043e\u0432\u0430\u043d\u0438\u0435 \u0432 \u0438\u0437\u0431\u0440\u0430\u043d\u043d\u043e\u0435 \u0438\u043b\u0438 \u0441\u043f\u0438\u0441\u043e\u043a \u041a\u041f.', '[name=contact]'];
     if (d.kind === SELF && !isEmail(d.contact)) return ['\u0423\u043a\u0430\u0436\u0438\u0442\u0435 \u043f\u043e\u0447\u0442\u0443: \u043d\u0430 \u043d\u0435\u0451 \u043f\u0440\u0438\u0448\u043b\u0451\u043c \u0441\u043f\u0438\u0441\u043e\u043a.', '[name=contact]'];
     if (withList(d.kind) && d.kind !== '\u0420\u0430\u0441\u0447\u0451\u0442 \u043f\u0440\u043e\u0435\u043a\u0442\u0430' && !d.items.length && d.what.length < 3) return ['\u0414\u043e\u0431\u0430\u0432\u044c\u0442\u0435 \u043e\u0431\u043e\u0440\u0443\u0434\u043e\u0432\u0430\u043d\u0438\u0435 \u0432 \u0441\u043f\u0438\u0441\u043e\u043a \u0438\u043b\u0438 \u043e\u043f\u0438\u0448\u0438\u0442\u0435, \u0447\u0442\u043e \u043d\u0443\u0436\u043d\u043e \u043f\u043e\u0434\u043e\u0431\u0440\u0430\u0442\u044c.', '[name=what], #k-what, #f-what'];
-    if (!d.contact) return ['\u0423\u043a\u0430\u0436\u0438\u0442\u0435 \u0442\u0435\u043b\u0435\u0444\u043e\u043d \u0438\u043b\u0438 \u043f\u043e\u0447\u0442\u0443, \u0447\u0442\u043e\u0431\u044b \u043c\u044b \u043c\u043e\u0433\u043b\u0438 \u043e\u0442\u0432\u0435\u0442\u0438\u0442\u044c.', '[name=contact], input[type=tel]'];
-    if (!isPhone(d.contact) && !isEmail(d.contact)) return ['\u041f\u0440\u043e\u0432\u0435\u0440\u044c\u0442\u0435 \u0442\u0435\u043b\u0435\u0444\u043e\u043d \u0438\u043b\u0438 \u043f\u043e\u0447\u0442\u0443: \u0432 \u0442\u0435\u043b\u0435\u0444\u043e\u043d\u0435 \u043d\u0443\u0436\u043d\u043e \u043d\u0435 \u043c\u0435\u043d\u044c\u0448\u0435 10 \u0446\u0438\u0444\u0440.', '[name=contact], input[type=tel]'];
+    if (!d.contact) return ['\u0423\u043a\u0430\u0436\u0438\u0442\u0435 \u0442\u0435\u043b\u0435\u0444\u043e\u043d, \u0447\u0442\u043e\u0431\u044b \u043c\u044b \u043c\u043e\u0433\u043b\u0438 \u043e\u0442\u0432\u0435\u0442\u0438\u0442\u044c.', '[name=contact], input[type=tel]'];
+    if (!isPhone(d.contact) && !isEmail(d.contact)) return ['\u041f\u0440\u043e\u0432\u0435\u0440\u044c\u0442\u0435 \u0442\u0435\u043b\u0435\u0444\u043e\u043d: \u043d\u0443\u0436\u043d\u043e 10 \u0446\u0438\u0444\u0440 \u043f\u043e\u0441\u043b\u0435 +7.', '[name=contact], input[type=tel]'];
     if (!d.ok) return ['\u041e\u0442\u043c\u0435\u0442\u044c\u0442\u0435 \u0441\u043e\u0433\u043b\u0430\u0441\u0438\u0435 \u043d\u0430 \u043e\u0431\u0440\u0430\u0431\u043e\u0442\u043a\u0443 \u0434\u0430\u043d\u043d\u044b\u0445.', '[name=ok], [id$="-ok"]'];
     return null;
   }
@@ -172,4 +173,38 @@
       const card = $('#sentCard'); if (card && card.parentNode) card.parentNode.insertBefore(p, card);
     }
   }
+
+  /* 03.12.2026 (\u0418\u043b\u044c\u044f): \u0432 \u043f\u043e\u043b\u0435 \u0442\u0435\u043b\u0435\u0444\u043e\u043d\u0430 \u00ab+7\u00bb \u0441\u0442\u043e\u0438\u0442 \u0441\u0440\u0430\u0437\u0443, \u0447\u0435\u043b\u043e\u0432\u0435\u043a \u043d\u0430\u0431\u0438\u0440\u0430\u0435\u0442 \u0442\u043e\u043b\u044c\u043a\u043e \u0446\u0438\u0444\u0440\u044b: +7 916 123-45-67 */
+  const PFX = '+7 ';
+  const fmtTel = v => {
+    let d;
+    if (/^\s*\+7/.test(v)) d = v.replace(/^\s*\+7/, '').replace(/\D/g, '');
+    else { d = v.replace(/\D/g, ''); if (d.length === 11 && /^[78]/.test(d)) d = d.slice(1); }
+    d = d.slice(0, 10);
+    let s = PFX + d.slice(0, 3);
+    if (d.length > 3) s += ' ' + d.slice(3, 6);
+    if (d.length > 6) s += '-' + d.slice(6, 8);
+    if (d.length > 8) s += '-' + d.slice(8, 10);
+    return s;
+  };
+  const isTel = el => el && el.tagName === 'INPUT' && el.type === 'tel' && !el.dataset.free;
+  const telPrep = el => {
+    if (!isTel(el) || el._tel) return; el._tel = 1;
+    el.setAttribute('value', PFX); if (!el.value || el.value === '+7') el.value = PFX;
+    el.setAttribute('inputmode', 'tel'); el.setAttribute('maxlength', '16');
+    if (el.placeholder === '+7') el.removeAttribute('placeholder');
+  };
+  const telScan = () => document.querySelectorAll('input[type=tel]').forEach(telPrep);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', telScan); else telScan();
+  document.addEventListener('focusin', e => { const el = e.target; if (!isTel(el)) return; telPrep(el); if (!el.value) el.value = PFX; requestAnimationFrame(() => { try { el.setSelectionRange(el.value.length, el.value.length); } catch (x) {} }); });
+  document.addEventListener('input', e => {
+    const el = e.target; if (!isTel(el)) return; telPrep(el);
+    const atEnd = el.selectionStart >= el.value.length - 1, v = fmtTel(el.value);
+    if (v !== el.value) { el.value = v; if (atEnd) try { el.setSelectionRange(v.length, v.length); } catch (x) {} }
+  });
+  document.addEventListener('keydown', e => {
+    const el = e.target; if (!isTel(el)) return;
+    if ((e.key === 'Backspace' && el.selectionStart <= PFX.length && el.selectionEnd <= PFX.length) || (e.key === 'Delete' && el.selectionStart < PFX.length - 1)) e.preventDefault();
+  });
+  new MutationObserver(() => telScan()).observe(document.documentElement, { childList: true, subtree: true });
 })();
