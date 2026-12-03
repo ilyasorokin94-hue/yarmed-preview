@@ -4308,6 +4308,14 @@ window.V6 = { st: {"sh": 0, "he": 0, "bt": 0, "ct": 0, "bn": 0, "ht": 0, "kt": 0
   if ('ResizeObserver' in window) new ResizeObserver(fit).observe(hero.querySelector('.hfilm') || hero);
 })();
 </script>
+<style id="mg-wide">
+/* 03.12.2026 (Илья): в меню каталога на телефоне плитки блока «Клинике» на всю ширину, как «Открытие клиники под ключ» */
+@media (max-width: 760px) {
+  html:root .mg-side > a { grid-column: 1 / -1; min-height: 54px; padding: 8px 18px; font-size: 0.95rem; justify-content: space-between; }
+  html:root .mg-side > a::after { content: "→"; font-weight: 700; opacity: .45; margin-left: 12px; }
+  html:root .mg-side > a:first-of-type::after { opacity: .8; }
+}
+</style>
 <script>
 /* 03.12.2026 (Илья): поиск на телефоне статичный: результаты не ездят вбок, список кончается над клавиатурой и при вводе начинается сверху */
 (() => {
