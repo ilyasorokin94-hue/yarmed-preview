@@ -1,3 +1,4 @@
+window.LMIN = 100000;
 /* ---------- Список «КП» и избранное: общее для главной и остальных страниц макета ----------
    Позиция списка: { id, name, kind, note, price (число или null, если цену уточнит менеджер), img, url, qty }.
    Хранится в браузере посетителя (localStorage), без регистрации. На Битриксе это корзина модуля «Интернет-магазин». */
@@ -68,14 +69,14 @@
     if (e.target.closest('[data-contact]')) { e.preventDefault(); cs.showModal(); }
     if (cs.open && (e.target === cs || e.target.closest('[data-close]'))) cs.close();
     const k = e.target.closest('[data-ids]');
-    if (k) { const t = k.dataset.kit || '', list = k.dataset.ids.split(',').map(byId).filter(Boolean).map(p => Object.assign(item(p), t ? { kind: (p.kind || '') + ' · ' + t } : {})); const n = YM.addKp(list); toast(n ? 'В КП добавлено: ' + YM.word(n, 'позиция', 'позиции', 'позиций') : 'Комплект уже в списке КП'); }
+    if (k) { const t = k.dataset.kit || '', list = k.dataset.ids.split(',').map(byId).filter(Boolean).map(p => Object.assign(item(p), t ? { kind: (p.kind || '') + ' · ' + t } : {})); const n = YM.addKp(list); toast(n ? 'В КП: +' + YM.word(n, 'позиция', 'позиции', 'позиций') : 'Комплект уже в КП'); }
     const a = e.target.closest('[data-add]');
-    if (a) { const v = JSON.parse(a.dataset.add), list = [].concat(v); if (!Array.isArray(v)) { const A = window.YMALIAS || {}, ids = [v.id, (A[v.id] || {}).id].filter(Boolean); if (ids.some(i => YM.inKp(i))) { ids.forEach(i => YM.removeKp(i)); toast('Убрано из списка КП'); return; } } const n = YM.addKp(list); toast(n ? (list.length > 1 ? 'В КП добавлено: ' + YM.word(n, 'позиция', 'позиции', 'позиций') : 'Добавлено в КП') : 'Уже в списке КП'); }
+    if (a) { const v = JSON.parse(a.dataset.add), list = [].concat(v); if (!Array.isArray(v)) { const A = window.YMALIAS || {}, ids = [v.id, (A[v.id] || {}).id].filter(Boolean); if (ids.some(i => YM.inKp(i))) { ids.forEach(i => YM.removeKp(i)); toast('Убрано из КП'); return; } } const n = YM.addKp(list); toast(n ? (list.length > 1 ? 'В КП: +' + YM.word(n, 'позиция', 'позиции', 'позиций') : 'Добавлено в КП') : 'Уже в КП'); }
   });
   let tt;
   function toast(text) {
     let t = $('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
-    t.innerHTML = `<span>${YM.esc(text)}</span><a href="/kp/">Открыть список КП</a>`;
+    t.innerHTML = `<span>${YM.esc(text)}</span><a href="/kp/">Открыть КП</a>`;
     t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 3200);
   }
 
@@ -96,11 +97,11 @@
         <a class="kpi-im" href="${YM.esc(x.url)}"${ext(x.url)}><img src="${YM.esc(x.img)}" alt=""></a>
         <div class="kpi-tx"><a class="kpi-nm" href="${YM.esc(x.url)}"${ext(x.url)}>${YM.esc(x.name)}</a><small>${YM.esc(x.kind)}</small></div>
         <div class="kpi-q" aria-label="Количество"><button type="button" data-q="-1" aria-label="Меньше">−</button><span>${x.qty || 1}</span><button type="button" data-q="1" aria-label="Больше">+</button></div>
-        <div class="kpi-pr">${x.price ? `<b>${YM.rub(x.price * (x.qty || 1))}</b><small>${(x.qty || 1) > 1 ? YM.rub(x.price) + ' за шт.' : 'в лизинг от\u00a0' + YM.rub(YM.lease(x.price)) + '/\u2060мес'}</small>` : '<span class="ask">Цену уточнит менеджер</span>'}</div>
+        <div class="kpi-pr">${x.price ? `<b>${YM.rub(x.price * (x.qty || 1))}</b><small>${(x.qty || 1) > 1 ? YM.rub(x.price) + ' за шт.' : (x.price >= LMIN ? 'в лизинг от\u00a0' + YM.rub(YM.lease(x.price)) + '/\u2060мес' : '')}</small>` : '<span class="ask">Цену уточнит менеджер</span>'}</div>
         <button class="kpi-x" type="button" data-rm aria-label="Убрать из списка">✕</button></article>`).join('');
       $('#kpN').textContent = items.length ? 'В списке ' + YM.word(items.length, 'позиция', 'позиции', 'позиций') : 'Список пуст';
       $('#kpSum').textContent = sum ? YM.rub(sum) : items.length ? 'по запросу' : '—';
-      $('#kpLease').textContent = sum ? 'в лизинг от\u00a0' + YM.rub(YM.lease(sum)) + '/\u2060мес, пример: аванс 10 %, 36 месяцев' : '';
+      $('#kpLease').textContent = sum >= LMIN ? 'в лизинг от\u00a0' + YM.rub(YM.lease(sum)) + '/\u2060мес, пример: аванс 10 %, 36 месяцев' : '';
       $('#kpUn').textContent = un && sum ? 'Без цены ' + YM.word(un, 'позиция', 'позиции', 'позиций') + ': её уточнит менеджер' : '';
       /* счёт только когда у всех позиций есть цена */
       const inv = $('#optInv'), canInv = items.length && !un;
@@ -156,7 +157,7 @@
         <button class="fav-x" type="button" data-unfav aria-label="Убрать из избранного">${HEART}</button>
         <a href="${YM.esc(x.url)}"${ext(x.url)}><img src="${YM.esc(x.img)}" alt="" loading="lazy"></a>
         <a class="fc-nm" href="${YM.esc(x.url)}"${ext(x.url)}>${YM.esc(x.name)}</a><small>${YM.esc(x.kind)}</small>
-        <span class="fc-pr">${x.price ? YM.rub(x.price) : 'цена по запросу'}</span>${x.price ? `<span class="fc-lz">в лизинг от\u00a0${YM.rub(YM.lease(x.price))}/\u2060мес</span>` : ''}
+        <span class="fc-pr">${x.price ? YM.rub(x.price) : 'цена по запросу'}</span>${x.price >= LMIN ? `<span class="fc-lz">в лизинг от\u00a0${YM.rub(YM.lease(x.price))}/\u2060мес</span>` : ''}
         <div class="fc-acts"><button class="btn ${on ? 'line on' : 'grad'}" type="button" data-tokp>${on ? 'В КП ✓' : 'В КП'}</button><button class="hrt" type="button" data-unfav aria-label="Убрать из избранного">${HEART}</button></div></article>`; }).join('');
     }
     grid.addEventListener('click', e => {
@@ -165,7 +166,7 @@
       if (e.target.closest('[data-unfav]')) YM.toggleFav(x);
       if (e.target.closest('[data-tokp]')) { YM.inKp(x.id) ? YM.removeKp(x.id) : YM.addKp([x]); }
     });
-    $('#favAll').addEventListener('click', () => { const n = YM.addKp(YM.fav()); toast(n ? 'В КП добавлено: ' + YM.word(n, 'позиция', 'позиции', 'позиций') : 'Всё избранное уже в списке КП'); });
+    $('#favAll').addEventListener('click', () => { const n = YM.addKp(YM.fav()); toast(n ? 'В КП: +' + YM.word(n, 'позиция', 'позиции', 'позиций') : 'Избранное уже в КП'); });
     $('#favShare').addEventListener('click', () => {
       const ids = YM.fav().map(x => x.id).filter(byId);
       const url = location.href.split(/[?#]/)[0] + '?ids=' + ids.join(',');
@@ -281,7 +282,7 @@
     const set = () => {
       const i = $('input:checked', vf), it = JSON.parse(i.dataset.item);
       $$('[data-price]').forEach(el => (el.textContent = it.price ? YM.rub(it.price) : 'Цена по запросу'));
-      $$('[data-lz]').forEach(el => (el.textContent = it.price ? 'в лизинг от\u00a0' + YM.rub(YM.lease(it.price)) + '/\u2060мес' : ''));
+      $$('[data-lz]').forEach(el => (el.textContent = it.price >= (window.LMIN || 100000) ? 'в лизинг от\u00a0' + YM.rub(YM.lease(it.price)) + '/\u2060мес' : ''));
       buy.forEach(b => { b.dataset.add = JSON.stringify(it); });
       $$('[data-fav].pd-fav').forEach(b => { b.dataset.fav = JSON.stringify(it); });
       paintFav(); paintKp();
