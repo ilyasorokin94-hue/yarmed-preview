@@ -1150,10 +1150,10 @@ a.svc:hover { border-color: var(--blue); transform: translateY(-2px); box-shadow
   .bx, .bh-in, .fband { grid-template-columns: minmax(0, 1fr); }
   .bx-side { display: flex; flex-wrap: wrap; column-gap: 24px; row-gap: 10px; align-items: center; }
 
-  .rail { grid-auto-columns: 164px; }
+  .rail { grid-auto-columns: 176px; }
   .rl-i { padding: 12px; grid-template-rows: 96px auto auto; }
   .rl-i img { height: 96px; }
-  .rl-i b { font-size: 0.86rem; }
+  .rl-i b { font-size: 0.84rem; }
   .rl-i small { font-size: 0.72rem; }
 
   /* «С этим подбирают»: строка — картинка слева, название справа */
