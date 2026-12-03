@@ -8,9 +8,7 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/png" sizes="32x32" href="start/img/logo/favicon-32.png">
 <link rel="apple-touch-icon" href="start/img/logo/favicon-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;1,400&family=Manrope:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/fonts-home.css">
 <style>
 /* Layout: схема главной Stomart (баннер → бренды → разделы → бенто магазина → витрины → тёмная полоса услуг → доверие),
    колонка 1240px. Усиление: бренды под баннером работают как вкладки слайдера, в слайде цена, лизинг и КП.
@@ -2554,7 +2552,7 @@ html:root .hx-ic .hx-kpl, html:root .hx-ic .hx-fav {display: none; }
           <label for="f-phone">Телефон или почта<input type="tel" id="f-phone" autocomplete="tel" placeholder="+7"></label>
         </div>
         <label class="chk" for="f-lease"><input type="checkbox" id="f-lease">Рассчитать лизинг</label>
-        <label class="chk" for="f-ok"><input type="checkbox" id="f-ok">Согласен на обработку персональных данных</label>
+        <label class="chk" for="f-ok"><input type="checkbox" id="f-ok"><span>Даю <a href="soglasie.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a> и принимаю <a href="policy.html" target="_blank" rel="noopener">политику</a></span></label>
         <div class="row"><button class="btn dark" type="submit">Отправить запрос</button><span class="status" role="status"></span></div>
       </form>
     </div>
@@ -2571,7 +2569,7 @@ html:root .hx-ic .hx-kpl, html:root .hx-ic .hx-fav {display: none; }
         <label class="fl"><input type="text" name="clinic" placeholder=" " autocomplete="organization"><span>Клиника или ИНН</span></label>
         <label class="fl"><input type="tel" name="contact" placeholder=" " autocomplete="tel"><span>Телефон или почта</span></label>
         <label class="fxc"><input type="checkbox" name="lease"><i></i>Рассчитать лизинг</label>
-        <label class="fxc"><input type="checkbox" name="ok"><i></i>Согласен на обработку персональных данных</label>
+        <label class="fxc"><input type="checkbox" name="ok"><i></i><span>Даю <a href="soglasie.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a> и принимаю <a href="policy.html" target="_blank" rel="noopener">политику</a></span></label>
         <div class="fx-row"><button class="btn grad" type="submit">Отправить запрос</button><span class="status" role="status"></span></div>
       </form>
       <div class="fx1-stage">
@@ -2671,7 +2669,7 @@ html:root .hx-ic .hx-kpl, html:root .hx-ic .hx-fav {display: none; }
       <label>Клиника или ИНН<input type="text" name="clinic" autocomplete="organization"></label>
       <label>Телефон или почта<input type="tel" name="contact" autocomplete="tel" placeholder="+7"></label>
       <label class="chk"><input type="checkbox" name="lease">Рассчитать лизинг</label>
-      <label class="chk"><input type="checkbox" name="ok">Согласен на обработку персональных данных</label>
+      <label class="chk"><input type="checkbox" name="ok"><span>Даю <a href="soglasie.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a> и принимаю <a href="policy.html" target="_blank" rel="noopener">политику</a></span></label>
       <button class="btn grad" type="submit">Отправить запрос</button>
       <span class="status" role="status"></span>
     </form>
@@ -2718,7 +2716,7 @@ html:root .hx-ic .hx-kpl, html:root .hx-ic .hx-fav {display: none; }
   <form id="callForm" novalidate>
     <label for="c-name">Имя<input type="text" id="c-name" autocomplete="name"></label>
     <label for="c-phone">Телефон<input type="tel" id="c-phone" autocomplete="tel" placeholder="+7"></label>
-    <label class="chk" for="c-ok"><input type="checkbox" id="c-ok">Согласен на обработку персональных данных</label>
+    <label class="chk" for="c-ok"><input type="checkbox" id="c-ok"><span>Даю <a href="soglasie.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a> и принимаю <a href="policy.html" target="_blank" rel="noopener">политику</a></span></label>
     <div class="row"><button class="btn dark" type="submit">Жду звонка</button><span class="status" role="status"></span></div>
   </form>
 </dialog>
@@ -2732,7 +2730,7 @@ html:root .hx-ic .hx-kpl, html:root .hx-ic .hx-fav {display: none; }
     <label for="k-clinic">Клиника или ИНН<input type="text" id="k-clinic" autocomplete="organization"></label>
     <label for="k-phone">Телефон или почта<input type="tel" id="k-phone" autocomplete="tel" placeholder="+7"></label>
     <label class="chk" for="k-lease"><input type="checkbox" id="k-lease">Рассчитать лизинг</label>
-    <label class="chk" for="k-ok"><input type="checkbox" id="k-ok">Согласен на обработку персональных данных</label>
+    <label class="chk" for="k-ok"><input type="checkbox" id="k-ok"><span>Даю <a href="soglasie.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a> и принимаю <a href="policy.html" target="_blank" rel="noopener">политику</a></span></label>
     <div class="row"><button class="btn dark" type="submit">Отправить запрос</button><span class="status" role="status"></span></div>
   </form>
 </dialog>
@@ -4258,4 +4256,6 @@ window.V6 = { st: {"sh": 0, "he": 0, "bt": 0, "ct": 0, "bn": 0, "ht": 0, "kt": 0
   });
 })();
 </script>
+
+<div class="ckb" id="ckb" hidden><p>Сайт использует cookie и Яндекс Метрику для работы списка КП и статистики посещений. Подробнее в <a href="policy.html">политике обработки персональных данных</a>.</p><button class="btn grad" type="button" id="ckbOk">Понятно</button></div>
 </html>

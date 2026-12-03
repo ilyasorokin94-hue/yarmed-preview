@@ -427,3 +427,13 @@ document.addEventListener('click', function (e) {
   f.title = b.getAttribute('aria-label') || 'Видео';
   b.replaceWith(f);
 });
+
+/* 03.12.2026: уведомление о cookie (один раз, запоминается в браузере) */
+function ymCkb() {
+  var b = document.getElementById('ckb'); if (!b) return;
+  var seen = false; try { seen = localStorage.getItem('ym_ckb') === '1'; } catch (e) {}
+  if (!seen) b.hidden = false;
+  var ok = document.getElementById('ckbOk');
+  if (ok) ok.addEventListener('click', function () { b.hidden = true; try { localStorage.setItem('ym_ckb', '1'); } catch (e) {} });
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ymCkb); else setTimeout(ymCkb, 0);

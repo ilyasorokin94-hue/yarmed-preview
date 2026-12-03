@@ -8,9 +8,7 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://yarmed.com/contacts/">
 <link rel="icon" type="image/png" sizes="32x32" href="start/img/logo/favicon-32.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap">
+<link rel="stylesheet" href="assets/fonts-main.css">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body data-page="contacts">
@@ -90,7 +88,7 @@
 <form class="form2 rq" data-req="Вопрос с сайта" novalidate>
   <label class="full">Что вас интересует<textarea name="what" rows="3" placeholder="Модель, кабинет или задача"></textarea></label>
   <label class="full">Телефон или почта<input type="tel" name="contact" autocomplete="tel" placeholder="+7"></label>
-  <label class="chk full"><input type="checkbox" name="ok">Согласен на обработку персональных данных</label>
+  <label class="chk full"><input type="checkbox" name="ok"><span>Даю <a href="soglasie.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a> и принимаю <a href="policy.html" target="_blank" rel="noopener">политику</a></span></label>
   <div class="full row"><button class="btn grad" type="submit">Отправить</button><span class="status" role="status"></span></div>
   
 </form></section>
@@ -133,5 +131,6 @@
 </dialog>
 <script src="assets/products.js"></script>
 <script src="assets/site.js"></script>
+<div class="ckb" id="ckb" hidden><p>Сайт использует cookie и Яндекс Метрику для работы списка КП и статистики посещений. Подробнее в <a href="policy.html">политике обработки персональных данных</a>.</p><button class="btn grad" type="button" id="ckbOk">Понятно</button></div>
 </body>
 </html>
