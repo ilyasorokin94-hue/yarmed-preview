@@ -75,7 +75,7 @@
   let tt;
   function toast(text) {
     let t = $('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
-    t.innerHTML = `<span>${YM.esc(text)}</span><a href="kp.html">Открыть список КП</a>`;
+    t.innerHTML = `<span>${YM.esc(text)}</span><a href="/kp/">Открыть список КП</a>`;
     t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 3200);
   }
 
@@ -130,7 +130,7 @@
       if (form.contact.value.trim().length < 5) { st.textContent = 'Укажите телефон или почту, чтобы мы могли ответить.'; return; }
       if (!form.ok.checked) { st.textContent = 'Отметьте согласие на обработку данных.'; return; }
       YM.send({ type: form.type.value, items: YM.kp(), what: form.what.value.trim(), clinic: form.clinic.value.trim(), contact: form.contact.value.trim(), lease: form.lease.checked, from: 'страница КП' });
-      YM.clearKp(); location.href = 'sent.html';
+      YM.clearKp(); location.href = '/kp/sent/';
     });
     addEventListener('ymstore', draw); draw();
   }
@@ -203,7 +203,7 @@
       if (!pf.ok.checked) { st.textContent = 'Отметьте согласие на обработку данных.'; return; }
       const project = [pf.city.value.trim(), pf.area.value ? pf.area.value + ' м²' : '', pf.stage.value].filter(Boolean).join(', ');
       YM.send({ type: 'Расчёт проекта', items: YM.kp(), project, contact: pf.contact.value.trim(), from: 'страница «Стоматология под ключ»' });
-      location.href = 'sent.html';
+      location.href = '/kp/sent/';
     });
   }
 
@@ -386,7 +386,7 @@
     if (!f.ok.checked) { st.textContent = 'Отметьте согласие на обработку данных.'; return; }
     const what = $$('input:not([type=checkbox]):not([name=contact]), select, textarea', f).map(i => i.value.trim()).filter(Boolean).join('; ');
     YM.send({ type: f.dataset.req, items: [], what, contact: c.value.trim(), from: document.title.split(' | ')[0] });
-    location.href = 'sent.html';
+    location.href = '/kp/sent/';
   }));
 
   /* ---------- калькулятор лизинга: модель лизинговой компании-партнёра (сверено 19.11.2026, см. tekst/otvety.py) ----------

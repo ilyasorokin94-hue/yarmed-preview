@@ -6,7 +6,7 @@
 (function () {
   'use strict';
   const meta = n => { const m = document.querySelector('meta[name="' + n + '"]'); return m ? m.content : ''; };
-  const LEAD = meta('ym-lead'), METRIKA = +meta('ym-metrika') || 0, SENT = meta('ym-sent') || 'sent.html';
+  const LEAD = meta('ym-lead'), METRIKA = +meta('ym-metrika') || 0, SENT = meta('ym-sent') || '/kp/sent/';
   const T0 = Date.now();
   const $ = (s, r) => (r || document).querySelector(s);
   const goal = g => { try { if (METRIKA && typeof window.ym === 'function') window.ym(METRIKA, 'reachGoal', g); } catch (e) {} };
