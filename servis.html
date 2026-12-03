@@ -10,6 +10,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="start/img/logo/favicon-32.png">
 <link rel="stylesheet" href="assets/fonts-main.css">
 <link rel="stylesheet" href="assets/site.css">
+<meta name="ym-lead" content="/local/ajax/zayavka.php">
 </head>
 <body data-page="servis">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -88,7 +89,7 @@
 <form class="form2 rq" data-req="Заявка на ремонт" novalidate>
   <label>Оборудование<input type="text" name="what" placeholder="Например, установка Castellini SKEMA 6"></label><label>Город<input type="text" name="city" placeholder="Москва"></label><label class="full">Что случилось<textarea name="problem" rows="3" placeholder="Не включается, шумит, ошибка на экране…"></textarea></label>
   <label class="full">Телефон или почта<input type="tel" name="contact" autocomplete="tel" placeholder="+7"></label>
-  <label class="chk full"><input type="checkbox" name="ok"><span>Даю <a href="soglasie.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a> и принимаю <a href="policy.html" target="_blank" rel="noopener">политику</a></span></label>
+  <label class="chk full"><input type="checkbox" name="ok"><span>Даю <a href="soglasie.html">согласие на обработку персональных данных</a> и принимаю <a href="policy.html">политику</a></span></label>
   <div class="full row"><button class="btn grad" type="submit">Отправить заявку</button><span class="status" role="status"></span></div>
   
 </form>
@@ -132,5 +133,6 @@
 <script src="assets/products.js"></script>
 <script src="assets/site.js"></script>
 <div class="ckb" id="ckb" hidden><p>Сайт использует cookie и Яндекс Метрику для работы списка КП и статистики посещений. Подробнее в <a href="policy.html">политике обработки персональных данных</a>.</p><button class="btn grad" type="button" id="ckbOk">Понятно</button></div>
+<script src="assets/zayavka.js" defer></script>
 </body>
 </html>

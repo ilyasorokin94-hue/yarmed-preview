@@ -20,6 +20,7 @@
     inFav: id => read('fav').some(x => x.id === id),
     /* добавить позиции; уже лежащие в списке не дублируются. Возвращает, сколько добавилось новых */
     addKp(items) {
+      const A = window.YMALIAS || {}; items = items.map(it => A[it.id] ? Object.assign({}, it, A[it.id]) : it);
       const list = read('kp'); let added = 0;
       items.forEach(it => { if (!list.some(x => x.id === it.id)) { list.push(Object.assign({ qty: 1 }, it)); added++; } });
       write('kp', list); return added;
@@ -28,6 +29,7 @@
     setQty(id, q) { write('kp', read('kp').map(x => x.id === id ? Object.assign({}, x, { qty: Math.max(1, Math.min(99, q)) }) : x)); },
     clearKp() { write('kp', []); },
     toggleFav(it) {
+      if ((window.YMALIAS || {})[it.id]) it = Object.assign({}, it, window.YMALIAS[it.id]);
       const list = read('fav'), on = list.some(x => x.id === it.id);
       write('fav', on ? list.filter(x => x.id !== it.id) : list.concat([it])); return !on;
     },
@@ -134,7 +136,7 @@
   }
 
   /* ---------- Избранное ---------- */
-  if (page === 'fav') {
+  if (page === 'fav' || page === 'favorites') {
     const grid = $('#favGrid'), empty = $('#favEmpty'), bar = $('#favBar'), msg = $('#favMsg');
     const HEART = '<svg class="ico" style="width:20px;height:20px"><use href="#i-heart"/></svg>';
     /* ссылка от коллеги: ?ids=… показывает его список и предлагает сохранить */

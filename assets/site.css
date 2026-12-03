@@ -1104,3 +1104,5 @@ a.svc:hover { border-color: var(--blue); transform: translateY(-2px); box-shadow
 .ckb p { margin: 0; font-size: .9rem; }
 .ckb a { color: inherit; text-decoration: underline; }
 @media (max-width: 560px) { .ckb { flex-direction: column; align-items: stretch; } }
+
+@media (max-width: 960px) { .ckb { bottom: calc(74px + env(safe-area-inset-bottom, 0px)); } }
