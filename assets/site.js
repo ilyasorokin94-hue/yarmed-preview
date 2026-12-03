@@ -369,6 +369,119 @@
     if (!reduce) st.addEventListener('pointermove', e => { const r = st.getBoundingClientRect(); st.style.setProperty('--mx', ((e.clientX - r.left) / r.width - 0.5).toFixed(3)); st.style.setProperty('--my', ((e.clientY - r.top) / r.height - 0.5).toFixed(3)); });
   });
 
+  /* ---------- 03.12.2026 верх раздела «по кругу»: модели сами сдвигаются по кольцу, листаются пальцем ----------
+     Передняя карточка открывает товар, боковая сначала выезжает вперёд. ?hero=lenta: те же карточки лентой,
+     ?pauza=1000: другая пауза между шагами (мс). Автопрокрутка стоит, пока блок не виден, под курсором и после касания. */
+  $$('[data-orb]').forEach(orb => {
+    const ring = $('.orb-ring', orb), cards = $$('.orb-c', orb), dots = $$('.orb-d', orb), n = cards.length;
+    if (n < 2) return;
+    const qs = new URLSearchParams(location.search);
+    const mode = orb.dataset.mode = qs.get('hero') === 'lenta' ? 'lenta' : 'krug';
+    const HOLD = Math.min(8000, Math.max(500, +qs.get('pauza') || 1700)), MOVE = 700, IDLE = 4000;
+    orb.style.setProperty('--hold', HOLD + 'ms');
+    let a = 0, from = 0, to = 0, t0 = 0, raf = 0, timer = 0, W = 0, CW = 0, seen = true, hover = false, idleUntil = 0;
+    let drag = false, moved = false, pid = null, sx = 0, sy = 0, sa = 0, lx = 0, lt = 0, vx = 0;
+    const ease = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+    const mod = i => ((i % n) + n) % n;
+    const near = d => { d = mod(d); return d > n / 2 ? d - n : d; };
+    const radius = () => Math.min(W * .36, CW * 1.05);
+    const step = () => mode === 'krug' ? radius() * .9 : CW + 14;
+    const measure = () => { W = ring.clientWidth; CW = cards[0].offsetWidth; };
+    const place = () => {
+      const R = radius();
+      for (let i = 0; i < n; i++) {
+        let r = mod(i - a); if (r > n / 2) r -= n;
+        let x, y, s, o, f, t, ry = 0;
+        if (mode === 'krug') {
+          const th = r * 2 * Math.PI / n, c = Math.cos(th);
+          f = (c + 1) / 2; x = Math.sin(th) * R; y = -(1 - c) * 22; ry = -Math.sin(th) * 26;   // боковые чуть повёрнуты, как на кольце
+          s = 1.1 / (1.1 + (1 - c)); o = .25 + .75 * Math.pow(f, .8); t = Math.max(0, Math.min(1, 1.9 - Math.abs(r)));   // дальние меньше и выше
+        } else {
+          const ar = Math.abs(r);
+          f = 1 - Math.min(ar, 1); x = r * (CW + 14); y = 0; s = 1 - .08 * Math.min(ar, 1); o = ar > 1.5 ? Math.max(0, 1 - (ar - 1.5) * 2) : 1; t = 1;
+        }
+        const el = cards[i];
+        el.style.transform = `translate(-50%, -50%) translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) perspective(900px) rotateY(${ry.toFixed(1)}deg) scale(${s.toFixed(3)})`;
+        el.style.opacity = o.toFixed(3);
+        el.style.zIndex = String(10 + Math.round(f * 100));
+        el.style.setProperty('--t', t.toFixed(2));
+        el.style.setProperty('--f', f.toFixed(2));
+      }
+      const cur = mod(Math.round(a));
+      dots.forEach((d, j) => d.classList.toggle('on', j === cur));
+    };
+    const stop = () => { clearTimeout(timer); orb.classList.remove('run'); };
+    const schedule = () => {
+      stop();
+      if (reduce || !seen || hover || drag || raf) return;
+      const wait = idleUntil - Date.now();
+      if (wait > 0) { timer = setTimeout(schedule, wait); return; }
+      void orb.offsetWidth; orb.classList.add('run');          // полоска у точки: сколько до следующего шага
+      timer = setTimeout(() => go(Math.round(to) + 1), HOLD);
+    };
+    const tick = now => {
+      const p = Math.min(1, (now - t0) / MOVE);
+      a = from + (to - from) * ease(p); place();
+      if (p < 1) raf = requestAnimationFrame(tick); else { raf = 0; a = to; schedule(); }
+    };
+    const go = target => {
+      stop(); cancelAnimationFrame(raf); raf = 0;
+      from = a; to = target;
+      if (reduce) { a = to; place(); return; }
+      t0 = performance.now(); raf = requestAnimationFrame(tick);
+    };
+    const user = () => { idleUntil = Date.now() + IDLE; };
+    const front = () => mod(Math.round(a));
+
+    ring.addEventListener('pointerdown', e => {
+      if (e.button > 0) return;
+      pid = e.pointerId; sx = lx = e.clientX; sy = e.clientY; sa = a; vx = 0; lt = performance.now();
+      drag = true; moved = false;
+    });
+    ring.addEventListener('pointermove', e => {
+      if (!drag || e.pointerId !== pid) return;
+      const dx = e.clientX - sx;
+      if (!moved) {
+        if (Math.abs(dx) < 8) return;
+        if (Math.abs(e.clientY - sy) > Math.abs(dx)) { drag = false; return; }   // вертикальная прокрутка страницы
+        moved = true; stop(); cancelAnimationFrame(raf); raf = 0; sa = a; sx = e.clientX;
+        try { ring.setPointerCapture(pid); } catch (err) {}
+      }
+      const now = performance.now(); vx = (e.clientX - lx) / Math.max(1, now - lt); lx = e.clientX; lt = now;
+      a = sa - (e.clientX - sx) / step(); place();
+    });
+    const end = () => {
+      if (!drag) return;
+      drag = false;
+      if (moved) {                                   // один жест: на одну-две модели, короткий рывок тоже листает
+        let k = Math.round(a - vx * 80 / step()) - Math.round(sa);
+        if (!k && Math.abs(lx - sx) > 30) k = lx < sx ? 1 : -1;
+        user(); go(Math.round(sa) + Math.max(-2, Math.min(2, k)));
+      }
+    };
+    ring.addEventListener('pointerup', end);
+    ring.addEventListener('pointercancel', () => { drag = false; if (moved) { user(); go(Math.round(a)); } });
+    ring.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hover = true; stop(); } });
+    ring.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { hover = false; schedule(); } });
+    cards.forEach((c, j) => {
+      c.addEventListener('dragstart', e => e.preventDefault());
+      c.addEventListener('click', e => {
+        if (moved) { e.preventDefault(); moved = false; return; }
+        if (j !== front()) { e.preventDefault(); user(); go(Math.round(a) + near(j - front())); }
+      });
+      c.addEventListener('focus', () => { if (c.matches(':focus-visible') && j !== front()) { user(); go(Math.round(a) + near(j - front())); } });
+    });
+    $$('.orb-ar', orb).forEach(b => b.addEventListener('click', () => { user(); go(Math.round(raf ? to : a) + +b.dataset.d); }));
+    dots.forEach((d, j) => d.addEventListener('click', () => { user(); go(Math.round(a) + near(j - front())); }));
+    orb.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); user(); go(Math.round(raf ? to : a) + (e.key === 'ArrowRight' ? 1 : -1)); }
+    });
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => { seen = es[0].isIntersecting; if (seen) schedule(); else stop(); }, { threshold: .4 }).observe(ring);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else schedule(); });
+    addEventListener('resize', () => { measure(); place(); });
+    measure(); place(); schedule();
+  });
+
   /* ---------- бренды: фильтр по стране ---------- */
   const chips = $('#bchips');
   if (chips) chips.addEventListener('click', e => {

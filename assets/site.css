@@ -1105,6 +1105,58 @@ a.svc:hover { border-color: var(--blue); transform: translateY(-2px); box-shadow
 .ckb a { color: inherit; text-decoration: underline; }
 @media (max-width: 560px) { .ckb { flex-direction: column; align-items: stretch; } }
 
+/* ---------- 03.12.2026 верх раздела «по кругу» (пробуем на стоматологических установках; build.py ORB_PILOT) ----------
+   Карточки моделей стоят на кольце и сами сдвигаются; палец листает, передняя карточка открывает товар.
+   ?hero=lenta на странице: те же карточки лентой. Положение карточек считает sayt.js (data-orb). */
+.sx.orbx { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-template-areas: "tx orb" "act orb"; align-items: start; row-gap: 0; }
+.orbx .sx-tx { grid-area: tx; align-self: end; }
+.orbx .sx-act { grid-area: act; animation: rise .5s ease-out both; }
+.orbx .orb { grid-area: orb; align-self: center; }
+.orb { position: relative; -webkit-user-select: none; user-select: none; }
+.orb-ring { position: relative; height: 440px; touch-action: pan-y; border-radius: 28px; overflow: hidden; isolation: isolate;
+  background: radial-gradient(ellipse 72% 58% at 50% 44%, #fff 0%, var(--stage) 66%, var(--stage2) 100%); }
+.orb-floor { position: absolute; left: 7%; right: 7%; top: 63%; height: 26%; border-radius: 50%; z-index: 0;
+  border: 1px solid rgba(31, 59, 115, .10); background: radial-gradient(closest-side, rgba(31, 59, 115, .10), rgba(31, 59, 115, 0)); }
+.orb-c { position: absolute; left: 50%; top: 46%; width: 250px; display: grid; padding: 12px 12px 14px; border-radius: 22px; background: #fff; color: inherit;
+  box-shadow: 0 16px 36px rgba(14, 26, 44, calc(.04 + var(--f, 1) * .12)); transform: translate(-50%, -50%); will-change: transform, opacity; -webkit-tap-highlight-color: transparent; }
+.orb-c:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+.orb-im { display: block; aspect-ratio: 4 / 3; }
+.orb-im img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.orb-tx { display: grid; gap: 4px; padding: 8px 44px 0 4px; min-width: 0; opacity: var(--t, 1); }
+.orb-tx b { font-size: 0.92rem; font-weight: 800; line-height: 1.22; color: var(--ink); min-height: 2.44em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.orb-tx span { font-size: 0.86rem; font-weight: 700; color: var(--blue-ink); white-space: nowrap; }
+.orb-go { position: absolute; right: 12px; bottom: 14px; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--grad); color: #fff; opacity: var(--t, 1); box-shadow: 0 6px 14px rgba(10, 124, 232, .3); }
+.orb-go .ico { width: 18px; height: 18px; }
+.orb[data-mode="lenta"] .orb-floor { display: none; }
+.orb-nav { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 14px; }
+.orb-ar { width: 40px; height: 40px; flex: none; border-radius: 50%; border: 1px solid var(--line); background: #fff; display: grid; place-items: center; color: var(--navy); cursor: pointer; transition: background .2s, border-color .2s; }
+.orb-ar:hover { background: var(--soft); border-color: #9FD5F3; }
+.orb-ar .ico { width: 18px; height: 18px; }
+.orb-ar[data-d="-1"] .ico { transform: scaleX(-1); }
+.orb-dots { display: flex; gap: 6px; align-items: center; }
+.orb-d { position: relative; width: 8px; height: 8px; padding: 0; border: 0; border-radius: 99px; background: #CBD5E1; overflow: hidden; cursor: pointer; transition: width .3s, background .3s; }
+.orb-d::after { content: ""; position: absolute; inset: -10px -3px; }
+.orb-d i { position: absolute; inset: 0; border-radius: inherit; background: var(--blue-ink); transform-origin: 0 50%; transform: scaleX(0); }
+.orb-d.on { width: 30px; background: #CFE3F5; }
+.orb-d.on i { transform: scaleX(1); }
+.orb.run .orb-d.on i { animation: orbp var(--hold, 1700ms) linear both; }
+@keyframes orbp { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (max-width: 960px) {
+  .sx.orbx { grid-template-columns: minmax(0, 1fr); grid-template-areas: "tx" "orb" "act"; gap: 0; }
+  .orbx .orb { margin: 12px -16px 0; }
+  .orb-ring { height: 300px; border-radius: 0; background: radial-gradient(ellipse 78% 62% at 50% 44%, #fff 0%, var(--stage) 62%, rgba(238, 243, 248, 0) 100%); }
+  .orb-floor { left: 4%; right: 4%; top: 62%; height: 26%; }
+  .orb-c { top: 49%; width: 204px; padding: 10px 10px 12px; border-radius: 20px; }
+  .orb-tx { padding: 6px 38px 0 2px; gap: 2px; }
+  .orb-tx b { font-size: 0.84rem; }
+  .orb-tx span { font-size: 0.8rem; }
+  .orb-go { width: 30px; height: 30px; right: 10px; bottom: 12px; }
+  .orb-go .ico { width: 16px; height: 16px; }
+  .orb-nav { margin-top: 6px; }
+  .orbx .sx-act { margin-top: 14px; }
+  .orbx .lead { margin-top: 0; }
+}
+
 @media (max-width: 960px) { .ckb { bottom: calc(74px + env(safe-area-inset-bottom, 0px)); } }
 
 /* ===== Вёрстка 03.12.2026 (замечания Ильи с телефона): текст не выходит за рамки, карточки без пустого места.
