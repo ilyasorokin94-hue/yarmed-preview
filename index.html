@@ -2213,7 +2213,7 @@ html:root .hx-ic .hx-kpl, html:root .hx-ic .hx-fav {display: none; }
       <a href="#kits">Оснащение кабинета</a>
       <a href="https://yarmed.com/services/" target="_blank" rel="noopener">Сервис</a>
       <a href="#kp">Лизинг</a>
-      <a href="#projects">Проекты</a>
+      
       <span class="gap"></span>
       <a class="sm" href="https://yarmed.com/about/" target="_blank" rel="noopener">О компании</a>
       <a class="sm" href="brands.html">Бренды</a>
@@ -2493,23 +2493,7 @@ html:root .hx-ic .hx-kpl, html:root .hx-ic .hx-fav {display: none; }
   </section>
 
   <!-- Наши проекты -->
-  <section class="lazy-block sec in" id="projects">
-    <div class="sec-head"><div class="sh5"><h2>Наши проекты</h2><p>Клиники, которые мы оснастили и открыли</p></div><a class="seeall" href="https://yarmed.com/info/reviews/" target="_blank" rel="noopener">Все проекты <i aria-hidden="true">↗</i></a></div>
-    <div class="projs">
-      <a class="proj pj" href="https://yarmed.com/info/reviews/" target="_blank" rel="noopener"><div class="pj-ph"><img src="start/img/p/ustanovka-castellini-skema6.webp" alt="" loading="lazy"></div>
-        <h3>Swiss beauty Clinic</h3><p>Оснащение клиники</p><em>Смотреть проект <svg class="ico"><use href="#i-aright"/></svg></em></a>
-      <a class="proj pj" href="https://yarmed.com/info/reviews/" target="_blank" rel="noopener"><div class="pj-ph"><img src="start/img/p/ustanovka-sternweber-s380.webp" alt="" loading="lazy"></div>
-        <h3>Клиника «Белый Сад»</h3><p>Москва, гостиница «Метрополь»</p><em>Смотреть проект <svg class="ico"><use href="#i-aright"/></svg></em></a>
-      <button class="proj pj next" type="button" data-kp="Открытие клиники под ключ"><div class="pj-ph"><img src="start/img/logo/yarmed-znak.svg" alt="" loading="lazy"></div>
-        <h3>Ваша клиника</h3><p>Посчитаем проект, оснащение и сроки для вашего помещения</p><em>Получить расчёт <svg class="ico"><use href="#i-aright"/></svg></em></button>
-    </div>
-    <div class="px px1">
-      <a class="rw" href="https://yarmed.com/info/reviews/" target="_blank" rel="noopener"><b>Swiss beauty Clinic</b><span class="d">Оснащение клиники</span><i class="px-lnk">Смотреть проект</i><span class="ph"><img src="start/img/p/ustanovka-castellini-skema6.webp" alt="" loading="lazy"></span></a>
-      <a class="rw" href="https://yarmed.com/info/reviews/" target="_blank" rel="noopener"><b>Клиника «Белый Сад»</b><span class="d">Москва, гостиница «Метрополь»</span><i class="px-lnk">Смотреть проект</i><span class="ph"><img src="start/img/p/ustanovka-sternweber-s380.webp" alt="" loading="lazy"></span></a>
-      <button class="rw you" type="button" data-kp="Открытие клиники под ключ"><b>Ваша клиника</b><span class="d">Посчитаем проект, оснащение и сроки для вашего помещения</span><i class="px-btn">Получить расчёт</i></button>
-    </div>
-
-  </section>
+  
 
   <!-- Команда, склад и шоурум -->
   <section class="lazy-block sec in" id="team">
@@ -2649,7 +2633,7 @@ html:root .hx-ic .hx-kpl, html:root .hx-ic .hx-fav {display: none; }
         <li><a href="https://yarmed.com/services/meditsinskie-tsentry-pod-klyuch/" target="_blank" rel="noopener">Стоматология под ключ</a></li>
         <li><a href="https://yarmed.com/services/meditsinskie-tsentry-pod-klyuch/" target="_blank" rel="noopener">Лицензирование</a></li>
         <li><a href="#kits">Оснащение кабинета</a></li>
-        <li><a href="#projects">Проекты</a></li>
+        
       </ul></div>
       <div><h4>Компания</h4><ul>
         <li><a href="https://yarmed.com/about/" target="_blank" rel="noopener">О компании</a></li>
@@ -3206,7 +3190,7 @@ window.V2 = { st: {"sh": 3, "he": 0, "bt": 2, "ct": 1, "bn": 3, "ht": 1, "kt": 1
   });
 
   /* ---- меню каталога ---- */
-  const LINKS = [['Открытие клиники под ключ', '#services'], ['Комплекты для кабинета', '#kits'], ['Проекты', '#projects'], ['Лизинг', '#kp'], ['Акции', 'https://yarmed.com/info/promotions/'], ['Как купить', 'https://yarmed.com/howtobuy/'], ['Сервис', 'https://yarmed.com/services/'], ['Контакты', 'https://yarmed.com/contacts/'], ['Написать в Telegram', 'https://t.me/ocean_86']];
+  const LINKS = [['Открытие клиники под ключ', '#services'], ['Комплекты для кабинета', '#kits'], ['Лизинг', '#kp'], ['Акции', 'https://yarmed.com/info/promotions/'], ['Как купить', 'https://yarmed.com/howtobuy/'], ['Сервис', 'https://yarmed.com/services/'], ['Контакты', 'https://yarmed.com/contacts/'], ['Написать в Telegram', 'https://t.me/ocean_86']];
 
   const megaHTML = `<div class="mg-in"><div class="mg-cats">${V.CATS.map(c => `<a href="${c.url}" target="_blank" rel="noopener"><img src="${c.img}" alt="" loading="lazy"><span><b>${V.esc(c.n)}</b><em>${V.esc(c.from)}</em></span></a>`).join('')}</div>
     <div class="mg-side"><span class="fx-k">Бренды</span><div class="mg-brands">${BR.map(b => `<a href="${b.url}" target="_blank" rel="noopener" aria-label="${V.esc(b.n)}"><img src="${b.img}" alt="${V.esc(b.n)}" loading="lazy"></a>`).join('')}</div>
