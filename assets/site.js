@@ -384,7 +384,7 @@
     const ease = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
     const mod = i => ((i % n) + n) % n;
     const near = d => { d = mod(d); return d > n / 2 ? d - n : d; };
-    const radius = () => Math.min(W * .36, CW * 1.05);
+    const radius = () => Math.min(W * .37, CW * 1.05);
     const step = () => mode === 'krug' ? radius() * .9 : CW + 14;
     const measure = () => { W = ring.clientWidth; CW = cards[0].offsetWidth; };
     const place = () => {
