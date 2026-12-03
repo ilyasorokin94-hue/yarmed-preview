@@ -26,7 +26,7 @@
       write('kp', list); return added;
     },
     removeKp(id) { write('kp', read('kp').filter(x => x.id !== id)); },
-    setQty(id, q) { write('kp', read('kp').map(x => x.id === id ? Object.assign({}, x, { qty: Math.max(1, Math.min(99, q)) }) : x)); },
+    setQty(id, q) { write('kp', q < 1 ? read('kp').filter(x => x.id !== id) : read('kp').map(x => x.id === id ? Object.assign({}, x, { qty: Math.min(99, q) }) : x)); },
     clearKp() { write('kp', []); },
     toggleFav(it) {
       if ((window.YMALIAS || {})[it.id]) it = Object.assign({}, it, window.YMALIAS[it.id]);
@@ -70,7 +70,7 @@
     const k = e.target.closest('[data-ids]');
     if (k) { const t = k.dataset.kit || '', list = k.dataset.ids.split(',').map(byId).filter(Boolean).map(p => Object.assign(item(p), t ? { kind: (p.kind || '') + ' · ' + t } : {})); const n = YM.addKp(list); toast(n ? 'В КП добавлено: ' + YM.word(n, 'позиция', 'позиции', 'позиций') : 'Комплект уже в списке КП'); }
     const a = e.target.closest('[data-add]');
-    if (a) { const v = JSON.parse(a.dataset.add), list = [].concat(v); const n = YM.addKp(list); toast(n ? (list.length > 1 ? 'В КП добавлено: ' + YM.word(n, 'позиция', 'позиции', 'позиций') : 'Добавлено в КП') : 'Уже в списке КП'); }
+    if (a) { const v = JSON.parse(a.dataset.add), list = [].concat(v); if (!Array.isArray(v)) { const A = window.YMALIAS || {}, ids = [v.id, (A[v.id] || {}).id].filter(Boolean); if (ids.some(i => YM.inKp(i))) { ids.forEach(i => YM.removeKp(i)); toast('Убрано из списка КП'); return; } } const n = YM.addKp(list); toast(n ? (list.length > 1 ? 'В КП добавлено: ' + YM.word(n, 'позиция', 'позиции', 'позиций') : 'Добавлено в КП') : 'Уже в списке КП'); }
   });
   let tt;
   function toast(text) {
@@ -314,7 +314,8 @@
     const cd = $('#cdrop');
     const openCd = on => { cd.hidden = !on; mbtn.setAttribute('aria-expanded', on ? 'true' : 'false'); document.body.classList.toggle('cd-open', on); };
     if (cd && mbtn) {
-      mbtn.addEventListener('click', e => { e.stopPropagation(); openCd(cd.hidden); });
+      // на телефоне та же кнопка (слева, как на главной) открывает панель каталога #mega
+      mbtn.addEventListener('click', e => { e.stopPropagation(); if (matchMedia('(max-width: 960px)').matches) { open(mega.hidden); scrollTo({ top: 0 }); } else openCd(cd.hidden); });
       document.addEventListener('keydown', e => { if (e.key === 'Escape' && !cd.hidden) { openCd(false); mbtn.focus(); } });
       document.addEventListener('click', e => { if (!cd.hidden && !e.target.closest('#cdrop')) openCd(false); });
       matchMedia('(max-width: 960px)').addEventListener('change', m => { if (m.matches && !cd.hidden) openCd(false); });

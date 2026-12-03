@@ -1294,6 +1294,33 @@ a.svc:hover { border-color: var(--blue); transform: translateY(-2px); box-shadow
 .mailme[hidden] { display: none; }
 .mailme .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
+/* 03.12.2026 (Илья): шапка на телефоне как на главной: меню каталога слева, логотип по центру, поиск и звонок справа */
+.sh3 .lg-m { display: none; }
+@media (max-width: 960px) {
+  .sh3 .ph-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 0; height: 62px; }
+  .sh3 .sh-l { display: flex; align-items: center; }
+  .sh3 .sh-l > a { display: none; }
+  .sh3 .sh-cat { display: flex; justify-content: center; width: 42px; height: 42px; padding: 0; gap: 0; border-radius: 12px; background: none; color: #1F3B73; font-size: 0; letter-spacing: 0; }
+  .sh3 .sh-cat:hover, .sh3 .sh-cat[aria-expanded="true"] { background: none; color: #00A0E3; }
+  .sh3 .sh-cat .bars { width: 22px; gap: 5px; }
+  .sh3 .sh-cat .bars i:nth-child(2) { width: 100%; }
+  .sh3 .sh-cat .bars i:nth-child(3) { width: 70%; }
+  .sh3 .sh-cat[aria-expanded="true"] .bars i { width: 100%; }
+  .sh3 .sh-cat[aria-expanded="true"] .bars i:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .sh3 .sh-cat[aria-expanded="true"] .bars i:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .sh3 .ph-logo { justify-self: center; }
+  .sh3 .lg-d { display: none; }
+  .sh3 .lg-m { display: block; height: 40px; width: auto; }
+  .sh3 .sh-r { display: flex; justify-content: flex-end; }
+  .sh3 .ph-ic { gap: 2px; }
+  .sh3 .ph-ic .ib { width: 42px; height: 42px; }
+}
+
+/* подсказка «Добавлено в КП» не перекрывает кнопку: нажимается только ссылка, на телефоне над нижней панелью покупки */
+.toast.on { pointer-events: none; }
+.toast.on a { pointer-events: auto; }
+@media (max-width: 960px) { body:has(.buybar:not(.hide)) .toast { bottom: 172px; } }
+
 @media (max-width: 960px) { .ckb { bottom: calc(74px + env(safe-area-inset-bottom, 0px)); } }
 
 /* ===== Вёрстка 03.12.2026 (замечания Ильи с телефона): текст не выходит за рамки, карточки без пустого места.

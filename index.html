@@ -3215,7 +3215,7 @@ window.V2 = { st: {"sh": 3, "he": 0, "bt": 2, "ct": 1, "bn": 3, "ht": 1, "kt": 1
       sync(); return;
     }
     if (e.target.closest('[data-hx-close]')) { closeAll(); return; }
-    if (!e.target.closest('.hx-search, .hx-mega, .hx3-sp')) closeAll();
+    if (e.isTrusted && !e.target.closest('.hx-search, .hx-mega, .hx3-sp')) closeAll();
   });
   addEventListener('keydown', e => {
     if (e.key === 'Escape') closeAll();
@@ -4057,7 +4057,7 @@ window.V6 = { st: {"sh": 0, "he": 0, "bt": 0, "ct": 0, "bn": 0, "ht": 0, "kt": 0
       write('kp', list); return added;
     },
     removeKp(id) { write('kp', read('kp').filter(x => x.id !== id)); },
-    setQty(id, q) { write('kp', read('kp').map(x => x.id === id ? Object.assign({}, x, { qty: Math.max(1, Math.min(99, q)) }) : x)); },
+    setQty(id, q) { write('kp', q < 1 ? read('kp').filter(x => x.id !== id) : read('kp').map(x => x.id === id ? Object.assign({}, x, { qty: Math.min(99, q) }) : x)); },
     clearKp() { write('kp', []); },
     toggleFav(it) {
       if ((window.YMALIAS || {})[it.id]) it = Object.assign({}, it, window.YMALIAS[it.id]);
@@ -4142,7 +4142,7 @@ window.V6 = { st: {"sh": 0, "he": 0, "bt": 0, "ct": 0, "bn": 0, "ht": 0, "kt": 0
   /* кнопка товара, который уже в списке: «В КП ✓», нажатие снова открывает шторку */
   function markK(k) {
     if (!k.dataset.t) k.dataset.t = k.textContent;
-    const on = YM.inKp(k.dataset.pid);
+    const kid = ((window.YMALIAS || {})[k.dataset.pid] || {}).id, on = YM.inKp(k.dataset.pid) || (!!kid && YM.inKp(kid));
     k.classList.toggle('in-kp', on); k.textContent = on ? 'В КП ✓' : k.dataset.t;
   }
   function repaint() {
@@ -4218,6 +4218,8 @@ window.V6 = { st: {"sh": 0, "he": 0, "bt": 0, "ct": 0, "bn": 0, "ht": 0, "kt": 0
     if (e.target.closest('[data-contact]')) { e.preventDefault(); e.stopImmediatePropagation(); $('#contactSheet').showModal(); return; }
     const k = e.target.closest('[data-kp]');
     if (!k) return;
+    const kid = k.dataset.pid && ((window.YMALIAS || {})[k.dataset.pid] || {}).id;
+    if (k.dataset.pid && (YM.inKp(k.dataset.pid) || (kid && YM.inKp(kid)))) { e.preventDefault(); e.stopImmediatePropagation(); YM.removeKp(k.dataset.pid); if (kid) YM.removeKp(kid); return; }
     const r = resolve(k);
     if (!r) return;
     e.preventDefault(); e.stopImmediatePropagation();
@@ -4261,6 +4263,19 @@ window.V6 = { st: {"sh": 0, "he": 0, "bt": 0, "ct": 0, "bn": 0, "ht": 0, "kt": 0
 </script>
 
 <div class="ckb" id="ckb" hidden><p>Сайт использует cookie и Яндекс Метрику для работы списка КП и статистики посещений. Подробнее в <a href="/policy/">политике обработки персональных данных</a>.</p><button class="btn grad" type="button" id="ckbOk">Понятно</button></div>
+<script>(function () {
+  var film = document.querySelector('#hero .hfilm video'); if (!film) return;
+  var play = film.play, held = false, was = false;
+  var open = function () { return document.documentElement.classList.contains('hx-open') || !!document.querySelector('dialog[open]'); };
+  film.play = function () { if (held) { was = true; return Promise.resolve(); } return play.apply(film, arguments); };
+  var sync = function () {
+    var o = open(); if (o === held) return;
+    if (o) { was = !film.paused; held = true; film.pause(); }
+    else { held = false; if (was) { var r = play.call(film); if (r && r.catch) r.catch(function () {}); } }
+  };
+  new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'open'], subtree: true });
+  document.addEventListener('close', sync, true);
+})();</script>
 <style id="ramki-home">.ym-hy{-webkit-hyphens:auto;hyphens:auto;overflow-wrap:anywhere}
 @container site (max-width: 1180px) { html:root .bx3 .st b { font-size: 0.92rem; } html:root .bx3 .st > span { padding-right: 12px; } html:root .bx3 .st > span + span { padding-left: 14px; } html:root .bx3 .st > span + span::before { left: 14px; } }
 @container site (max-width: 1120px) { html:root .hx3-l a:last-child { display: none; } }
