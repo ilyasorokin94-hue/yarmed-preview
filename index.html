@@ -2163,7 +2163,7 @@ html:root .hx-ic .hx-kpl, html:root .hx-ic .hx-fav {display: none; }
     <a class="hx-logo" href="#top" aria-label="ЯрМед, на главную"><img class="lg-d" src="/img/logo/yarmed-logo.svg" alt="ЯрМед, оборудование для медицинских центров" width="283" height="80"><img class="lg-m" src="/img/logo/yarmed-logo-bez-slogana.svg" alt="ЯрМед" width="283" height="79"></a>
     <div class="hx3-r">
       <a class="d" href="/services/servis/">Сервис</a>
-      <a class="d" href="#kp">Лизинг</a>
+      <a class="d" href="/leasing/">Лизинг</a>
       <a class="tel" href="tel:+74951201401">+7 (495) 120-14-01</a>
       <div class="hx-ic">
         <button type="button" aria-label="Поиск по каталогу" data-hx-find aria-expanded="false"><svg class="ico"><use href="#i-search"/></svg></button>
@@ -2214,7 +2214,7 @@ html:root .hx-ic .hx-kpl, html:root .hx-ic .hx-fav {display: none; }
       <a href="/services/stomatologiya-pod-klyuch/">Открытие клиник</a>
       <a href="/osnashchenie/">Оснащение кабинета</a>
       <a href="/services/servis/">Сервис</a>
-      <a href="#kp">Лизинг</a>
+      <a href="/leasing/">Лизинг</a>
       
       <span class="gap"></span>
       <a class="sm" href="/about/">О компании</a>
@@ -3189,7 +3189,7 @@ window.V2 = { st: {"sh": 3, "he": 0, "bt": 2, "ct": 1, "bn": 3, "ht": 1, "kt": 1
   });
 
   /* ---- меню каталога ---- */
-  const LINKS = [['Открытие клиники под ключ', '#services'], ['Комплекты для кабинета', '#kits'], ['Лизинг', '#kp'], ['Акции', '/promotions/'], ['Как купить', '/help/kak-kupit/'], ['Сервис', '/services/servis/'], ['Контакты', '/contacts/'], ['Написать в Telegram', 'https://t.me/ocean_86']];
+  const LINKS = [['Открытие клиники под ключ', '#services'], ['Комплекты для кабинета', '#kits'], ['Лизинг', '/leasing/'], ['Акции', '/promotions/'], ['Как купить', '/help/kak-kupit/'], ['Сервис', '/services/servis/'], ['Контакты', '/contacts/'], ['Написать в Telegram', 'https://t.me/ocean_86']];
 
   const megaHTML = `<div class="mg-in"><div class="mg-cats">${V.CATS.map(c => `<a href="${c.url}"><img src="${c.img}" alt="" loading="lazy"><span><b>${V.esc(c.n)}</b><em>${V.esc(c.from)}</em></span></a>`).join('')}</div>
     <div class="mg-side"><span class="fx-k">Бренды</span><div class="mg-brands">${BR.map(b => `<a href="${b.url}" aria-label="${V.esc(b.n)}"><img src="${b.img}" alt="${V.esc(b.n)}" loading="lazy"></a>`).join('')}</div>
@@ -4311,7 +4311,10 @@ window.V6 = { st: {"sh": 0, "he": 0, "bt": 0, "ct": 0, "bn": 0, "ht": 0, "kt": 0
     if (mo) mo.takeRecords();                        // свои правки классов не считаем
   }
   // блоки, которые проявляются при прокрутке, раскрытые панели: проверяем, когда сменился класс
-  var mo = window.MutationObserver ? new MutationObserver(function () { clearTimeout(tm); tm = setTimeout(fit, 600); }) : null;
+  // смена классов в кольце моделей и других каруселях (каждые 2 с) не повод пересчитывать всю страницу: из-за этого кольцо подтормаживало
+  var mo = window.MutationObserver ? new MutationObserver(function (rs) {
+    for (var k = 0; k < rs.length; k++) { var t = rs[k].target; if (!(t.closest && t.closest('[data-orb], [data-stage], .marq, .tabbar'))) { clearTimeout(tm); tm = setTimeout(fit, 600); return; } }
+  }) : null;
   var tm;
   function later() { clearTimeout(tm); tm = setTimeout(fit, 150); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { fit(); later(); }); else { fit(); later(); }
@@ -4326,5 +4329,5 @@ window.V6 = { st: {"sh": 0, "he": 0, "bt": 0, "ct": 0, "bn": 0, "ht": 0, "kt": 0
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[target="_blank"]');if(a&&a.origin===location.origin)a.removeAttribute('target')},true);
 (function(){function f(){var b=document.getElementById('ckb');if(!b)return;var s=false;try{s=localStorage.getItem('ym_ckb')==='1'}catch(e){}if(!s)b.hidden=false;var o=document.getElementById('ckbOk');if(o)o.addEventListener('click',function(){b.hidden=true;try{localStorage.setItem('ym_ckb','1')}catch(e){}})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f()})();</script>
 <script src="/assets/ymsearch.js?v=b9aa49fe" defer></script>
-<script src="/assets/zayavka.js?v=d82afe49" defer></script>
+<script src="/assets/zayavka.js?v=08e4219f" defer></script>
 </html>

@@ -1118,11 +1118,11 @@ a.svc:hover { border-color: var(--blue); transform: translateY(-2px); box-shadow
 .orb-floor { position: absolute; left: 7%; right: 7%; top: 63%; height: 26%; border-radius: 50%; z-index: 0;
   border: 1px solid rgba(31, 59, 115, .10); background: radial-gradient(closest-side, rgba(31, 59, 115, .10), rgba(31, 59, 115, 0)); }
 .orb-c { position: absolute; left: 50%; top: 46%; width: 250px; display: grid; padding: 12px 12px 14px; border-radius: 22px; background: #fff; color: inherit;
-  box-shadow: 0 16px 36px rgba(14, 26, 44, calc(.04 + var(--f, 1) * .12)); transform: translate(-50%, -50%); will-change: transform, opacity; -webkit-tap-highlight-color: transparent; }
+  box-shadow: 0 14px 32px rgba(14, 26, 44, .12); transform: translate(-50%, -50%); will-change: transform, opacity; backface-visibility: hidden; contain: layout paint style; -webkit-tap-highlight-color: transparent; }
 .orb-c:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
 .orb-im { display: block; aspect-ratio: 4 / 3; }
 .orb-im img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
-.orb-tx { display: grid; gap: 4px; padding: 8px 44px 0 4px; min-width: 0; opacity: var(--t, 1); }
+.orb-tx { display: grid; gap: 4px; padding: 8px 44px 0 4px; min-width: 0; opacity: var(--t, 1); transition: opacity .25s; }
 .orb-tx b { font-size: 0.92rem; font-weight: 800; line-height: 1.22; color: var(--ink); min-height: 2.44em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .orb-tx span { font-size: 0.86rem; font-weight: 700; color: var(--blue-ink); white-space: nowrap; }
 .orb-go { position: absolute; right: 12px; bottom: 14px; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--grad); color: #fff; opacity: var(--t, 1); box-shadow: 0 6px 14px rgba(10, 124, 232, .3); }
@@ -1196,6 +1196,103 @@ a.svc:hover { border-color: var(--blue); transform: translateY(-2px); box-shadow
   .orb-go { width: 30px; height: 30px; right: 10px; bottom: 12px; }
   .orb-floor { top: 62%; height: 26%; }
 }
+
+/* ===== 03.12.2026 (Илья): шапка внутренних страниц на компьютере как на главной.
+   Каталог · Акции · Открытие клиник · Оснащение | логотип по центру | Сервис · Лизинг · телефон · значки.
+   «Каталог» открывает выпадающий блок как на главной (#cdrop); на телефоне шапка прежняя. */
+.cdrop { display: none; }
+@media (min-width: 961px) {
+  .sh3 .ph-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 28px; height: 88px; }
+  .sh3 .sh-l { display: flex; align-items: center; gap: 22px; flex: none; min-width: 0; }
+  .sh3 .ph-logo { justify-self: center; }
+  .sh3 .ph-logo img { height: 62px; width: auto; }
+  .sh3 .sh-r { display: flex; align-items: center; justify-content: flex-end; gap: 20px; min-width: 0; }
+  .sh3 .sh-r .ph-nav { flex: none; gap: 20px; }
+  .sh3 .ph-nav a, .sh3 .ph-ic .tel { font: 700 0.76rem/1 var(--f); letter-spacing: 0.07em; text-transform: uppercase; color: #1F3B73; padding: 8px 0; }
+  .sh3 .ph-nav a.hot { color: #1F3B73; }
+  .sh3 .ph-ic { gap: 2px; }
+  .sh3 .ph-ic .tel { margin-right: 12px; }
+  .sh3 .ph-ic .kpl { margin-left: 4px; }
+  .sh3 .sh-cat { height: 38px; padding: 8px 0; gap: 9px; background: none; border-radius: 0; color: #00A0E3; font: 700 0.76rem/1 var(--f); letter-spacing: 0.07em; }
+  .sh3 .sh-cat:hover, .sh3 .sh-cat[aria-expanded="true"] { background: none; color: #0A7CE8; }
+  .sh3 .sh-cat .bars { width: 18px; gap: 4px; }
+  .sh3 .sh-cat .bars i { height: 2px; }
+  .sh3 .sh-cat .bars i:nth-child(2) { width: 78%; }
+  .sh3 .sh-cat .bars i:nth-child(3) { width: 56%; }
+  .sh3 .sh-cat[aria-expanded="true"] .bars i { width: 100%; }
+  .sh3 .sh-cat[aria-expanded="true"] .bars i:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .sh3 .sh-cat[aria-expanded="true"] .bars i:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+  .cdrop:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 28px; position: absolute; z-index: 45; max-width: 1240px; margin: 10px auto 0; padding: 24px 26px; left: 16px; right: 16px; top: 100%; background: #fff; border-radius: 22px;
+    box-shadow: 0 30px 70px rgba(20, 35, 70, .26), 0 0 0 1px rgba(31, 59, 115, .08); max-height: calc(100vh - 110px); overflow: auto; animation: rise .22s ease-out; pointer-events: auto; }
+  .cd-g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 14px; align-content: start; }
+  .cd-i { display: grid; grid-template-columns: 68px minmax(0, 1fr); align-items: center; gap: 12px; min-height: 92px; padding: 10px 12px; border-radius: 16px; transition: background .15s; }
+  .cd-i:hover { background: #F2F6FB; }
+  .cd-i img { width: 68px; height: 54px; object-fit: contain; }
+  .cd-i i { display: block; width: 68px; height: 54px; border-radius: 12px; background: #EEF3F8; }
+  .cd-i b { display: block; font: 700 0.88rem/1.2 var(--f); color: #1F3B73; }
+  .cd-i small { display: block; margin-top: 6px; font: 600 0.74rem/1.2 var(--f); color: #00A0E3; }
+  .cd-side { border-left: 1px solid var(--line); padding-left: 28px; display: flex; flex-direction: column; }
+  .cd-side h4 { margin: 4px 0 12px; font: 700 0.72rem/1 var(--f); letter-spacing: 0.14em; text-transform: uppercase; color: #00A0E3; }
+  .cd-br { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .cd-br a { display: grid; place-items: center; height: 44px; padding: 6px 8px; border-radius: 10px; background: #F2F6FB; }
+  .cd-br a:hover { background: #E6EEF8; }
+  .cd-br img, .cd-br svg { max-width: 100%; max-height: 26px; width: auto; height: auto; }
+  .cd-br .wm { font-size: 0.7rem; }
+  .cd-all { margin: 10px 0 22px; font: 700 0.78rem/1 var(--f); color: #0A7CE8; }
+  .cd-lk { display: grid; gap: 2px; }
+  .cd-lk a { padding: 7px 0; font: 500 0.92rem/1.2 var(--f); color: var(--ink, #1E1F25); }
+  .cd-lk a:hover { color: #0A7CE8; }
+}
+@media (min-width: 961px) and (max-width: 1240px) {
+  .sh3 .ph-row { gap: 18px; }
+  .sh3 .sh-l, .sh3 .sh-r .ph-nav { gap: 14px; }
+  .sh3 .ph-nav a, .sh3 .sh-cat { font-size: 0.68rem; letter-spacing: 0.04em; }
+  .sh3 .ph-logo img { height: 52px; }
+}
+@media (min-width: 961px) and (max-width: 1120px) {
+  .sh3 .sh-l a[href*="osnashchenie"], .sh3 .sh-r .ph-nav a[href*="servis"] { display: none; }
+  .cdrop:not([hidden]) { grid-template-columns: minmax(0, 1fr) 220px; }
+  .cd-g { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* 03.12.2026 (Илья, вечер): кольцо ещё крупнее и объёмнее: наклонённая орбита, дальние карточки видны сверху */
+@media (min-width: 961px) { .sx.orbx { grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr); column-gap: 36px; } }
+.orb-ring { height: 570px; }
+.orb-c { width: 380px; top: 61%; padding: 16px 16px 18px; border-radius: 26px; box-shadow: 0 18px 40px rgba(14, 26, 44, .14); }
+.orb-tx b { font-size: 1.08rem; }
+.orb-tx span { font-size: 1rem; }
+.orb-go { width: 44px; height: 44px; right: 16px; bottom: 18px; }
+.orb-floor { left: 4%; right: 4%; top: 70%; height: 24%; }
+@media (max-width: 1240px) and (min-width: 961px) {
+  .orb-ring { height: 540px; }
+  .orb-c { width: 320px; }
+}
+@media (max-width: 960px) {
+  .orb-ring { height: 380px; }
+  .orb-c { width: 244px; top: 61%; padding: 10px 10px 12px; border-radius: 20px; box-shadow: 0 12px 28px rgba(14, 26, 44, .14); }
+  .orb-tx b { font-size: 0.88rem; }
+  .orb-tx span { font-size: 0.84rem; }
+  .orb-go { width: 32px; height: 32px; right: 10px; bottom: 12px; }
+  .orb-floor { left: 2%; right: 2%; top: 70%; height: 24%; }
+}
+
+/* 03.12.2026: «Отправить список себе на почту» в избранном и списке КП */
+.mailme { margin-top: 28px; padding: 20px 22px; border: 1px solid var(--line); border-radius: 20px; background: #F6F9FC; display: grid; gap: 10px; max-width: 760px; }
+.kp-side .mailme { margin-top: 18px; padding: 18px; background: #fff; }
+.mailme h3 { margin: 0; font-size: 1.05rem; font-weight: 800; }
+.mailme p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+.mailme-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.mailme-row input { flex: 1 1 220px; min-width: 0; height: 48px; padding: 0 14px; border: 1px solid #CBD5E1; border-radius: 12px; font: inherit; background: #fff; }
+.mailme-row input:focus { outline: 2px solid #9FD5F3; border-color: #0A7CE8; }
+.mailme-row input.bad { border-color: #D93025; }
+.mailme-row .btn { flex: none; }
+.kp-side .mailme-row .btn { flex: 1 1 100%; }
+.mailme .status { font-size: 0.88rem; color: #137333; }
+.mailme .status.err { color: #B3261E; }
+.mailme .status:empty { display: none; }
+.mailme[hidden] { display: none; }
+.mailme .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 @media (max-width: 960px) { .ckb { bottom: calc(74px + env(safe-area-inset-bottom, 0px)); } }
 

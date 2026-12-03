@@ -310,7 +310,15 @@
   if (mega && window.YMMEGA && !mega.children.length) mega.innerHTML = window.YMMEGA;
   if (mega) {
     const open = on => { mega.hidden = !on; mbtn && mbtn.setAttribute('aria-expanded', on ? 'true' : 'false'); document.body.classList.toggle('mg-open', on); };
-    mbtn && mbtn.addEventListener('click', () => open(mega.hidden));
+    // 03.12.2026: на компьютере кнопка «Каталог» открывает блок как на главной (#cdrop), панель #mega остаётся для телефона
+    const cd = $('#cdrop');
+    const openCd = on => { cd.hidden = !on; mbtn.setAttribute('aria-expanded', on ? 'true' : 'false'); document.body.classList.toggle('cd-open', on); };
+    if (cd && mbtn) {
+      mbtn.addEventListener('click', e => { e.stopPropagation(); openCd(cd.hidden); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && !cd.hidden) { openCd(false); mbtn.focus(); } });
+      document.addEventListener('click', e => { if (!cd.hidden && !e.target.closest('#cdrop')) openCd(false); });
+      matchMedia('(max-width: 960px)').addEventListener('change', m => { if (m.matches && !cd.hidden) openCd(false); });
+    } else mbtn && mbtn.addEventListener('click', () => open(mega.hidden));
     $$('[data-mega]').forEach(b => b.addEventListener('click', () => { open(mega.hidden); scrollTo({ top: 0 }); }));
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !mega.hidden) open(false); });
     document.addEventListener('click', e => { if (!mega.hidden && !e.target.closest('#mega, #megaBtn, [data-mega]')) open(false); });
@@ -379,14 +387,17 @@
     const mode = orb.dataset.mode = qs.get('hero') === 'lenta' ? 'lenta' : 'krug';
     const HOLD = Math.min(8000, Math.max(500, +qs.get('pauza') || 1700)), MOVE = 700, IDLE = 4000;
     orb.style.setProperty('--hold', HOLD + 'ms');
-    let a = 0, from = 0, to = 0, t0 = 0, raf = 0, timer = 0, W = 0, CW = 0, seen = true, hover = false, idleUntil = 0;
+    let a = 0, from = 0, to = 0, t0 = 0, raf = 0, timer = 0, W = 0, H = 0, CW = 0, seen = true, idleUntil = 0;
     let drag = false, moved = false, pid = null, sx = 0, sy = 0, sa = 0, lx = 0, lt = 0, vx = 0;
     const ease = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+    const memo = cards.map(() => ({}));
+    let pend = 0;
+    const placeSoon = () => { if (!pend) pend = requestAnimationFrame(() => { pend = 0; place(); }); };
     const mod = i => ((i % n) + n) % n;
     const near = d => { d = mod(d); return d > n / 2 ? d - n : d; };
     const radius = () => Math.min(W * .37, CW * 1.05);
     const step = () => mode === 'krug' ? radius() * .9 : CW + 14;
-    const measure = () => { W = ring.clientWidth; CW = cards[0].offsetWidth; };
+    const measure = () => { W = ring.clientWidth; H = ring.clientHeight; CW = cards[0].offsetWidth; };
     const place = () => {
       const R = radius();
       for (let i = 0; i < n; i++) {
@@ -394,18 +405,18 @@
         let x, y, s, o, f, t, ry = 0;
         if (mode === 'krug') {
           const th = r * 2 * Math.PI / n, c = Math.cos(th);
-          f = (c + 1) / 2; x = Math.sin(th) * R; y = -(1 - c) * 22; ry = -Math.sin(th) * 26;   // боковые чуть повёрнуты, как на кольце
-          s = 1.1 / (1.1 + (1 - c)); o = .25 + .75 * Math.pow(f, .8); t = Math.max(0, Math.min(1, 1.9 - Math.abs(r)));   // дальние меньше и выше
+          // 03.12.2026 (Илья): кольцо наклонено, дальние карточки выглядывают сверху, справа чуть ниже, чем слева
+          f = (c + 1) / 2; x = Math.sin(th) * R; y = -(1 - c) * H * .15 + Math.sin(th) * H * .035; ry = -Math.sin(th) * 30;
+          s = 1 / (1 + .62 * (1 - c)); o = .5 + .5 * Math.pow(f, .7); t = Math.max(0, Math.min(1, 1.9 - Math.abs(r)));   // дальние меньше и выше
         } else {
           const ar = Math.abs(r);
           f = 1 - Math.min(ar, 1); x = r * (CW + 14); y = 0; s = 1 - .08 * Math.min(ar, 1); o = ar > 1.5 ? Math.max(0, 1 - (ar - 1.5) * 2) : 1; t = 1;
         }
-        const el = cards[i];
-        el.style.transform = `translate(-50%, -50%) translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) perspective(900px) rotateY(${ry.toFixed(1)}deg) scale(${s.toFixed(3)})`;
-        el.style.opacity = o.toFixed(3);
-        el.style.zIndex = String(10 + Math.round(f * 100));
-        el.style.setProperty('--t', t.toFixed(2));
-        el.style.setProperty('--f', f.toFixed(2));
+        const el = cards[i], m = memo[i];      // в кадре меняем только transform и opacity; остальное, когда правда изменилось
+        el.style.transform = `translate3d(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px), 0) perspective(900px) rotateY(${ry.toFixed(1)}deg) scale(${s.toFixed(3)})`;
+        const os = o.toFixed(2); if (m.o !== os) { el.style.opacity = os; m.o = os; }
+        const z = 10 + Math.round(f * 20); if (m.z !== z) { el.style.zIndex = z; m.z = z; }
+        const ts = (Math.round(t * 5) / 5).toFixed(1); if (m.t !== ts) { el.style.setProperty('--t', ts); m.t = ts; }
       }
       const cur = mod(Math.round(a));
       dots.forEach((d, j) => d.classList.toggle('on', j === cur));
@@ -413,7 +424,7 @@
     const stop = () => { clearTimeout(timer); orb.classList.remove('run'); };
     const schedule = () => {
       stop();
-      if (reduce || !seen || hover || drag || raf) return;
+      if (reduce || !seen || drag || raf) return;
       const wait = idleUntil - Date.now();
       if (wait > 0) { timer = setTimeout(schedule, wait); return; }
       void orb.offsetWidth; orb.classList.add('run');          // полоска у точки: сколько до следующего шага
@@ -434,7 +445,7 @@
     const front = () => mod(Math.round(a));
 
     ring.addEventListener('pointerdown', e => {
-      if (e.button > 0) return;
+      if (e.button > 0 || e.pointerType === 'mouse') return;   // мышь кольцо не тянет: на компьютере только стрелки, точки и клик по карточке
       pid = e.pointerId; sx = lx = e.clientX; sy = e.clientY; sa = a; vx = 0; lt = performance.now();
       drag = true; moved = false;
     });
@@ -448,7 +459,7 @@
         try { ring.setPointerCapture(pid); } catch (err) {}
       }
       const now = performance.now(); vx = (e.clientX - lx) / Math.max(1, now - lt); lx = e.clientX; lt = now;
-      a = sa - (e.clientX - sx) / step(); place();
+      a = sa - (e.clientX - sx) / step(); placeSoon();
     });
     const end = () => {
       if (!drag) return;
@@ -461,13 +472,13 @@
     };
     ring.addEventListener('pointerup', end);
     ring.addEventListener('pointercancel', () => { drag = false; if (moved) { user(); go(Math.round(a)); } });
-    ring.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hover = true; stop(); } });
-    ring.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { hover = false; schedule(); } });
+    let mouse = false;   // наведение мышью движение не останавливает (Илья, 03.12.2026)
+    ring.addEventListener('pointerdown', e => { mouse = e.pointerType === 'mouse'; }, true);
     cards.forEach((c, j) => {
       c.addEventListener('dragstart', e => e.preventDefault());
       c.addEventListener('click', e => {
         if (moved) { e.preventDefault(); moved = false; return; }
-        if (j !== front()) { e.preventDefault(); user(); go(Math.round(a) + near(j - front())); }
+        if (j !== front() && !mouse) { e.preventDefault(); user(); go(Math.round(a) + near(j - front())); }   // мышью сразу открывается та карточка, по которой кликнули
       });
       c.addEventListener('focus', () => { if (c.matches(':focus-visible') && j !== front()) { user(); go(Math.round(a) + near(j - front())); } });
     });
@@ -553,6 +564,19 @@ function ymCkb() {
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ymCkb); else setTimeout(ymCkb, 0);
 
+/* ---------- 03.12.2026 (Илья): избранное и список КП — «Запросить КП» и «Отправить себе на почту» ---------- */
+(function () {
+  const YM = window.YM; if (!YM) return;
+  const req = document.getElementById('favReq');
+  if (req) req.addEventListener('click', () => { YM.addKp(YM.fav()); });   // всё избранное в список КП, дальше обычная форма запроса
+  const sync = () => {
+    const f = document.getElementById('favMail'), k = document.getElementById('kpMail');
+    if (f) f.hidden = !YM.fav().length;
+    if (k) k.hidden = !YM.kp().length;
+  };
+  addEventListener('ymstore', sync); sync();
+})();
+
 /* Вёрстка 03.12.2026: если длинное слово не влезло в свою плитку или строку, только этому элементу
    включаем перенос по слогам (класс ym-hy), остальные заголовки переносятся по словам как обычно.
    Проверяется заново после загрузки шрифтов, поворота экрана и кликов (раскрытие панелей). */
@@ -598,7 +622,10 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     if (mo) mo.takeRecords();                        // свои правки классов не считаем
   }
   // блоки, которые проявляются при прокрутке, раскрытые панели: проверяем, когда сменился класс
-  var mo = window.MutationObserver ? new MutationObserver(function () { clearTimeout(tm); tm = setTimeout(fit, 600); }) : null;
+  // смена классов в кольце моделей и других каруселях (каждые 2 с) не повод пересчитывать всю страницу: из-за этого кольцо подтормаживало
+  var mo = window.MutationObserver ? new MutationObserver(function (rs) {
+    for (var k = 0; k < rs.length; k++) { var t = rs[k].target; if (!(t.closest && t.closest('[data-orb], [data-stage], .marq, .tabbar'))) { clearTimeout(tm); tm = setTimeout(fit, 600); return; } }
+  }) : null;
   var tm;
   function later() { clearTimeout(tm); tm = setTimeout(fit, 150); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { fit(); later(); }); else { fit(); later(); }

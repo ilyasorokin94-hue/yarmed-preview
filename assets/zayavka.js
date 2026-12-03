@@ -34,7 +34,8 @@
     const t = f.querySelector('[name=type]:checked');
     return t && t.value === '\u0421\u0447\u0451\u0442' ? '\u0421\u0447\u0451\u0442' : '\u041a\u041f';
   }
-  const withList = k => k === '\u041a\u041f' || k === '\u0421\u0447\u0451\u0442' || k === '\u0420\u0430\u0441\u0447\u0451\u0442 \u043f\u0440\u043e\u0435\u043a\u0442\u0430';
+  const SELF = '\u0421\u043f\u0438\u0441\u043e\u043a \u043d\u0430 \u043f\u043e\u0447\u0442\u0443';   // \u043f\u043e\u0441\u0435\u0442\u0438\u0442\u0435\u043b\u044c \u0448\u043b\u0451\u0442 \u0441\u0435\u0431\u0435 \u0441\u043f\u0438\u0441\u043e\u043a \u0438\u0437 \u0438\u0437\u0431\u0440\u0430\u043d\u043d\u043e\u0433\u043e \u0438\u043b\u0438 \u041a\u041f (03.12.2026)
+  const withList = k => k === '\u041a\u041f' || k === '\u0421\u0447\u0451\u0442' || k === '\u0420\u0430\u0441\u0447\u0451\u0442 \u043f\u0440\u043e\u0435\u043a\u0442\u0430' || k === SELF;
   const val = (f, sels) => { for (const s of sels) { const el = f.querySelector(s); if (el && el.value && el.value.trim()) return el.value.trim(); } return ''; };
   const checked = (f, sels) => sels.some(s => !!f.querySelector(s + ':checked'));
   const digits = s => String(s).replace(/\D/g, '');
@@ -54,7 +55,8 @@
 
   function collect(f) {
     const kind = kindOf(f);
-    const items = withList(kind) && window.YM ? window.YM.kp().map(x => ({ id: x.id, qty: x.qty || 1, name: x.name, price: x.price || null, url: x.url })) : [];
+    const src = window.YM ? (f.dataset.src === 'fav' ? window.YM.fav() : window.YM.kp()) : [];
+    const items = withList(kind) ? src.map(x => ({ id: x.id, qty: x.qty || 1, name: x.name, price: x.price || null, url: x.url })) : [];
     return {
       kind, items,
       contact: val(f, ['[name=contact]', '#c-phone', '#k-phone', '#f-phone', 'input[type=tel]', 'input[type=email]']),
@@ -86,6 +88,8 @@
   }
 
   function check(f, d) {
+    if (d.kind === SELF && !d.items.length) return ['\u0421\u043f\u0438\u0441\u043e\u043a \u043f\u0443\u0441\u0442: \u0434\u043e\u0431\u0430\u0432\u044c\u0442\u0435 \u043e\u0431\u043e\u0440\u0443\u0434\u043e\u0432\u0430\u043d\u0438\u0435 \u0432 \u0438\u0437\u0431\u0440\u0430\u043d\u043d\u043e\u0435 \u0438\u043b\u0438 \u0441\u043f\u0438\u0441\u043e\u043a \u041a\u041f.', '[name=contact]'];
+    if (d.kind === SELF && !isEmail(d.contact)) return ['\u0423\u043a\u0430\u0436\u0438\u0442\u0435 \u043f\u043e\u0447\u0442\u0443: \u043d\u0430 \u043d\u0435\u0451 \u043f\u0440\u0438\u0448\u043b\u0451\u043c \u0441\u043f\u0438\u0441\u043e\u043a.', '[name=contact]'];
     if (withList(d.kind) && d.kind !== '\u0420\u0430\u0441\u0447\u0451\u0442 \u043f\u0440\u043e\u0435\u043a\u0442\u0430' && !d.items.length && d.what.length < 3) return ['\u0414\u043e\u0431\u0430\u0432\u044c\u0442\u0435 \u043e\u0431\u043e\u0440\u0443\u0434\u043e\u0432\u0430\u043d\u0438\u0435 \u0432 \u0441\u043f\u0438\u0441\u043e\u043a \u0438\u043b\u0438 \u043e\u043f\u0438\u0448\u0438\u0442\u0435, \u0447\u0442\u043e \u043d\u0443\u0436\u043d\u043e \u043f\u043e\u0434\u043e\u0431\u0440\u0430\u0442\u044c.', '[name=what], #k-what, #f-what'];
     if (!d.contact) return ['\u0423\u043a\u0430\u0436\u0438\u0442\u0435 \u0442\u0435\u043b\u0435\u0444\u043e\u043d \u0438\u043b\u0438 \u043f\u043e\u0447\u0442\u0443, \u0447\u0442\u043e\u0431\u044b \u043c\u044b \u043c\u043e\u0433\u043b\u0438 \u043e\u0442\u0432\u0435\u0442\u0438\u0442\u044c.', '[name=contact], input[type=tel]'];
     if (!isPhone(d.contact) && !isEmail(d.contact)) return ['\u041f\u0440\u043e\u0432\u0435\u0440\u044c\u0442\u0435 \u0442\u0435\u043b\u0435\u0444\u043e\u043d \u0438\u043b\u0438 \u043f\u043e\u0447\u0442\u0443: \u0432 \u0442\u0435\u043b\u0435\u0444\u043e\u043d\u0435 \u043d\u0443\u0436\u043d\u043e \u043d\u0435 \u043c\u0435\u043d\u044c\u0448\u0435 10 \u0446\u0438\u0444\u0440.', '[name=contact], input[type=tel]'];
@@ -93,7 +97,14 @@
     return null;
   }
 
-  function done(d, no, demo) {
+  function done(d, no, demo, f) {
+    if (d.kind === SELF) {   // \u043e\u0441\u0442\u0430\u0451\u043c\u0441\u044f \u043d\u0430 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435: \u0441\u043f\u0438\u0441\u043e\u043a \u043d\u0435 \u043e\u0447\u0438\u0449\u0430\u0435\u043c
+      goal('lead_self');
+      if (f) { f._busy = false; f._idem = null; const b = f.querySelector('[type=submit]'); if (b) { b.disabled = false; b.textContent = b.dataset.t || b.textContent; } }
+      status(f, demo ? '\u042d\u0442\u043e \u043f\u0440\u0435\u0432\u044c\u044e \u0441\u0430\u0439\u0442\u0430: \u043f\u0438\u0441\u044c\u043c\u043e \u043d\u0435 \u043e\u0442\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u043e. \u041d\u0430 yarmed.com \u0441\u043f\u0438\u0441\u043e\u043a \u043f\u0440\u0438\u0434\u0451\u0442 \u043d\u0430 \u0443\u043a\u0430\u0437\u0430\u043d\u043d\u0443\u044e \u043f\u043e\u0447\u0442\u0443.'
+        : '\u0413\u043e\u0442\u043e\u0432\u043e: \u0441\u043f\u0438\u0441\u043e\u043a \u043f\u0440\u0438\u0434\u0451\u0442 \u043d\u0430 ' + d.contact.replace(/[<>&"]/g, '') + '. \u0415\u0441\u043b\u0438 \u043f\u0438\u0441\u044c\u043c\u0430 \u043d\u0435\u0442 \u0447\u0435\u0440\u0435\u0437 \u043d\u0435\u0441\u043a\u043e\u043b\u044c\u043a\u043e \u043c\u0438\u043d\u0443\u0442, \u043f\u0440\u043e\u0432\u0435\u0440\u044c\u0442\u0435 \u043f\u0430\u043f\u043a\u0443 \u00ab\u0421\u043f\u0430\u043c\u00bb.');
+      return;
+    }
     const rec = { no, at: new Date().toISOString(), type: d.kind, items: d.items, what: d.what, clinic: d.clinic, contact: d.contact, lease: d.lease, from: d.title, demo: !!demo };
     if (d.kind === '\u0420\u0430\u0441\u0447\u0451\u0442 \u043f\u0440\u043e\u0435\u043a\u0442\u0430') rec.project = [d.extra.city, d.extra.area ? d.extra.area + ' \u043c\u00b2' : '', d.extra.stage].filter(Boolean).join(', ');
     try { localStorage.setItem('ym-sent', JSON.stringify(rec)); } catch (e) {}
@@ -111,7 +122,7 @@
     f._busy = true; if (btn) { btn.disabled = true; btn.dataset.t = btn.dataset.t || btn.textContent; btn.textContent = '\u041e\u0442\u043f\u0440\u0430\u0432\u043b\u044f\u0435\u043c\u2026'; }
     status(f, '');
     const unlock = () => { f._busy = false; if (btn) { btn.disabled = false; btn.textContent = btn.dataset.t; } };
-    if (!LEAD) { done(d, '\u042f\u041c-' + String(Date.now()).slice(-6), true); return; }
+    if (!LEAD) { done(d, '\u042f\u041c-' + String(Date.now()).slice(-6), true, f); return; }
     f._idem = f._idem || (Date.now().toString(36) + Math.random().toString(36).slice(2, 10));
     const ctl = 'AbortController' in window ? new AbortController() : null;
     const timer = setTimeout(() => ctl && ctl.abort(), 20000);
@@ -123,7 +134,7 @@
       });
       clearTimeout(timer);
       let j = null; try { j = await r.json(); } catch (e) {}
-      if (r.ok && j && j.ok) { done(d, j.no, false); return; }
+      if (r.ok && j && j.ok) { done(d, j.no, false, f); return; }
       unlock();
       if (j && j.field) markBad(f, j.field === 'contact' ? '[name=contact], input[type=tel]' : j.field === 'ok' ? '[name=ok], [id$="-ok"]' : '[name=' + j.field + ']');
       status(f, (j && j.message ? j.message : '\u041d\u0435 \u043f\u043e\u043b\u0443\u0447\u0438\u043b\u043e\u0441\u044c \u043e\u0442\u043f\u0440\u0430\u0432\u0438\u0442\u044c \u0437\u0430\u043f\u0440\u043e\u0441.') + (r.status >= 500 || r.status === 429 || !j ? ' \u0421\u043f\u0438\u0441\u043e\u043a \u0441\u043e\u0445\u0440\u0430\u043d\u0451\u043d. \u041f\u043e\u043f\u0440\u043e\u0431\u0443\u0439\u0442\u0435 \u0435\u0449\u0451 \u0440\u0430\u0437 \u0438\u043b\u0438' + fallback() + '.' : ''), true);
