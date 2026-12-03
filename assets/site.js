@@ -312,15 +312,19 @@
     const open = on => { mega.hidden = !on; mbtn && mbtn.setAttribute('aria-expanded', on ? 'true' : 'false'); document.body.classList.toggle('mg-open', on); };
     // 03.12.2026: на компьютере кнопка «Каталог» открывает блок как на главной (#cdrop), панель #mega остаётся для телефона
     const cd = $('#cdrop');
-    const openCd = on => { cd.hidden = !on; mbtn.setAttribute('aria-expanded', on ? 'true' : 'false'); document.body.classList.toggle('cd-open', on); };
-    if (cd && mbtn) {
-      // на телефоне та же кнопка (слева, как на главной) открывает панель каталога #mega
-      mbtn.addEventListener('click', e => { e.stopPropagation(); if (matchMedia('(max-width: 960px)').matches) { open(mega.hidden); scrollTo({ top: 0 }); } else openCd(cd.hidden); });
-      document.addEventListener('keydown', e => { if (e.key === 'Escape' && !cd.hidden) { openCd(false); mbtn.focus(); } });
-      document.addEventListener('click', e => { if (!cd.hidden && !e.target.closest('#cdrop')) openCd(false); });
-      matchMedia('(max-width: 960px)').addEventListener('change', m => { if (m.matches && !cd.hidden) openCd(false); });
-    } else mbtn && mbtn.addEventListener('click', () => open(mega.hidden));
-    $$('[data-mega]').forEach(b => b.addEventListener('click', () => { open(mega.hidden); scrollTo({ top: 0 }); }));
+    // 03.12.2026 (Илья): и на компьютере, и на телефоне каталог открывается как на главной: разделы с фото и ценами (#cdrop)
+    const openCd = on => { cd.hidden = !on; mbtn && mbtn.setAttribute('aria-expanded', on ? 'true' : 'false'); document.body.classList.toggle('cd-open', on); if (on) cd.scrollTop = 0; };
+    if (cd) {
+      const tog = e => { e.preventDefault(); e.stopPropagation(); openCd(cd.hidden); };
+      mbtn && mbtn.addEventListener('click', tog);
+      $$('[data-mega]').forEach(b => b.addEventListener('click', tog));
+      $$('[data-cd-close]', cd).forEach(b => b.addEventListener('click', () => openCd(false)));
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && !cd.hidden) { openCd(false); mbtn && mbtn.focus(); } });
+      document.addEventListener('click', e => { if (e.isTrusted && !cd.hidden && !e.target.closest('#cdrop')) openCd(false); });
+    } else {
+      mbtn && mbtn.addEventListener('click', () => open(mega.hidden));
+      $$('[data-mega]').forEach(b => b.addEventListener('click', () => { open(mega.hidden); scrollTo({ top: 0 }); }));
+    }
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !mega.hidden) open(false); });
     document.addEventListener('click', e => { if (!mega.hidden && !e.target.closest('#mega, #megaBtn, [data-mega]')) open(false); });
     const show = i => { $$('.mg-i', mega).forEach(a => a.toggleAttribute('aria-current', a.dataset.pane === i)); $$('.mg-p', mega).forEach(p => (p.hidden = p.dataset.p !== i)); };
