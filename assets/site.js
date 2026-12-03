@@ -390,9 +390,9 @@
     if (n < 2) return;
     const qs = new URLSearchParams(location.search);
     const mode = orb.dataset.mode = qs.get('hero') === 'lenta' ? 'lenta' : 'krug';
-    const HOLD = Math.min(8000, Math.max(500, +qs.get('pauza') || 1700)), MOVE = 700, IDLE = 4000;
+    const HOLD = Math.min(8000, Math.max(500, +qs.get('pauza') || 1700)), MOVE = 700, IDLE = 5000;
     orb.style.setProperty('--hold', HOLD + 'ms');
-    let a = 0, from = 0, to = 0, t0 = 0, raf = 0, timer = 0, W = 0, H = 0, CW = 0, seen = true, idleUntil = 0;
+    let a = 0, from = 0, to = 0, t0 = 0, raf = 0, spr = 0, timer = 0, W = 0, H = 0, CW = 0, seen = true, idleUntil = 0;
     let drag = false, moved = false, pid = null, sx = 0, sy = 0, sa = 0, lx = 0, lt = 0, vx = 0;
     const ease = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
     const memo = cards.map(() => ({}));
@@ -441,7 +441,7 @@
       if (p < 1) raf = requestAnimationFrame(tick); else { raf = 0; a = to; schedule(); }
     };
     const go = target => {
-      stop(); cancelAnimationFrame(raf); raf = 0;
+      stop(); cancelAnimationFrame(raf); raf = 0; if (spr) { cancelAnimationFrame(spr); spr = 0; }
       from = a; to = target;
       if (reduce) { a = to; place(); return; }
       t0 = performance.now(); raf = requestAnimationFrame(tick);
@@ -449,40 +449,72 @@
     const user = () => { idleUntil = Date.now() + IDLE; };
     const front = () => mod(Math.round(a));
 
+    /* 03.12.2026 (Илья): палец — карточки идут за пальцем 1:1, лёгкий флик листает (с инерцией, до 3 моделей),
+       отпустил — пружина доводит до ближайшей карточки, продолжая скорость пальца, без рывка и остановки.
+       Касание сразу ставит автоповорот на паузу (IDLE после жеста), вертикальная прокрутка страницы не мешает. */
+    let sv = 0, st = 0, caught = false;
+    const samples = [];
+    const halt = () => { cancelAnimationFrame(raf); raf = 0; cancelAnimationFrame(spr); spr = 0; };
+    const spring = (target, v0) => {                 // v0 — скорость в карточках за мс
+      stop(); halt(); to = target; sv = v0 * 1000; st = performance.now();
+      if (reduce) { a = to; place(); schedule(); return; }
+      const K = 210, C = 2 * Math.sqrt(K) * .92;     // почти критическое затухание: мягко, без отскока
+      const f = now => {
+        let dt = Math.min(.05, (now - st) / 1000); st = now;
+        while (dt > 0) { const h = Math.min(dt, 1 / 240); sv += (-K * (a - to) - C * sv) * h; a += sv * h; dt -= h; }
+        if (Math.abs(a - to) < .0015 && Math.abs(sv) < .02) { a = to; place(); spr = 0; schedule(); return; }
+        place(); spr = requestAnimationFrame(f);
+      };
+      spr = requestAnimationFrame(f);
+    };
+    const velocity = () => {                         // по последним ~100 мс, а не по одному событию: флик читается ровно
+      const now = performance.now();
+      while (samples.length > 1 && now - samples[0][1] > 100) samples.shift();
+      if (samples.length < 2) return 0;
+      const [x0, t0_] = samples[0], [x1, t1] = samples[samples.length - 1];
+      return t1 - t0_ > 0 ? (x1 - x0) / (t1 - t0_) : 0;
+    };
     ring.addEventListener('pointerdown', e => {
       if (e.button > 0 || e.pointerType === 'mouse') return;   // мышь кольцо не тянет: на компьютере только стрелки, точки и клик по карточке
-      pid = e.pointerId; sx = lx = e.clientX; sy = e.clientY; sa = a; vx = 0; lt = performance.now();
-      drag = true; moved = false;
+      pid = e.pointerId; sx = lx = e.clientX; sy = e.clientY; vx = 0; lt = performance.now();
+      drag = true; moved = false; samples.length = 0; samples.push([e.clientX, lt]);
+      stop(); user();
+      caught = !!(raf || spr) && Math.abs(a - Math.round(a)) > .02;
+      if (raf || spr) { halt(); a = Math.round(a * 1000) / 1000; }   // поймали на ходу — карточки замирают под пальцем, касание ничего не открывает
+      sa = a;
     });
     ring.addEventListener('pointermove', e => {
       if (!drag || e.pointerId !== pid) return;
       const dx = e.clientX - sx;
       if (!moved) {
-        if (Math.abs(dx) < 8) return;
-        if (Math.abs(e.clientY - sy) > Math.abs(dx)) { drag = false; return; }   // вертикальная прокрутка страницы
-        moved = true; stop(); cancelAnimationFrame(raf); raf = 0; sa = a; sx = e.clientX;
+        if (Math.abs(dx) < 6 && Math.abs(e.clientY - sy) < 6) return;
+        if (Math.abs(e.clientY - sy) > Math.abs(dx)) { drag = false; if (Math.round(a) !== a) spring(Math.round(a), 0); else schedule(); return; }   // вертикальная прокрутка страницы
+        moved = true; halt(); sa = a; sx = e.clientX;
         try { ring.setPointerCapture(pid); } catch (err) {}
       }
-      const now = performance.now(); vx = (e.clientX - lx) / Math.max(1, now - lt); lx = e.clientX; lt = now;
+      const now = performance.now(); lx = e.clientX; lt = now; samples.push([e.clientX, now]); if (samples.length > 20) samples.shift();
       a = sa - (e.clientX - sx) / step(); placeSoon();
     });
-    const end = () => {
-      if (!drag) return;
+    const end = e => {
+      if (!drag || (e && e.pointerId !== pid)) return;
       drag = false;
-      if (moved) {                                   // один жест: на одну-две модели, короткий рывок тоже листает
-        let k = Math.round(a - vx * 80 / step()) - Math.round(sa);
-        if (!k && Math.abs(lx - sx) > 30) k = lx < sx ? 1 : -1;
-        user(); go(Math.round(sa) + Math.max(-2, Math.min(2, k)));
-      }
+      if (e) samples.push([e.clientX, performance.now()]);
+      if (!moved) { if (Math.round(a) !== a) spring(Math.round(a), 0); else schedule(); return; }
+      const v = -velocity() / step();                // карточек за мс; плюс — вперёд
+      const proj = a + v * 260;                      // куда «докатится» по инерции
+      let k = Math.round(proj);
+      if (k === Math.round(sa) && Math.abs(v) > .0012) k += v > 0 ? 1 : -1;   // лёгкий флик тоже листает
+      k = Math.max(Math.round(sa) - 3, Math.min(Math.round(sa) + 3, k));
+      user(); spring(k, v);
     };
     ring.addEventListener('pointerup', end);
-    ring.addEventListener('pointercancel', () => { drag = false; if (moved) { user(); go(Math.round(a)); } });
+    ring.addEventListener('pointercancel', e => { if (!drag || e.pointerId !== pid) return; drag = false; user(); spring(Math.round(a), moved ? -velocity() / step() : 0); });
     let mouse = false;   // наведение мышью движение не останавливает (Илья, 03.12.2026)
     ring.addEventListener('pointerdown', e => { mouse = e.pointerType === 'mouse'; }, true);
     cards.forEach((c, j) => {
       c.addEventListener('dragstart', e => e.preventDefault());
       c.addEventListener('click', e => {
-        if (moved) { e.preventDefault(); moved = false; return; }
+        if (moved || caught) { e.preventDefault(); moved = false; caught = false; return; }
         if (j !== front() && !mouse) { e.preventDefault(); user(); go(Math.round(a) + near(j - front())); }   // мышью сразу открывается та карточка, по которой кликнули
       });
       c.addEventListener('focus', () => { if (c.matches(':focus-visible') && j !== front()) { user(); go(Math.round(a) + near(j - front())); } });
@@ -511,7 +543,7 @@
     e.preventDefault();
     const st = $('.status', f), c = f.contact;
     c.classList.remove('bad');
-    if (c.value.trim().length < 5) { c.classList.add('bad'); st.textContent = 'Укажите телефон или почту, чтобы мы могли ответить.'; c.focus(); return; }
+    if (c.value.trim().length < 5) { c.classList.add('bad'); st.textContent = 'Укажите телефон, чтобы мы могли ответить.'; c.focus(); return; }
     if (!f.ok.checked) { st.textContent = 'Отметьте согласие на обработку данных.'; return; }
     const what = $$('input:not([type=checkbox]):not([name=contact]), select, textarea', f).map(i => i.value.trim()).filter(Boolean).join('; ');
     YM.send({ type: f.dataset.req, items: [], what, contact: c.value.trim(), from: document.title.split(' | ')[0] });

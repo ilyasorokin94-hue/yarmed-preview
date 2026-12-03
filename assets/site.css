@@ -1361,6 +1361,20 @@ a.svc:hover { border-color: var(--blue); transform: translateY(-2px); box-shadow
   .srch-res { overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; }
 }
 
+/* ct-photo */
+/* 03.12.2026 (Илья): фото с фоном в плитке раздела — на всю плитку, текст на мягкой подложке */
+.ct.ph > img { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; max-width: none !important; max-height: none !important; margin: 0 !important; flex: none !important; object-fit: cover; object-position: 75% 70%; mix-blend-mode: normal; z-index: 0; }
+.ct.ph::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(90deg, rgba(238, 243, 248, .97) 0%, rgba(238, 243, 248, .85) 32%, rgba(238, 243, 248, 0) 62%); }
+.ct.ph:hover img { transform: scale(1.04); }
+.ct.ph .ct-tx, .ct.ph .ct-go { z-index: 1; }
+@media (max-width: 960px) {
+  .ct.ph > img { object-position: 65% 80%; }
+  .ct.big.ph { min-height: 360px; justify-content: flex-start; }
+  .ct.big.ph > img { object-position: 45% 100%; }
+  .ct.ph::after { background: linear-gradient(180deg, rgba(238, 243, 248, .97) 0%, rgba(238, 243, 248, .9) 30%, rgba(238, 243, 248, 0) 62%); }
+  .ct.big.ph::after { background: linear-gradient(180deg, rgba(238, 243, 248, .97) 0%, rgba(238, 243, 248, .88) 38%, rgba(238, 243, 248, 0) 66%); }
+}
+
 @media (max-width: 960px) { .ckb { bottom: calc(74px + env(safe-area-inset-bottom, 0px)); } }
 
 /* ===== Вёрстка 03.12.2026 (замечания Ильи с телефона): текст не выходит за рамки, карточки без пустого места.
