@@ -6,7 +6,7 @@
   const KEYS = { kp: 'ym-kp', fav: 'ym-fav', sent: 'ym-sent' };
   const read = k => { try { const v = localStorage.getItem(KEYS[k]); if (v) return JSON.parse(v); } catch (e) {} return mem[k] || (k === 'sent' ? null : []); };
   const write = (k, v) => { mem[k] = v; try { localStorage.setItem(KEYS[k], JSON.stringify(v)); } catch (e) {} dispatchEvent(new CustomEvent('ymstore', { detail: k })); };
-  const rub = n => Math.round(n).toLocaleString('ru-RU').replace(/\s/g, ' ') + ' ₽';
+  const rub = n => Math.round(n).toLocaleString('ru-RU').replace(/\s/g, '\u00a0') + '\u00a0₽';
   /* тот же пример расчёта, что на главной: аванс 10 %, 36 месяцев */
   const lease = (price, n = 36, adv = 0.1, rate = 0.18) => { const s = price * (1 - adv); return Math.round(s * (1 / n + 0.014152) / 100) * 100; };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -96,11 +96,11 @@
         <a class="kpi-im" href="${YM.esc(x.url)}"${ext(x.url)}><img src="${YM.esc(x.img)}" alt=""></a>
         <div class="kpi-tx"><a class="kpi-nm" href="${YM.esc(x.url)}"${ext(x.url)}>${YM.esc(x.name)}</a><small>${YM.esc(x.kind)}</small></div>
         <div class="kpi-q" aria-label="Количество"><button type="button" data-q="-1" aria-label="Меньше">−</button><span>${x.qty || 1}</span><button type="button" data-q="1" aria-label="Больше">+</button></div>
-        <div class="kpi-pr">${x.price ? `<b>${YM.rub(x.price * (x.qty || 1))}</b><small>${(x.qty || 1) > 1 ? YM.rub(x.price) + ' за шт.' : 'в лизинг от ' + YM.rub(YM.lease(x.price)) + '/мес'}</small>` : '<span class="ask">Цену уточнит менеджер</span>'}</div>
+        <div class="kpi-pr">${x.price ? `<b>${YM.rub(x.price * (x.qty || 1))}</b><small>${(x.qty || 1) > 1 ? YM.rub(x.price) + ' за шт.' : 'в лизинг от\u00a0' + YM.rub(YM.lease(x.price)) + '/\u2060мес'}</small>` : '<span class="ask">Цену уточнит менеджер</span>'}</div>
         <button class="kpi-x" type="button" data-rm aria-label="Убрать из списка">✕</button></article>`).join('');
       $('#kpN').textContent = items.length ? 'В списке ' + YM.word(items.length, 'позиция', 'позиции', 'позиций') : 'Список пуст';
       $('#kpSum').textContent = sum ? YM.rub(sum) : items.length ? 'по запросу' : '—';
-      $('#kpLease').textContent = sum ? 'в лизинг от ' + YM.rub(YM.lease(sum)) + '/мес, пример: аванс 10 %, 36 месяцев' : '';
+      $('#kpLease').textContent = sum ? 'в лизинг от\u00a0' + YM.rub(YM.lease(sum)) + '/\u2060мес, пример: аванс 10 %, 36 месяцев' : '';
       $('#kpUn').textContent = un && sum ? 'Без цены ' + YM.word(un, 'позиция', 'позиции', 'позиций') + ': её уточнит менеджер' : '';
       /* счёт только когда у всех позиций есть цена */
       const inv = $('#optInv'), canInv = items.length && !un;
@@ -156,7 +156,7 @@
         <button class="fav-x" type="button" data-unfav aria-label="Убрать из избранного">${HEART}</button>
         <a href="${YM.esc(x.url)}"${ext(x.url)}><img src="${YM.esc(x.img)}" alt="" loading="lazy"></a>
         <a class="fc-nm" href="${YM.esc(x.url)}"${ext(x.url)}>${YM.esc(x.name)}</a><small>${YM.esc(x.kind)}</small>
-        <span class="fc-pr">${x.price ? YM.rub(x.price) : 'цена по запросу'}</span>${x.price ? `<span class="fc-lz">в лизинг от ${YM.rub(YM.lease(x.price))}/мес</span>` : ''}
+        <span class="fc-pr">${x.price ? YM.rub(x.price) : 'цена по запросу'}</span>${x.price ? `<span class="fc-lz">в лизинг от\u00a0${YM.rub(YM.lease(x.price))}/\u2060мес</span>` : ''}
         <div class="fc-acts"><button class="btn ${on ? 'line on' : 'grad'}" type="button" data-tokp>${on ? 'В КП ✓' : 'В КП'}</button><button class="hrt" type="button" data-unfav aria-label="Убрать из избранного">${HEART}</button></div></article>`; }).join('');
     }
     grid.addEventListener('click', e => {
@@ -208,7 +208,7 @@
   }
 
   /* ---------- Лизинг: примеры платежа ---------- */
-  $$('[data-lease]').forEach(el => { el.textContent = 'от ' + YM.rub(YM.lease(Number(el.dataset.lease))) + '/мес'; });
+  $$('[data-lease]').forEach(el => { el.textContent = 'от ' + YM.rub(YM.lease(Number(el.dataset.lease))) + '/\u2060мес'; });
 })();
 /* ---------- Шаблоны каталога: фильтр раздела, избранное, галерея и исполнения карточки ----------
    На Битриксе фильтр делает компонент bitrix:catalog.smart.filter, здесь та же логика в браузере. */
@@ -281,7 +281,7 @@
     const set = () => {
       const i = $('input:checked', vf), it = JSON.parse(i.dataset.item);
       $$('[data-price]').forEach(el => (el.textContent = it.price ? YM.rub(it.price) : 'Цена по запросу'));
-      $$('[data-lz]').forEach(el => (el.textContent = it.price ? 'в лизинг от ' + YM.rub(YM.lease(it.price)) + '/мес' : ''));
+      $$('[data-lz]').forEach(el => (el.textContent = it.price ? 'в лизинг от\u00a0' + YM.rub(YM.lease(it.price)) + '/\u2060мес' : ''));
       buy.forEach(b => { b.dataset.add = JSON.stringify(it); });
       $$('[data-fav].pd-fav').forEach(b => { b.dataset.fav = JSON.stringify(it); });
       paintFav(); paintKp();
@@ -439,3 +439,59 @@ function ymCkb() {
   if (ok) ok.addEventListener('click', function () { b.hidden = true; try { localStorage.setItem('ym_ckb', '1'); } catch (e) {} });
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ymCkb); else setTimeout(ymCkb, 0);
+
+/* Вёрстка 03.12.2026: если длинное слово не влезло в свою плитку или строку, только этому элементу
+   включаем перенос по слогам (класс ym-hy), остальные заголовки переносятся по словам как обычно.
+   Проверяется заново после загрузки шрифтов, поворота экрана и кликов (раскрытие панелей). */
+(function () {
+  var SKIP = /^(SCRIPT|STYLE|SVG|IMG|INPUT|TEXTAREA|SELECT|OPTION|VIDEO|PICTURE|SOURCE|BR|USE|PATH|IFRAME)$/i;
+  function clear(s) { return s === 'rgba(0, 0, 0, 0)' || s === 'transparent'; }
+  // ближайшая видимая рамка: фон, граница или обрезка; в прокручиваемой ленте и в скрытой панели не проверяем
+  function frame(e) {
+    for (var a = e.parentElement; a && a !== document.body; a = a.parentElement) {
+      var s = getComputedStyle(a);
+      if (s.overflowX === 'auto' || s.overflowX === 'scroll' || s.visibility === 'hidden' || parseFloat(s.opacity) < 0.1) return null;
+      if (s.overflowX !== 'visible' || !clear(s.backgroundColor) || s.backgroundImage !== 'none' || parseFloat(s.borderRightWidth) > 0) return a;
+      var p = a.parentElement, ps = p && getComputedStyle(p);   // ячейка сетки из нескольких колонок: дальше соседняя колонка
+      if (ps && ps.display.indexOf('grid') >= 0 && ps.gridTemplateColumns.split(' ').length > 1) return a;
+      if (ps && ps.display.indexOf('flex') >= 0 && ps.flexDirection.indexOf('row') === 0 && p.children.length > 1) return a;
+    }
+    return null;
+  }
+  function fit() {
+    var all = document.body ? document.body.getElementsByTagName('*') : [];
+    for (var i = 0; i < all.length; i++) {
+      var e = all[i];
+      if (SKIP.test(e.tagName)) continue;
+      if (e.classList.contains('ym-hy')) e.classList.remove('ym-hy');   // перепроверяем: место могло появиться
+      var t = false;
+      for (var c = e.firstChild; c; c = c.nextSibling) if (c.nodeType === 3 && /[^\s ]{6,}/.test(c.nodeValue)) { t = true; break; }
+      if (!t) continue;
+      var w = e.clientWidth;
+      if (!w) continue;
+      var s = getComputedStyle(e);
+      if (s.whiteSpace.indexOf('nowrap') >= 0 || s.whiteSpace === 'pre' || s.textOverflow === 'ellipsis' || s.overflowX !== 'visible' ||
+          s.position === 'absolute' || s.position === 'fixed' || s.writingMode.indexOf('vertical') === 0) continue;
+      var over = e.scrollWidth > w + 1;              // слово шире самого элемента
+      if (!over) {                                   // элемент шире своей рамки (колонку сетки раздвинуло слово)
+        var f = frame(e);
+        if (f) {
+          var fr = f.getBoundingClientRect(), fs = getComputedStyle(f), er = e.getBoundingClientRect();
+          over = er.right > fr.right - parseFloat(fs.borderRightWidth) - parseFloat(fs.paddingRight) + 1 && er.left < fr.right;
+        }
+      }
+      if (over) e.classList.add('ym-hy');
+    }
+    if (mo) mo.takeRecords();                        // свои правки классов не считаем
+  }
+  // блоки, которые проявляются при прокрутке, раскрытые панели: проверяем, когда сменился класс
+  var mo = window.MutationObserver ? new MutationObserver(function () { clearTimeout(tm); tm = setTimeout(fit, 600); }) : null;
+  var tm;
+  function later() { clearTimeout(tm); tm = setTimeout(fit, 150); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { fit(); later(); }); else { fit(); later(); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(later);
+  window.addEventListener('load', function () { later(); setTimeout(fit, 1500); });
+  window.addEventListener('resize', later);
+  if (mo) mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'open', 'hidden', 'aria-expanded'], subtree: true });
+  window.ymFit = fit;
+})();

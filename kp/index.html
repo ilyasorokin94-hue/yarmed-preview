@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://yarmed.com/kp/">
 <link rel="icon" type="image/png" sizes="32x32" href="/img/logo/favicon-32.png">
 <link rel="stylesheet" href="/assets/fonts-main.css?v=a001750e">
-<link rel="stylesheet" href="/assets/site.css?v=707b4e30">
+<link rel="stylesheet" href="/assets/site.css?v=63cf4a2a">
 <meta name="ym-lead" content="/local/ajax/zayavka.php">
 </head>
 <body data-page="kp">
@@ -66,7 +66,7 @@
     <nav class="ph-nav" aria-label="Главное меню"><a href="/brands/">Бренды</a><a href="/promotions/" class=hot>Акции</a><a href="/services/stomatologiya-pod-klyuch/">Открытие клиник</a><a href="/osnashchenie/">Оснащение</a><a href="/services/servis/">Сервис</a><a href="/leasing/">Лизинг</a></nav>
     <div class="ph-ic">
       <button class="ib" type="button" data-search aria-label="Поиск по каталогу" title="Поиск"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></button>
-      <a class="tel" href="tel:+74951201401">+7 (495) 120-14-01</a>
+      <a class="tel" href="tel:+74951201401">+7 (495) 120-14-01</a>
       <a class="ib d" href="/favorites/" aria-label="Избранное" title="Избранное"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg><span class="cnt" data-cnt="fav" hidden>0</span></a>
       <a class="kpl" href="/kp/" aria-label="Список КП" title="Список КП"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg>КП<span class="cnt" data-cnt="kp" hidden>0</span></a>
     </div>
@@ -77,47 +77,47 @@
 <main class="pg"><div class="in">
 <nav class="crumbs" aria-label="Вы здесь"><a href="/">Главная</a><span>Список КП</span></nav>
 <h1>Список КП</h1>
-<p class="lead">Соберите оборудование в список и отправьте одним запросом. Пришлём коммерческое предложение или счёт, посчитаем лизинг. Регистрация не нужна.</p>
+<p class="lead">Соберите оборудование в список и отправьте одним запросом. Пришлём коммерческое предложение или счёт, посчитаем лизинг. Регистрация не нужна.</p>
 <div class="kp-grid">
   <div>
     <p class="kp-mgr" id="kpN">Список пуст</p>
     <div id="kpList"></div>
     <div class="kp-empty" id="kpEmpty" hidden>
-      <h2>В списке пока ничего нет</h2>
-      <p>Нажмите «Получить КП» на карточке товара, акции или комплекта, и позиция появится здесь. Можно сразу описать задачу в форме справа: менеджер подберёт оборудование сам.</p>
-      <div class="row"><a class="btn grad" href="/catalog/">Перейти в каталог</a><a class="btn line" href="/osnashchenie/">Готовые комплекты</a></div>
+      <h2>В списке пока ничего нет</h2>
+      <p>Нажмите «Получить КП» на карточке товара, акции или комплекта, и позиция появится здесь. Можно сразу описать задачу в форме справа: менеджер подберёт оборудование сам.</p>
+      <div class="row"><a class="btn grad" href="/catalog/">Перейти в каталог</a><a class="btn line" href="/osnashchenie/">Готовые комплекты</a></div>
     </div>
-    <section class="kp-with" id="kpWith" hidden><h2 id="kpWithT">С этим берут</h2><div class="kp-with-row"></div></section>
+    <section class="kp-with" id="kpWith" hidden><h2 id="kpWithT">С этим берут</h2><div class="kp-with-row"></div></section>
   </div>
   <aside class="kp-side">
     <form id="kpForm" novalidate>
-      <div class="kp-total"><span>Итого по ценам сайта</span><b id="kpSum">—</b><small class="lz" id="kpLease"></small><small id="kpUn"></small></div>
+      <div class="kp-total"><span>Итого по ценам сайта</span><b id="kpSum">—</b><small class="lz" id="kpLease"></small><small id="kpUn"></small></div>
       <fieldset>
         <legend>Что прислать</legend>
-        <label class="opt"><input type="radio" name="type" value="КП" checked><span><b>Коммерческое предложение</b><small>С ценами, сроками поставки и условиями. Менеджер может предложить замену или скидку.</small></span></label>
-        <label class="opt" id="optInv"><input type="radio" name="type" value="Счёт"><span><b>Счёт на оплату</b><small id="invHint">Для юрлица по ценам сайта, без переписки</small></span></label>
+        <label class="opt"><input type="radio" name="type" value="КП" checked><span><b>Коммерческое предложение</b><small>С ценами, сроками поставки и условиями. Менеджер может предложить замену или скидку.</small></span></label>
+        <label class="opt" id="optInv"><input type="radio" name="type" value="Счёт"><span><b>Счёт на оплату</b><small id="invHint">Для юрлица по ценам сайта, без переписки</small></span></label>
       </fieldset>
-      <label id="whatL">Комментарий к запросу<textarea name="what" rows="3" placeholder="Например: открываем клинику на 3 кабинета, нужна доставка в Казань"></textarea></label>
-      <label>Клиника или ИНН<input type="text" name="clinic" autocomplete="organization"></label>
-      <label>Телефон или почта<input type="tel" name="contact" autocomplete="tel" placeholder="+7"></label>
+      <label id="whatL">Комментарий к запросу<textarea name="what" rows="3" placeholder="Например: открываем клинику на 3 кабинета, нужна доставка в Казань"></textarea></label>
+      <label>Клиника или ИНН<input type="text" name="clinic" autocomplete="organization"></label>
+      <label>Телефон или почта<input type="tel" name="contact" autocomplete="tel" placeholder="+7"></label>
       <label class="chk"><input type="checkbox" name="lease">Рассчитать лизинг</label>
-      <label class="chk"><input type="checkbox" name="ok"><span>Даю <a href="/soglasie/">согласие на обработку персональных данных</a> и принимаю <a href="/policy/">политику</a></span></label>
+      <label class="chk"><input type="checkbox" name="ok"><span>Даю <a href="/soglasie/">согласие на обработку персональных данных</a> и принимаю <a href="/policy/">политику</a></span></label>
       <button class="btn grad" type="submit">Отправить запрос</button>
       <span class="status" role="status"></span>
-      <p class="kp-mgr">Ответим в рабочее время. Удобнее голосом: <a href="tel:+74951201401">+7 (495) 120-14-01</a></p>
+      <p class="kp-mgr">Ответим в рабочее время. Удобнее голосом: <a href="tel:+74951201401">+7 (495) 120-14-01</a></p>
     </form>
   </aside>
 </div>
 </div></main>
 <footer class="sf">
   <div class="in sf-grid">
-    <div class="sf-brand"><img src="/img/logo/yarmed-logo.svg" alt="ЯрМед" width="163" height="46"><p>Оборудование для стоматологий и медицинских центров. Подбор, поставка, монтаж, сервис и лизинг.</p>
-      <a class="sf-tel" href="tel:+74951201401">+7 (495) 120-14-01</a><span class="sf-ad">Москва, Кронштадтский бульвар, 5а</span></div>
-    <nav aria-label="Каталог"><b>Каталог</b><a href="/catalog/stomatologicheskie-ustanovki/">Стоматологические установки</a><a href="/catalog/rentgenodiagnostika/">Рентген и томография</a><a href="/catalog/sterilizatsionnoe-oborudovanie/">Стерилизация и дезинфекция</a><a href="/catalog/stomatologicheskie-nakonechniki-i-motory/">Наконечники и микромоторы</a><a href="/catalog/kompressory-i-aspiratsiya/">Компрессоры и аспирация</a><a href="/catalog/mikroskopy-i-optika/">Микроскопы и оптика</a><a href="/catalog/endodontiya/">Эндодонтия</a><a href="/catalog/tsifrovaya-stomatologiya/">Цифровая стоматология и лаборатория</a><a href="/catalog/implantologiya-i-khirurgiya/">Хирургия и имплантология</a><a href="/catalog/terapiya-i-profgigiena/">Терапия и профгигиена</a><a href="/catalog/stomatologicheskaya-mebel/">Мебель и стулья</a><a href="/catalog/meditsinskoe-oborudovanie/">Медицинское оборудование</a></nav>
-    <nav aria-label="Клиникам"><b>Клиникам</b><a href="/services/stomatologiya-pod-klyuch/">Открытие клиники</a><a href="/osnashchenie/">Оснащение кабинета</a><a href="/services/litsenziya/">Лицензия и СЭЗ</a><a href="/services/servis/">Сервис и ремонт</a><a href="/leasing/">Лизинг</a><a href="/promotions/">Акции</a><a href="/catalog/hity/">Хиты и новинки</a></nav>
-    <nav aria-label="Компания"><b>Компания</b><a href="/about/">О компании</a><a href="/brands/">Бренды</a><a href="/help/kak-kupit/">Как купить</a><a href="/help/dostavka/">Доставка и монтаж</a><a href="/contacts/">Контакты</a></nav>
+    <div class="sf-brand"><img src="/img/logo/yarmed-logo.svg" alt="ЯрМед" width="163" height="46"><p>Оборудование для стоматологий и медицинских центров. Подбор, поставка, монтаж, сервис и лизинг.</p>
+      <a class="sf-tel" href="tel:+74951201401">+7 (495) 120-14-01</a><span class="sf-ad">Москва, Кронштадтский бульвар, 5а</span></div>
+    <nav aria-label="Каталог"><b>Каталог</b><a href="/catalog/stomatologicheskie-ustanovki/">Стоматологические установки</a><a href="/catalog/rentgenodiagnostika/">Рентген и томография</a><a href="/catalog/sterilizatsionnoe-oborudovanie/">Стерилизация и дезинфекция</a><a href="/catalog/stomatologicheskie-nakonechniki-i-motory/">Наконечники и микромоторы</a><a href="/catalog/kompressory-i-aspiratsiya/">Компрессоры и аспирация</a><a href="/catalog/mikroskopy-i-optika/">Микроскопы и оптика</a><a href="/catalog/endodontiya/">Эндодонтия</a><a href="/catalog/tsifrovaya-stomatologiya/">Цифровая стоматология и лаборатория</a><a href="/catalog/implantologiya-i-khirurgiya/">Хирургия и имплантология</a><a href="/catalog/terapiya-i-profgigiena/">Терапия и профгигиена</a><a href="/catalog/stomatologicheskaya-mebel/">Мебель и стулья</a><a href="/catalog/meditsinskoe-oborudovanie/">Медицинское оборудование</a></nav>
+    <nav aria-label="Клиникам"><b>Клиникам</b><a href="/services/stomatologiya-pod-klyuch/">Открытие клиники</a><a href="/osnashchenie/">Оснащение кабинета</a><a href="/services/litsenziya/">Лицензия и СЭЗ</a><a href="/services/servis/">Сервис и ремонт</a><a href="/leasing/">Лизинг</a><a href="/promotions/">Акции</a><a href="/catalog/hity/">Хиты и новинки</a></nav>
+    <nav aria-label="Компания"><b>Компания</b><a href="/about/">О компании</a><a href="/brands/">Бренды</a><a href="/help/kak-kupit/">Как купить</a><a href="/help/dostavka/">Доставка и монтаж</a><a href="/contacts/">Контакты</a></nav>
   </div>
-  <div class="in sf-low"><span>© ЯрМед, 2026</span><span>Цены на сайте не являются публичной офертой</span><a href="/policy/">Политика конфиденциальности</a></div>
+  <div class="in sf-low"><span>© ЯрМед, 2026</span><span>Цены на сайте не являются публичной офертой</span><a href="/policy/">Политика конфиденциальности</a></div>
 </footer>
 <nav class="tabbar" aria-label="Быстрое меню">
   <button type="button" data-mega><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg>Каталог</button>
@@ -128,12 +128,12 @@
 </nav>
 <dialog class="ksh" id="contactSheet" aria-labelledby="cshT">
   <div class="ksh-in">
-    <div class="ksh-hd"><b id="cshT">Связаться с ЯрМедом</b><button class="ksh-x" type="button" data-close aria-label="Закрыть">✕</button></div>
-    <a class="csh-row" href="tel:+74951201401"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span><b>+7 (495) 120-14-01</b><small>Отдел продаж</small></span></a>
-    <a class="csh-row" href="tel:+79853433387"><svg class="ico" aria-hidden="true"><use href="#i-mobile"/></svg><span><b>+7 (985) 343-33-87</b><small>Мобильный</small></span></a>
-    <a class="csh-row" href="https://t.me/ocean_86" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#s-tg"/></svg><span><b>Написать в Telegram</b><small>Ответим в рабочее время</small></span></a>
-    <a class="csh-row" href="/kp/"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg><span><b>Отправить запрос</b><small>Список КП или описание задачи</small></span></a>
-    <p class="csh-note">Москва, Кронштадтский бульвар, 5а. Пн–Пт 9:00–18:30, в выходные по договорённости</p>
+    <div class="ksh-hd"><b id="cshT">Связаться с ЯрМедом</b><button class="ksh-x" type="button" data-close aria-label="Закрыть">✕</button></div>
+    <a class="csh-row" href="tel:+74951201401"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span><b>+7 (495) 120-14-01</b><small>Отдел продаж</small></span></a>
+    <a class="csh-row" href="tel:+79853433387"><svg class="ico" aria-hidden="true"><use href="#i-mobile"/></svg><span><b>+7 (985) 343-33-87</b><small>Мобильный</small></span></a>
+    <a class="csh-row" href="https://t.me/ocean_86" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#s-tg"/></svg><span><b>Написать в Telegram</b><small>Ответим в рабочее время</small></span></a>
+    <a class="csh-row" href="/kp/"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg><span><b>Отправить запрос</b><small>Список КП или описание задачи</small></span></a>
+    <p class="csh-note">Москва, Кронштадтский бульвар, 5а. Пн–Пт 9:00–18:30, в выходные по договорённости</p>
   </div>
 </dialog>
 <dialog class="srch" id="srch" aria-label="Поиск по каталогу">
@@ -144,8 +144,8 @@
   </div>
 </dialog>
 <script src="/assets/products.js?v=e29c7bad"></script>
-<script src="/assets/site.js?v=29144dfe"></script>
-<div class="ckb" id="ckb" hidden><p>Сайт использует cookie и Яндекс Метрику для работы списка КП и статистики посещений. Подробнее в <a href="/policy/">политике обработки персональных данных</a>.</p><button class="btn grad" type="button" id="ckbOk">Понятно</button></div>
+<script src="/assets/site.js?v=ffb8d65f"></script>
+<div class="ckb" id="ckb" hidden><p>Сайт использует cookie и Яндекс Метрику для работы списка КП и статистики посещений. Подробнее в <a href="/policy/">политике обработки персональных данных</a>.</p><button class="btn grad" type="button" id="ckbOk">Понятно</button></div>
 <script src="/assets/zayavka.js?v=d82afe49" defer></script>
 </body>
 </html>
