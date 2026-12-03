@@ -1429,6 +1429,17 @@ a.svc:hover { border-color: var(--blue); transform: translateY(-2px); box-shadow
   .cdrop .cd-lk a:first-child::after { opacity: .8; }
 }
 
+/* kpi-rm */
+/* 04.12.2026 (Илья): в списке КП крестик удаления красный; карточка убирается медленно и заметно */
+.kpi-x { background: #FDECEA !important; color: #E0352B !important; font-weight: 800; }
+.kpi-x:hover, .kpi-x:active { background: #E0352B !important; color: #fff !important; }
+.kpi.rm-go { position: relative; overflow: hidden; pointer-events: none; transition: background-color .35s ease, border-color .35s ease, transform .45s ease, opacity .5s ease .45s, max-height .6s ease .7s, margin .6s ease .7s, padding .6s ease .7s; background: #FFF4F3; border-color: #F6C3BE; }
+.kpi.rm-go::after { content: "Убрано из КП"; position: absolute; inset: 0; display: grid; place-items: center; background: rgba(255, 244, 243, .86); color: #C42A21; font-weight: 800; font-size: .95rem; opacity: 0; transition: opacity .3s ease .15s; }
+.kpi.rm-go.rm-1::after { opacity: 1; }
+.kpi.rm-go.rm-2 { transform: scale(.96); opacity: 0; max-height: 0 !important; margin-bottom: 0; padding-top: 0; padding-bottom: 0; border-width: 0; }
+@media (prefers-reduced-motion: reduce) { .kpi.rm-go { transition-duration: .01s; transition-delay: 0s; } }
+@media (max-width: 760px) { .kpi-pr { min-width: 0; text-align: right; } .kpi-pr small { font-size: .72rem; white-space: normal; } }
+
 @media (max-width: 960px) { .ckb { bottom: calc(74px + env(safe-area-inset-bottom, 0px)); } }
 
 /* ===== Вёрстка 03.12.2026 (замечания Ильи с телефона): текст не выходит за рамки, карточки без пустого места.

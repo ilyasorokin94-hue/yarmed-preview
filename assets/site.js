@@ -660,6 +660,25 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
   addEventListener('resize', () => { top(); ask(); });
 })();
 
+/* 04.12.2026 (Илья): в списке КП товар убирается не мгновенно — карточка краснеет, «Убрано из КП», затем плавно сжимается */
+(() => {
+  const busy = new Set();
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.kpi [data-rm], .kpi [data-q="-1"]');
+    if (!b || !window.YM || !YM.kp) return;
+    const row = b.closest('.kpi'), id = row.dataset.id, x = YM.kp().find(i => i.id === id);
+    if (!x) return;
+    if (b.matches('[data-q]') && (x.qty || 1) > 1) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    if (busy.has(id)) return; busy.add(id);
+    row.style.maxHeight = row.offsetHeight + 'px';
+    row.classList.add('rm-go');
+    requestAnimationFrame(() => row.classList.add('rm-1'));
+    setTimeout(() => row.classList.add('rm-2'), 650);
+    setTimeout(() => { busy.delete(id); YM.removeKp(id); }, 1400);
+  }, true);
+})();
+
 /* Вёрстка 03.12.2026: если длинное слово не влезло в свою плитку или строку, только этому элементу
    включаем перенос по слогам (класс ym-hy), остальные заголовки переносятся по словам как обычно.
    Проверяется заново после загрузки шрифтов, поворота экрана и кликов (раскрытие панелей). */
