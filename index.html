@@ -4265,6 +4265,48 @@ window.V6 = { st: {"sh": 0, "he": 0, "bt": 0, "ct": 0, "bn": 0, "ht": 0, "kt": 0
 </script>
 
 <div class="ckb" id="ckb" hidden><p>Сайт использует cookie и Яндекс Метрику для работы списка КП и статистики посещений. Подробнее в <a href="/policy/">политике обработки персональных данных</a>.</p><button class="btn grad" type="button" id="ckbOk">Понятно</button></div>
+<style id="bb-in">
+/* 03.12.2026 (Илья): на телефоне главы фильма видны сразу — вкладки брендов прямо под видео, у каждой своя полоска хода */
+@media (max-width: 760px) {
+  html:root #hero.bb-in .hfilm, html:root #hero.bb-in .film-ch .sl-photo, html:root #hero.bb-in .slide .sl-photo { aspect-ratio: 16 / 10.4 !important; height: auto !important; }
+  html:root #hero.bb-in > #brandbar { position: absolute; left: 0; right: 0; top: var(--bbtop, 250px); z-index: 6; background: #fff; padding: 0 !important; border: 0; box-shadow: 0 1px 0 #E3E8EE; }
+  html:root #hero.bb-in > #brandbar .in.bb { padding: 0 !important; max-width: none; }
+  html:root #hero.bb-in > #brandbar .arr { display: none !important; }
+  html:root #hero.bb-in > #brandbar .rail { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 !important; overflow: visible !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; scroll-snap-type: none; }
+  html:root #hero.bb-in > #brandbar .btab { width: auto !important; min-width: 0; height: 54px !important; margin: 0 !important; padding: 8px 4px 10px !important; display: flex !important; align-items: center; justify-content: center; text-align: center; }
+  html:root #hero.bb-in > #brandbar .btab::before { font-size: .9rem !important; line-height: 1.1 !important; letter-spacing: -0.01em !important; white-space: normal !important; color: #9AA6B6; }
+  html:root #hero.bb-in > #brandbar .btab[aria-selected="true"]::before { color: #1F3B73; }
+  html:root #hero.bb-in > #brandbar .btab > span:not(.lg) { display: none !important; }
+  html:root #hero.bb-in > #brandbar .btab::after { content: ""; position: absolute; left: 6px; right: 6px; bottom: 0; height: 3px; border-radius: 2px; background: #E1E7EF; }
+  html:root #hero.bb-in > #brandbar .btab .prog { left: 6px !important; right: 6px !important; bottom: 0 !important; height: 3px !important; border-radius: 2px !important; z-index: 1; }
+  html:root #hero.bb-in .sl-in { padding-top: calc(var(--bbh, 54px) + 14px) !important; padding-bottom: 18px !important; }
+  html:root #hero.bb-in .sl-txt { gap: 8px !important; }
+  html:root #hero.bb-in .sl-brand { display: none !important; }
+  html:root #hero.bb-in .sl-h small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+}
+</style>
+<script>
+/* 03.12.2026 (Илья): на телефоне полоса брендов фильма переезжает под видео, чтобы главы было видно с первого экрана */
+(() => {
+  const hero = document.getElementById('hero'), bar = document.getElementById('brandbar');
+  if (!hero || !bar) return;
+  const home = bar.parentNode, next = bar.nextSibling, mq = matchMedia('(max-width: 760px)');
+  const fit = () => {
+    if (mq.matches) {
+      if (bar.parentNode !== hero) hero.appendChild(bar);
+      hero.classList.add('bb-in');
+      const ph = hero.querySelector('.hfilm') || hero.querySelector('.sl-photo');
+      hero.style.setProperty('--bbtop', Math.round(ph.getBoundingClientRect().height) + 'px');
+      hero.style.setProperty('--bbh', Math.round(bar.getBoundingClientRect().height) + 'px');
+    } else if (bar.parentNode === hero) {
+      hero.classList.remove('bb-in'); home.insertBefore(bar, next);
+    }
+  };
+  fit();
+  mq.addEventListener('change', fit); addEventListener('resize', fit);
+  if ('ResizeObserver' in window) new ResizeObserver(fit).observe(hero.querySelector('.hfilm') || hero);
+})();
+</script>
 <script>
 /* 03.12.2026 (Илья): поиск на телефоне статичный: результаты не ездят вбок, список кончается над клавиатурой и при вводе начинается сверху */
 (() => {
