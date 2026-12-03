@@ -10,6 +10,7 @@
 @media (max-width:960px){.ckb{bottom:calc(74px + env(safe-area-inset-bottom,0px))}}@media (max-width:560px){.ckb{flex-direction:column;align-items:stretch}}</style>
 <meta name="ym-lead" content="/local/ajax/zayavka.php">
 <style>@media (max-width: 960px){input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px!important}}</style>
+<style>@media (max-width: 960px){html:root .hx3-sp,html:root .hx3.find-open .hx3-sp{transition:none!important;transform:none!important}html:root .hx-drop{overflow-x:hidden!important;overscroll-behavior:contain;touch-action:pan-y}html:root .hx-drop,html:root .hx-drop *{animation:none!important;transition:none!important}html:root .hx-drop .dr-p,html:root .hx-drop .dr-c,html:root .hx-drop .dr-h{margin-inline:0}html:root .hx3 .hx-drop .dr-all{margin-inline:0;padding-inline:8px}}</style>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="icon" type="image/png" sizes="32x32" href="/img/logo/favicon-32.png">
 <link rel="apple-touch-icon" href="/img/logo/favicon-180.png">
@@ -4264,6 +4265,24 @@ window.V6 = { st: {"sh": 0, "he": 0, "bt": 0, "ct": 0, "bn": 0, "ht": 0, "kt": 0
 </script>
 
 <div class="ckb" id="ckb" hidden><p>Сайт использует cookie и Яндекс Метрику для работы списка КП и статистики посещений. Подробнее в <a href="/policy/">политике обработки персональных данных</a>.</p><button class="btn grad" type="button" id="ckbOk">Понятно</button></div>
+<script>
+/* 03.12.2026 (Илья): поиск на телефоне статичный: результаты не ездят вбок, список кончается над клавиатурой и при вводе начинается сверху */
+(() => {
+  const mq = matchMedia('(max-width: 960px)'), vv = window.visualViewport;
+  const drops = () => [...document.querySelectorAll('.hx3 .hx-drop, .hx-search.open .hx-drop, #srchRes')].filter(d => d.offsetParent);
+  const fit = () => {
+    if (!mq.matches) return;
+    const bottom = vv ? vv.height + vv.offsetTop : innerHeight;
+    drops().forEach(d => { const top = d.getBoundingClientRect().top; d.style.maxHeight = Math.max(160, Math.round(bottom - top - 10)) + 'px'; });
+  };
+  document.addEventListener('input', e => {
+    if (!mq.matches || !e.target.closest('.hx-search, #srch')) return;
+    requestAnimationFrame(() => { drops().forEach(d => { d.scrollTop = 0; d.scrollLeft = 0; }); fit(); });
+  }, true);
+  document.addEventListener('focusin', e => { if (e.target.closest && e.target.closest('.hx-search, #srch')) { fit(); setTimeout(fit, 400); } });
+  if (vv) { vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); }
+})();
+</script>
 <script>(function () {
   var film = document.querySelector('#hero .hfilm video'); if (!film) return;
   var play = film.play, held = false, was = false;

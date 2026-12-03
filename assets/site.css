@@ -1354,6 +1354,13 @@ a.svc:hover { border-color: var(--blue); transform: translateY(-2px); box-shadow
   input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea { font-size: 16px !important; }
 }
 
+/* search-static */
+@media (max-width: 960px) {
+  .srch, .srch *, .srch-res { animation: none !important; transition: none !important; }
+  .srch { overflow: hidden; }
+  .srch-res { overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; }
+}
+
 @media (max-width: 960px) { .ckb { bottom: calc(74px + env(safe-area-inset-bottom, 0px)); } }
 
 /* ===== Вёрстка 03.12.2026 (замечания Ильи с телефона): текст не выходит за рамки, карточки без пустого места.

@@ -582,6 +582,23 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
   addEventListener('ymstore', sync); sync();
 })();
 
+/* 03.12.2026 (Илья): поиск на телефоне статичный: результаты не ездят вбок, список кончается над клавиатурой и при вводе начинается сверху */
+(() => {
+  const mq = matchMedia('(max-width: 960px)'), vv = window.visualViewport;
+  const drops = () => [...document.querySelectorAll('.hx3 .hx-drop, .hx-search.open .hx-drop, #srchRes')].filter(d => d.offsetParent);
+  const fit = () => {
+    if (!mq.matches) return;
+    const bottom = vv ? vv.height + vv.offsetTop : innerHeight;
+    drops().forEach(d => { const top = d.getBoundingClientRect().top; d.style.maxHeight = Math.max(160, Math.round(bottom - top - 10)) + 'px'; });
+  };
+  document.addEventListener('input', e => {
+    if (!mq.matches || !e.target.closest('.hx-search, #srch')) return;
+    requestAnimationFrame(() => { drops().forEach(d => { d.scrollTop = 0; d.scrollLeft = 0; }); fit(); });
+  }, true);
+  document.addEventListener('focusin', e => { if (e.target.closest && e.target.closest('.hx-search, #srch')) { fit(); setTimeout(fit, 400); } });
+  if (vv) { vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); }
+})();
+
 /* Вёрстка 03.12.2026: если длинное слово не влезло в свою плитку или строку, только этому элементу
    включаем перенос по слогам (класс ym-hy), остальные заголовки переносятся по словам как обычно.
    Проверяется заново после загрузки шрифтов, поворота экрана и кликов (раскрытие панелей). */
