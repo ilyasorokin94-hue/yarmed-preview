@@ -632,6 +632,34 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
   if (vv) { vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); }
 })();
 
+/* 03.12.2026 (Илья): «Как выбрать» на телефоне — стопка карточек: отступ под шапку, нижняя карточка чуть уменьшается, когда на неё наезжает следующая */
+(() => {
+  const lists = [...document.querySelectorAll('.choose2')];
+  if (!lists.length) return;
+  const mq = matchMedia('(max-width: 760px)');
+  let raf = 0;
+  const top = () => {
+    const h = document.querySelector('header.hdr, .hdr, header');
+    const b = h ? Math.max(0, h.getBoundingClientRect().bottom) : 0;
+    document.documentElement.style.setProperty('--stk-top', Math.round(b + 12) + 'px');
+  };
+  const run = () => {
+    raf = 0;
+    lists.forEach(ol => {
+      const li = [...ol.children];
+      li.forEach((x, i) => {
+        const n = li[i + 1];
+        const on = mq.matches && n && n.getBoundingClientRect().top < x.getBoundingClientRect().bottom - 24;
+        x.classList.toggle('under', !!on);
+      });
+    });
+  };
+  const ask = () => { if (!raf) raf = requestAnimationFrame(run); };
+  top(); run();
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', () => { top(); ask(); });
+})();
+
 /* Вёрстка 03.12.2026: если длинное слово не влезло в свою плитку или строку, только этому элементу
    включаем перенос по слогам (класс ym-hy), остальные заголовки переносятся по словам как обычно.
    Проверяется заново после загрузки шрифтов, поворота экрана и кликов (раскрытие панелей). */
