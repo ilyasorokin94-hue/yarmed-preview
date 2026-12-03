@@ -634,7 +634,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 
 /* 03.12.2026 (Илья): «Как выбрать» на телефоне — стопка карточек: отступ под шапку, нижняя карточка чуть уменьшается, когда на неё наезжает следующая */
 (() => {
-  const lists = [...document.querySelectorAll('.choose2')];
+  const lists = [...document.querySelectorAll('.choose2, .steps')];
   if (!lists.length) return;
   const mq = matchMedia('(max-width: 760px)');
   let raf = 0;

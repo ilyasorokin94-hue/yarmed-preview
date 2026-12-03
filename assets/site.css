@@ -1406,14 +1406,17 @@ a.svc:hover { border-color: var(--blue); transform: translateY(-2px); box-shadow
 }
 
 /* choose-stack */
-/* 03.12.2026 (Илья): «Как выбрать» на телефоне — карточки при прокрутке наезжают друг на друга стопкой */
+/* 03.12.2026 (Илья): пошаговые карточки на телефоне («Как выбрать», этапы, как купить, лизинг, лицензия) при прокрутке наезжают друг на друга стопкой */
 @media (max-width: 760px) {
-  .choose2 { gap: 14px; padding-bottom: 6px; }
-  .choose2 li { position: sticky; top: calc(var(--stk-top, 84px) + (var(--k, 0) * 12px)); background: #EEF2F8; border: 1px solid #E1E7F0; box-shadow: 0 -6px 18px rgba(14, 26, 44, .08); transform-origin: 50% 0; transition: transform .25s ease, filter .25s ease; }
-  .choose2 li:first-child { box-shadow: none; }
-  .choose2 li:nth-child(2) { --k: 1; } .choose2 li:nth-child(3) { --k: 2; } .choose2 li:nth-child(4) { --k: 3; }
-  .choose2 li:nth-child(5) { --k: 4; } .choose2 li:nth-child(6) { --k: 5; } .choose2 li:nth-child(7) { --k: 6; } .choose2 li:nth-child(8) { --k: 7; }
-  .choose2 li.under { transform: scale(.965); filter: brightness(.97); }
+  .choose2, .steps { gap: 14px; padding-bottom: 6px; }
+  .choose2 > li, .steps > li { position: sticky; top: calc(var(--stk-top, 84px) + (var(--k, 0) * 12px)); box-shadow: 0 -6px 18px rgba(14, 26, 44, .08); transform-origin: 50% 0; transition: transform .25s ease, filter .25s ease; }
+  .choose2 > li { background: #EEF2F8; border: 1px solid #E1E7F0; }
+  .steps > li:not(:last-child) { background: #EEF2F8; border: 1px solid #E1E7F0; }
+  .choose2 > li:first-child, .steps > li:first-child { box-shadow: none; }
+  :is(.choose2, .steps) > li:nth-child(2) { --k: 1; } :is(.choose2, .steps) > li:nth-child(3) { --k: 2; } :is(.choose2, .steps) > li:nth-child(4) { --k: 3; }
+  :is(.choose2, .steps) > li:nth-child(5) { --k: 4; } :is(.choose2, .steps) > li:nth-child(6) { --k: 5; } :is(.choose2, .steps) > li:nth-child(7) { --k: 6; }
+  :is(.choose2, .steps) > li:nth-child(8) { --k: 7; } :is(.choose2, .steps) > li:nth-child(9) { --k: 8; } :is(.choose2, .steps) > li:nth-child(10) { --k: 9; }
+  :is(.choose2, .steps) > li.under { transform: scale(.965); filter: brightness(.97); }
 }
 
 /* cd-lk-wide */
