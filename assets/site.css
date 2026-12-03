@@ -1157,6 +1157,30 @@ a.svc:hover { border-color: var(--blue); transform: translateY(-2px); box-shadow
   .orbx .lead { margin-top: 0; }
 }
 
+/* ---------- 03.12.2026 галочки фильтра и согласия: свой квадрат вместо системного (на Windows был толстый чёрный),
+   у колонки фильтра тонкая полоса прокрутки, числа не прилипают к ней ---------- */
+.fo input[type=checkbox], .chk input[type=checkbox] { -webkit-appearance: none; appearance: none; width: 20px; height: 20px; flex: none; margin: 0; border: 1.5px solid #B8C2D0; border-radius: 6px;
+  background: #fff center / 14px 14px no-repeat; cursor: pointer; transition: background-color .15s, border-color .15s, box-shadow .15s; }
+.fo:hover input[type=checkbox]:not(:checked), .chk:hover input[type=checkbox]:not(:checked) { border-color: #0A7CE8; }
+.fo input[type=checkbox]:checked, .chk input[type=checkbox]:checked { background-color: #0A7CE8; border-color: #0A7CE8;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
+.fo input[type=checkbox]:focus-visible, .chk input[type=checkbox]:focus-visible { outline: 0; box-shadow: 0 0 0 3px rgba(8, 189, 248, .35); }
+.fo { gap: 12px; }
+.fo small { min-width: 24px; text-align: right; font-variant-numeric: tabular-nums; }
+.flt { padding-right: 12px; scrollbar-width: thin; scrollbar-color: #D5DCE5 transparent; }
+.flt::-webkit-scrollbar { width: 6px; }
+.flt::-webkit-scrollbar-thumb { background: #D5DCE5; border-radius: 6px; }
+.flt::-webkit-scrollbar-track { background: transparent; }
+
+/* ---------- 03.12.2026 меню каталога: популярные модели раздела, панель не пустая ---------- */
+.mg-top > span { display: block; color: var(--muted); font-size: 0.84rem; margin-bottom: 10px; }
+.mg-top > div { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.mg-top a { display: grid; gap: 4px; align-content: start; padding: 12px; border-radius: 16px; border: 1px solid var(--line); background: #fff; transition: border-color .2s, transform .2s; min-width: 0; }
+.mg-top a:hover { border-color: #9FD5F3; transform: translateY(-2px); }
+.mg-top img { width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: contain; margin-bottom: 4px; }
+.mg-top b { font-size: 0.84rem; font-weight: 700; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.mg-top a > span { font-size: 0.8rem; font-weight: 700; color: var(--blue-ink); }
+
 @media (max-width: 960px) { .ckb { bottom: calc(74px + env(safe-area-inset-bottom, 0px)); } }
 
 /* ===== Вёрстка 03.12.2026 (замечания Ильи с телефона): текст не выходит за рамки, карточки без пустого места.
@@ -1225,4 +1249,17 @@ a.svc:hover { border-color: var(--blue); transform: translateY(-2px); box-shadow
   .fb-im { order: 0; padding: 0 16px 18px; gap: 10px; }
   .fb-im a { padding: 12px; }
   .fb-im img { height: 110px; }
+}
+
+/* 03.12.2026 (Илья): фото в плитках разделов каталога крупнее, плитка чуть выше */
+.ctgrid { grid-auto-rows: 240px; }
+.ctgrid.med { grid-auto-rows: 200px; }
+.ct img { width: 86%; margin: 4px -10px -14px 0; }
+.ct.big img { width: 80%; }
+.ctgrid.med .ct img { width: 80%; }
+@media (max-width: 960px) {
+  .ctgrid, .ctgrid.med { grid-auto-rows: auto; }
+  .ct { min-height: 184px; }
+  .ct img { width: 92%; max-height: 136px; flex-basis: 96px; }
+  .ct.big img { width: 74%; max-height: 210px; flex-basis: 160px; }
 }
