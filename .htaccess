@@ -1640,6 +1640,13 @@ RewriteRule ^catalog/ultrazvukovye\-khirurgicheskie\-sistemy(?:/.*)?$ /catalog/m
 RewriteRule ^catalog/uvch\-terapiya(?:/.*)?$ /catalog/meditsinskoe-oborudovanie/ [R=301,L]
 RewriteRule ^catalog/vanny\-dlya\-dvoikh(?:/.*)?$ /catalog/meditsinskoe-oborudovanie/ [R=301,L]
 RewriteRule ^catalog/vanny\-gidromassazhnye(?:/.*)?$ /catalog/meditsinskoe-oborudovanie/ [R=301,L]
+# новые товары из админки Битрикса: карточка, фото, карта сайта (local/ajax/tovar.php, foto.php, sitemap.php)
+RewriteRule ^sitemap\.xml$ /local/ajax/sitemap.php [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^img/bx/[0-9]+-(480|900)\.webp$ /local/ajax/foto.php [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^catalog/[^/.]+/[^/.]+/?$ /local/ajax/tovar.php [L]
 # запасной путь: фильтр → свой раздел, неизвестный адрес каталога, бренда, акции → общий раздел; index.php → папка
 RewriteRule ^(.*/)?index\.php$ /$1 [R=301,L]
 RewriteRule ^catalog/(.+?)/filter/ /catalog/$1/ [R=301,L]
