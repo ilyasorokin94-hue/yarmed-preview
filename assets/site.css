@@ -1440,6 +1440,12 @@ a.svc:hover { border-color: var(--blue); transform: translateY(-2px); box-shadow
 @media (prefers-reduced-motion: reduce) { .kpi.rm-go { transition-duration: .01s; transition-delay: 0s; } }
 @media (max-width: 760px) { .kpi-pr { min-width: 0; text-align: right; } .kpi-pr small { font-size: .72rem; white-space: normal; } }
 
+/* e404-go: страница 404 ведёт дальше (04.12) */
+.e404-go { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 760px; margin-top: 18px; }
+.e404-go a { padding: 9px 14px; border-radius: 999px; background: #EEF3FB; color: var(--navy, #1F3B73); font-weight: 600; font-size: .92rem; text-decoration: none; }
+.e404-go a:hover { background: var(--navy, #1F3B73); color: #fff; }
+.e404-tel { margin-top: 8px; color: #5b6b85; } .e404-tel a { font-weight: 700; color: inherit; white-space: nowrap; }
+
 @media (max-width: 960px) { .ckb { bottom: calc(74px + env(safe-area-inset-bottom, 0px)); } }
 
 /* ===== Вёрстка 03.12.2026 (замечания Ильи с телефона): текст не выходит за рамки, карточки без пустого места.
