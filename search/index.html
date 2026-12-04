@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<link rel="preload" href="/assets/fonts/Montserrat-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/Montserrat-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Поиск по каталогу | ЯрМед</title>
+<meta name="description" content="Поиск стоматологического оборудования в каталоге ЯрМед по модели, бренду и типу.">
+<link rel="canonical" href="https://yarmed.com/search/">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/logo/favicon-32.png">
+<meta name="ym-lead" content="/local/ajax/zayavka.php"><meta name="ym-metrika" content="114875193">
+<link rel="stylesheet" href="/assets/all.css?v=6b6191be"><style id="onas-css">.onas{position:relative;z-index:43;background:#f2f5fa;border-bottom:1px solid #e3e9f2;font:600 13px/1 Montserrat,Manrope,system-ui,sans-serif}.onas .in{display:flex;align-items:center;gap:22px;height:34px}.onas a{color:#1f3b73;text-decoration:none;white-space:nowrap}.onas a:hover{color:#0aa5b8}.onas a.onas-me{display:inline-flex;align-items:center;gap:6px;font-weight:700}.onas a.onas-me:before{content:"i";display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#1f3b73;color:#fff;font:700 11px/1 Georgia,serif}.onas .onas-r{margin-left:auto;color:#5b6b85;font-weight:500;white-space:nowrap}@media (max-width:960px){.onas .in{gap:18px;height:32px;padding-inline:16px}.onas .onas-r,.onas .onas-d{display:none}}</style>
+<meta name="robots" content="noindex, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ЯрМед">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Поиск по каталогу">
+<meta property="og:description" content="Поиск стоматологического оборудования в каталоге ЯрМед по модели, бренду и типу.">
+<meta property="og:url" content="https://yarmed.com/search/">
+<meta property="og:image" content="https://yarmed.com/img/og/yarmed-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1F3B73">
+<link rel="apple-touch-icon" href="/img/logo/favicon-180.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://yarmed.com/"}, {"@type": "ListItem", "position": 2, "name": "Каталог", "item": "https://yarmed.com/catalog/"}, {"@type": "ListItem", "position": 3, "name": "Поиск", "item": "https://yarmed.com/search/"}]}</script>
+</head>
+<body data-page="search">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="w-tooth" viewBox="0 0 48 48"><path d="M15 6c-5 0-8 4-8 9 0 6 3 9 4 15 .8 5 2 12 5 12s3-8 8-8 5 8 8 8 4.2-7 5-12c1-6 4-9 4-15 0-5-3-9-8-9-4 0-5.6 2-9 2s-5-2-9-2Z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+  <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6Z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+  <symbol id="i-compare" viewBox="0 0 24 24"><path d="M12 4v16M5 8l-3 6h6L5 8Zm14 0-3 6h6l-3-6ZM5 8h14M8 20h8"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.2 11h11l2-8H6.2"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.5 4-5 7-5s5.8 1.5 7 5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-aleft" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-aright" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l9 9-8 8-9-9Z"/><circle cx="7.5" cy="8.5" r="1.2"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l2.5 2.5M14 9l2 2"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16v4"/></symbol>
+  <symbol id="i-mobile" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <!-- иконки «почему мы» -->
+  <symbol id="w-dealer" viewBox="0 0 48 48"><path d="M24 5 9 11v11c0 9.5 6.4 17.3 15 20 8.6-2.7 15-10.5 15-20V11L24 5Z"/><path d="m17 24 5 5 10-10"/></symbol>
+  <symbol id="w-truck" viewBox="0 0 48 48"><path d="M4 12h24v20H4zM28 19h8l7 7v6H28"/><circle cx="12" cy="35" r="3.5"/><circle cx="35" cy="35" r="3.5"/><path d="M9 18h12M9 23h8"/></symbol>
+  <symbol id="w-wrench" viewBox="0 0 48 48"><path d="M29 10a9 9 0 0 0-11.6 11.6L6 33l9 9 11.4-11.4A9 9 0 0 0 38 19l-5.5 5.5-6-1.5-1.5-6L29 10Z"/></symbol>
+  <symbol id="w-card" viewBox="0 0 48 48"><rect x="5" y="11" width="38" height="26" rx="4"/><path d="M5 19h38M11 30h10"/><path d="M33 27v6M30 30h6"/></symbol>
+  <symbol id="w-license" viewBox="0 0 48 48"><path d="M11 5h19l8 8v30H11z"/><path d="M30 5v8h8M17 21h14M17 27h14M17 33h8"/><circle cx="33" cy="35" r="5"/><path d="m31 40-1 5 3-2 3 2-1-5"/></symbol>
+  <symbol id="w-plan" viewBox="0 0 48 48"><path d="M5 9h38v30H5z"/><path d="M5 23h16v16M21 9v8M29 23h14M29 23v16"/><circle cx="13" cy="15" r="2"/></symbol>
+  <symbol id="s-tg" viewBox="0 0 24 24"><path d="M21 4 3 11l6 2 2 6 3-4 5 4 2-15Z"/><path d="m9 13 9-6-7 8"/></symbol>
+  <symbol id="s-wa" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7L4 20Z"/><path d="M9 9c0 3 3 6 6 6l1-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2L9 9Z"/></symbol>
+  <symbol id="s-vk" viewBox="0 0 24 24"><path d="M3 7h3c.5 3 2 5.5 4 6V7h3v3.5c1.5-.3 3-2 3.5-3.5H20c-.5 2.2-2.2 4.2-3.8 5 1.8.7 3.5 2.5 4.3 5h-3.3c-.7-1.7-2-3-3.7-3.3V17h-1C7 17 3.5 13 3 7Z"/></symbol>
+  <symbol id="b-talk" viewBox="0 0 32 32"><path d="M5 7h16v11H11l-5 4v-4H5z"/><path d="M21 12h6v10h-1v4l-5-4h-6v-4"/></symbol>
+  <symbol id="b-show" viewBox="0 0 32 32"><path d="M4 26h24M6 26V12l10-6 10 6v14"/><path d="M12 26v-8h8v8"/></symbol>
+  <symbol id="b-tool" viewBox="0 0 32 32"><path d="M19.5 5.5a6 6 0 0 0-7.7 7.7L4 21l3 3 7.8-7.8a6 6 0 0 0 7.7-7.7L19 12l-3-1-1-3 4.5-2.5Z"/></symbol>
+  <symbol id="b-lease" viewBox="0 0 32 32"><rect x="4" y="8" width="24" height="17" rx="3"/><path d="M4 13h24M9 20h6"/></symbol>
+  <symbol id="b-doc" viewBox="0 0 32 32"><path d="M8 4h11l5 5v19H8z"/><path d="M19 4v5h5M12 15h8M12 19h8M12 23h5"/></symbol>
+</svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+</defs></svg>
+<div class="onas"><div class="in"><a class="onas-me" href="/about/">О нас</a><a class="onas-d" href="/brands/">Бренды</a><a href="/contacts/">Контакты</a><span class="onas-r">Москва, Кронштадтский бульвар, 5а, пн–пт 9:00–18:30</span></div></div>
+<header class="ph sh sh3">
+  <div class="in ph-row">
+    <nav class="ph-nav sh-l" aria-label="Главное меню"><button class="sh-cat" type="button" id="megaBtn" aria-expanded="false" aria-controls="cdrop"><span class="bars"><i></i><i></i><i></i></span>Каталог</button><a href="/promotions/" class=hot>Акции</a><a href="/services/stomatologiya-pod-klyuch/">Открытие клиник</a><a href="/osnashchenie/">Оснащение</a></nav>
+    <a class="ph-logo" href="/" aria-label="ЯрМед, на главную"><img class="lg-d" src="/img/logo/yarmed-logo.svg" alt="ЯрМед, оборудование для медицинских центров" width="220" height="62"><img class="lg-m" src="/img/logo/yarmed-logo-bez-slogana.svg" alt="ЯрМед" width="143" height="40"></a>
+    <div class="sh-r"><nav class="ph-nav" aria-label="Ещё"><a href="/services/servis/">Сервис</a><a href="/leasing/">Лизинг</a></nav>
+    <div class="ph-ic">
+      <a class="tel" href="tel:+74951201401">+7 (495) 120-14-01</a>
+      <button class="ib" type="button" data-search aria-label="Поиск по каталогу" title="Поиск"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></button>
+      <a class="ib d" href="/favorites/" aria-label="Избранное" title="Избранное"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg><span class="cnt" data-cnt="fav" hidden>0</span></a>
+      <a class="kpl" href="/kp/" aria-label="Список КП" title="Список КП"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg>КП<span class="cnt" data-cnt="kp" hidden>0</span></a>
+      <a class="ib m" href="tel:+74951201401" aria-label="Позвонить"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg></a>
+    </div></div>
+  </div>
+  <div class="cdrop" id="cdrop" hidden><div class="cd-head"><span>Каталог</span><a href="/catalog/">Весь каталог →</a><button type="button" class="cd-x" data-cd-close aria-label="Закрыть каталог">×</button></div><div class="cd-g"><a class="cd-i" href="/catalog/stomatologicheskie-ustanovki/"><img src="/img/p/off/t/castellini-skema-6.webp" alt="" loading="lazy" decoding="async"><span><b>Стоматологические установки</b><small>от 113 тыс. ₽</small></span></a><a class="cd-i" href="/catalog/rentgenodiagnostika/"><img src="/img/p/off/t/myray-hyperion-x5.webp" alt="" loading="lazy" decoding="async"><span><b>Рентген и томография</b><small>от 99 тыс. ₽</small></span></a><a class="cd-i" href="/catalog/sterilizatsionnoe-oborudovanie/"><img src="/img/p/t/vacuclave-123-parovoy-sterilizator-avtoklav-melag-germaniya.webp" alt="" loading="lazy" decoding="async"><span><b>Стерилизация и дезинфекция</b><small>от 3 тыс. ₽</small></span></a><a class="cd-i" href="/catalog/stomatologicheskie-nakonechniki-i-motory/"><img src="/img/p/t/turbinnyy-nakonechnik-kavo-mastertorque-lux-m9000-l.webp" alt="" loading="lazy" decoding="async"><span><b>Наконечники и микромоторы</b><small>от 911 ₽</small></span></a><a class="cd-i" href="/catalog/kompressory-i-aspiratsiya/"><img src="/img/p/t/kompressor-bezmaslyanyy-ekom-dk50-2v-50s-m.webp" alt="" loading="lazy" decoding="async"><span><b>Компрессоры и аспирация</b><small>от 21 тыс. ₽</small></span></a><a class="cd-i" href="/catalog/mikroskopy-i-optika/"><img src="/img/p/t/stomatologicheskie-mikroskopy-zumax-oms-2380.webp" alt="" loading="lazy" decoding="async"><span><b>Микроскопы и оптика</b><small>от 16 тыс. ₽</small></span></a><a class="cd-i" href="/catalog/endodontiya/"><img src="/img/p/t/endomotor-nsk-endo-mate-at.webp" alt="" loading="lazy" decoding="async"><span><b>Эндодонтия</b><small>от 320 ₽</small></span></a><a class="cd-i" href="/catalog/tsifrovaya-stomatologiya/"><img src="/img/p/t/aoralscan-3-wireless-neo-besprovodnoy-intraoralnyy-skaner-shining-3d-kitay.webp" alt="" loading="lazy" decoding="async"><span><b>Цифровая стоматология и лаборатория</b><small>от 13 тыс. ₽</small></span></a><a class="cd-i" href="/catalog/implantologiya-i-khirurgiya/"><img src="/img/p/t/fiziodispenser-nsk-surgic-pro-opt-s-nakonechnikom-ti-max-x-sg20l.webp" alt="" loading="lazy" decoding="async"><span><b>Хирургия и имплантология</b><small>от 13 тыс. ₽</small></span></a><a class="cd-i" href="/catalog/terapiya-i-profgigiena/"><img src="/img/p/t/avtonomnyy-skaler-ultramint-pro-ems-satelec.webp" alt="" loading="lazy" decoding="async"><span><b>Терапия и профгигиена</b><small>от 4 тыс. ₽</small></span></a><a class="cd-i" href="/catalog/stomatologicheskaya-mebel/"><img src="/img/p/t/stul-mikroskopista-mercury-elite-black.webp" alt="" loading="lazy" decoding="async"><span><b>Мебель и стулья</b><small>от 6 тыс. ₽</small></span></a><a class="cd-i" href="/catalog/meditsinskoe-oborudovanie/"><img src="/img/p/t/area-control-unit.webp" alt="" loading="lazy" decoding="async"><span><b>Медицинское оборудование</b><small>от 89 тыс. ₽</small></span></a></div><div class="cd-side"><h4>Бренды</h4><div class="cd-br"><a href="/brands/stern-weber/" title="Stern Weber"><img class="" src="/img/logo/stern-weber.webp" alt="Stern Weber" loading="lazy"></a><a href="/brands/myray/" title="MyRay"><img class="" src="/img/logo/myray.webp" alt="MyRay" loading="lazy"></a><a href="/brands/castellini/" title="Castellini"><img class="" src="/img/logo/castellini.webp" alt="Castellini" loading="lazy"></a><a href="/brands/kavo/" title="KaVo"><img class="" src="/img/logo/kavo.webp" alt="KaVo" loading="lazy"></a><a href="/brands/nsk/" title="NSK"><img class="" src="/img/logo/nsk.webp" alt="NSK" loading="lazy"></a><a href="/brands/durr-dental/" title="Dürr Dental"><img class="" src="/img/logo/durr-dental.webp" alt="Dürr Dental" loading="lazy"></a><a href="/brands/melag/" title="MELAG"><img class="" src="/img/logo/melag.webp" alt="MELAG" loading="lazy"></a><a href="/brands/w-h/" title="W&amp;H"><img class="" src="/img/logo/w-h.webp" alt="W&amp;H" loading="lazy"></a><a href="/brands/dentsply-sirona/" title="Dentsply Sirona"><img class="" src="/img/logo/dentsply-sirona.webp" alt="Dentsply Sirona" loading="lazy"></a></div><a class="cd-all" href="/brands/">Все бренды →</a><h4>Клинике</h4><div class="cd-lk"><a href="/services/stomatologiya-pod-klyuch/">Открытие клиники под ключ</a><a href="/osnashchenie/">Комплекты для кабинета</a><a href="/leasing/">Лизинг</a><a href="/promotions/">Акции</a><a href="/help/kak-kupit/">Как купить</a><a href="/services/servis/">Сервис</a><a href="/contacts/">Контакты</a></div></div></div>
+  <div class="mega" id="mega" hidden></div>
+</header>
+
+<main class="pg"><div class="in">
+<nav class="crumbs" aria-label="Вы здесь"><a href="/">Главная</a><a href="/catalog/">Каталог</a><span>Поиск</span></nav>
+<section class="srp-top">
+  <span class="k">Каталог</span><h1 id="srpH">Поиск по каталогу</h1>
+  <form class="srp-f" action="/search/" method="get" role="search"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><input id="srpQ" name="q" type="search" placeholder="Модель, бренд или тип: S380, автоклав, NSK" autocomplete="off" aria-label="Что ищем" enterkeyhint="search"><button class="btn grad" type="submit">Найти</button></form>
+  <p class="srp-sum" id="srpSum" aria-live="polite"></p>
+  <div class="srp-go" id="srpGo" hidden></div>
+</section>
+<section class="srp-res" id="srpRes" hidden>
+  <div class="srp-bar"><div class="srp-k" id="srpK" role="group" aria-label="Вид оборудования"></div>
+    <select id="srpSort" aria-label="Сортировка"><option value="rel">Сначала подходящие</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option></select></div>
+  <div class="grid g4" id="srpG"></div>
+  <p class="srp-more"><button class="btn line" type="button" id="srpMore" hidden>Показать ещё</button></p>
+</section>
+<section class="srp-none" id="srpNone" hidden>
+  <h2>Такой модели в каталоге нет</h2>
+  <p>Проверьте написание или поищите по бренду и типу оборудования. Часть моделей возим под заказ: напишите, что нужно, и менеджер пришлёт КП с ценой и сроком или подберёт аналог.</p>
+  <div class="row"><button class="btn grad" type="button" data-contact>Спросить менеджера</button><a class="btn line" href="tel:+74951201401">+7 (495) 120-14-01</a></div>
+</section>
+<section class="srp-start" id="srpStart">
+  <h2>Часто ищут</h2><div class="sr-chips"><a class="sr-chip" href="/search/?q=Stern%20Weber">Stern Weber</a><a class="sr-chip" href="/search/?q=MyRay">MyRay</a><a class="sr-chip" href="/search/?q=Castellini">Castellini</a><a class="sr-chip" href="/search/?q=%D0%B0%D0%B2%D1%82%D0%BE%D0%BA%D0%BB%D0%B0%D0%B2">автоклав</a><a class="sr-chip" href="/search/?q=%D1%82%D0%BE%D0%BC%D0%BE%D0%B3%D1%80%D0%B0%D1%84">томограф</a><a class="sr-chip" href="/search/?q=%D0%BD%D0%B0%D0%BA%D0%BE%D0%BD%D0%B5%D1%87%D0%BD%D0%B8%D0%BA%20NSK">наконечник NSK</a><a class="sr-chip" href="/search/?q=%D0%BA%D0%BE%D0%BC%D0%BF%D1%80%D0%B5%D1%81%D1%81%D0%BE%D1%80">компрессор</a><a class="sr-chip" href="/search/?q=%D0%BC%D0%B8%D0%BA%D1%80%D0%BE%D1%81%D0%BA%D0%BE%D0%BF">микроскоп</a><a class="sr-chip" href="/search/?q=%D1%80%D0%B0%D0%B4%D0%B8%D0%BE%D0%B2%D0%B8%D0%B7%D0%B8%D0%BE%D0%B3%D1%80%D0%B0%D1%84">радиовизиограф</a></div>
+  <h2>Разделы каталога</h2><nav class="srp-secs" aria-label="Разделы каталога"><a href="/catalog/stomatologicheskie-ustanovki/">Стоматологические установки</a><a href="/catalog/rentgenodiagnostika/">Рентген и томография</a><a href="/catalog/sterilizatsionnoe-oborudovanie/">Стерилизация и дезинфекция</a><a href="/catalog/stomatologicheskie-nakonechniki-i-motory/">Наконечники и микромоторы</a><a href="/catalog/kompressory-i-aspiratsiya/">Компрессоры и аспирация</a><a href="/catalog/mikroskopy-i-optika/">Микроскопы и оптика</a><a href="/catalog/endodontiya/">Эндодонтия</a><a href="/catalog/tsifrovaya-stomatologiya/">Цифровая стоматология и лаборатория</a><a href="/catalog/implantologiya-i-khirurgiya/">Хирургия и имплантология</a><a href="/catalog/terapiya-i-profgigiena/">Терапия и профгигиена</a><a href="/catalog/stomatologicheskaya-mebel/">Мебель и стулья</a><a href="/catalog/reanimatsiya-i-anesteziologiya/">Реанимация и анестезиология</a><a href="/catalog/ultrazvukovye-sistemy/">УЗИ</a><a href="/catalog/khirurgiya/">Хирургия</a><a href="/catalog/endoskopicheskoe-oborudovanie/">Эндоскопия</a><a href="/catalog/meditsinskaya-mebel/">Медицинская мебель</a><a href="/catalog/gigiena-polosti-rta/">Гигиена полости рта</a></nav>
+</section>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = s => document.querySelector(s), YM = window.YM, F = window.YMFIND;
+  const inp = $('#srpQ'), sum = $('#srpSum'), go = $('#srpGo'), res = $('#srpRes'), none = $('#srpNone'), start = $('#srpStart');
+  const kbox = $('#srpK'), sort = $('#srpSort'), grid = $('#srpG'), more = $('#srpMore'), PAGE = 24;
+  const q0 = (new URLSearchParams(location.search).get('q') || '').trim().slice(0, 120);
+  inp.value = q0;
+  let all = [], kind = '', shown = 0;
+  const esc = s => YM.esc(String(s == null ? '' : s));
+  const heart = '<svg class="ico" style="width:20px;height:20px" aria-hidden="true"><use href="#i-heart"/></svg>';
+  const word = n => YM.word(n, 'модель', 'модели', 'моделей');
+  const LZ = 'в лизинг ' + 'от';   /* строкой по частям: zapusk.py вырезает из HTML готовые подписи лизинга ниже порога */
+  function card(r) {
+    const it = { id: r[8] || String(r[3]).replace(/^.*?tovar-|\.html$|\/$/g, '').split('/').pop(), name: r[0], kind: r[9] || r[1], price: r[5] || 0, img: r[4], url: r[3] };
+    const j = esc(JSON.stringify(it)), lz = r[5] && r[5] >= (window.LMIN || 0) ? `<small>${LZ}\u00a0${YM.rub(YM.lease(r[5]))}/мес</small>` : '';
+    const pr = r[5] ? `<b>${r[10] ? 'от ' : ''}${YM.rub(r[5])}</b>${lz}` : '<b>Цена по запросу</b><small>пришлём КП за день</small>';
+    const im = r[6] || r[4];
+    return `<article class="kc"><a class="kc-im" href="${esc(r[3])}">${im ? `<img decoding="async" src="${esc(im)}" alt="${esc(r[0])}" loading="eager" fetchpriority="high">` : '<span class="noimg">Фото готовим</span>'}</a>
+<button class="kc-fav" type="button" data-fav="${j}" aria-label="В избранное" aria-pressed="false">${heart}</button>
+<div><span class="kc-br">${esc(r[2] || 'ЯрМед')}${r[7] ? ', ' + esc(r[7]) : ''}</span><a class="kc-nm" href="${esc(r[3])}">${esc(r[0])}</a><span class="kc-var">${esc(r[1])}</span></div>
+<div class="kc-pr">${pr}</div><a class="kc-more" href="${esc(r[3])}">Подробнее о модели</a>
+<button class="btn grad" type="button" data-add="${j}" data-l="Получить КП">Получить КП</button></article>`;
+  }
+  function list() {
+    let l = kind ? all.filter(r => (r[12] || r[1]) === kind) : all.slice();
+    if (sort.value === 'asc') l.sort((a, b) => (a[5] || 9e12) - (b[5] || 9e12));
+    if (sort.value === 'desc') l.sort((a, b) => (b[5] || 0) - (a[5] || 0));
+    return l;
+  }
+  function paint(reset) {
+    const l = list();
+    if (reset) { grid.innerHTML = ''; shown = 0; }
+    const next = l.slice(shown, shown + PAGE); shown += next.length;
+    grid.insertAdjacentHTML('beforeend', next.map(card).join(''));
+    more.hidden = shown >= l.length;
+    more.textContent = 'Показать ещё ' + Math.min(PAGE, l.length - shown);
+    dispatchEvent(new CustomEvent('ymstore', { detail: 'search' }));
+  }
+  function run() {
+    const q = inp.value.trim();
+    start.hidden = !!q; res.hidden = none.hidden = go.hidden = true; sum.textContent = '';
+    if (!q) { document.title = 'Поиск по каталогу | ЯрМед'; return; }
+    document.title = q + ': поиск по каталогу | ЯрМед';
+    if (!window.YMS || !F) { sum.textContent = 'Загружаем каталог…'; return; }
+    const r = F.find(q);
+    all = r ? r.prods : [];
+    const links = r ? r.brands.map(b => `<a class="sr-chip b" href="${esc(b[1])}">Все товары ${esc(b[0])}</a>`).concat(r.secs.map(s => `<a class="sr-chip" href="${esc(s[1])}">${esc(s[0])}</a>`)) : [];
+    go.innerHTML = links.length ? '<span>Перейти:</span>' + links.join('') : ''; go.hidden = !links.length;
+    if (!all.length) {
+      sum.innerHTML = `По запросу «${esc(q)}» ничего не нашли.`;
+      none.hidden = false; start.hidden = false;
+      return;
+    }
+    sum.innerHTML = (r.fixed ? `Показываем результаты по запросу «${esc(r.q)}». ` : '') + `${r.partial ? 'Точных совпадений нет, похожие' : 'Нашли'}: <b>${word(all.length)}</b>`;
+    /* вид оборудования: быстрый фильтр, если в выдаче несколько видов */
+    const cnt = {}; all.forEach(x => { const k = x[12] || x[1]; cnt[k] = (cnt[k] || 0) + 1; });
+    const kinds = Object.entries(cnt).sort((a, b) => b[1] - a[1]);
+    kind = '';
+    kbox.innerHTML = kinds.length > 1 ? [`<button type="button" class="on" data-k="">Все <small>${all.length}</small></button>`].concat(kinds.slice(0, 8).map(([k, n]) => `<button type="button" data-k="${esc(k)}">${esc(k)} <small>${n}</small></button>`)).join('') : '';
+    res.hidden = false; paint(true);
+  }
+  kbox.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; kind = b.dataset.k; [...kbox.children].forEach(x => x.classList.toggle('on', x === b)); paint(true); });
+  sort.addEventListener('change', () => paint(true));
+  more.addEventListener('click', () => paint(false));
+  $('.srp-f').addEventListener('submit', e => {
+    e.preventDefault(); const q = inp.value.trim();
+    history.replaceState(null, '', q ? '?q=' + encodeURIComponent(q) : location.pathname); run(); inp.blur();
+  });
+  if (window.YMS) run();
+  else {
+    if (q0) sum.textContent = 'Загружаем каталог…';
+    const s = document.createElement('script'); s.src = ($('#srch') && $('#srch').dataset.idx) || '/assets/ymsearch.js?v=7020515b';
+    s.onload = run; s.onerror = () => { sum.textContent = 'Каталог не загрузился. Обновите страницу или позвоните: +7 (495) 120-14-01.'; };
+    document.head.appendChild(s);
+  }
+  if (!q0) inp.focus();
+});
+</script>
+</div></main>
+<footer class="sf">
+  <div class="in sf-grid">
+    <div class="sf-brand"><img decoding="async" src="/img/logo/yarmed-logo.svg" alt="ЯрМед" width="163" height="46"><p>Оборудование для стоматологий и медицинских центров. Подбор, поставка, монтаж, сервис и лизинг.</p>
+      <a class="sf-tel" href="tel:+74951201401">+7 (495) 120-14-01</a><span class="sf-ad">Москва, Кронштадтский бульвар, 5а</span></div>
+    <nav aria-label="Каталог"><b>Каталог</b><a href="/catalog/stomatologicheskie-ustanovki/">Стоматологические установки</a><a href="/catalog/rentgenodiagnostika/">Рентген и томография</a><a href="/catalog/sterilizatsionnoe-oborudovanie/">Стерилизация и дезинфекция</a><a href="/catalog/stomatologicheskie-nakonechniki-i-motory/">Наконечники и микромоторы</a><a href="/catalog/kompressory-i-aspiratsiya/">Компрессоры и аспирация</a><a href="/catalog/mikroskopy-i-optika/">Микроскопы и оптика</a><a href="/catalog/endodontiya/">Эндодонтия</a><a href="/catalog/tsifrovaya-stomatologiya/">Цифровая стоматология и лаборатория</a><a href="/catalog/implantologiya-i-khirurgiya/">Хирургия и имплантология</a><a href="/catalog/terapiya-i-profgigiena/">Терапия и профгигиена</a><a href="/catalog/stomatologicheskaya-mebel/">Мебель и стулья</a><a href="/catalog/meditsinskoe-oborudovanie/">Медицинское оборудование</a></nav>
+    <nav aria-label="Клиникам"><b>Клиникам</b><a href="/services/stomatologiya-pod-klyuch/">Открытие клиники</a><a href="/osnashchenie/">Оснащение кабинета</a><a href="/services/litsenziya/">Лицензия и СЭЗ</a><a href="/services/servis/">Сервис и ремонт</a><a href="/leasing/">Лизинг</a><a href="/promotions/">Акции</a><a href="/catalog/hity/">Хиты и новинки</a></nav>
+    <nav aria-label="Компания"><b>Компания</b><a href="/about/">О компании</a><a href="/brands/">Бренды</a><a href="/help/kak-kupit/">Как купить</a><a href="/help/dostavka/">Доставка и монтаж</a><a href="/contacts/">Контакты</a></nav>
+  </div>
+  <div class="in sf-low"><span>© ЯрМед, 2026</span><span>Цены на сайте не являются публичной офертой</span><a href="/policy/">Политика конфиденциальности</a></div>
+</footer>
+<nav class="tabbar" aria-label="Быстрое меню">
+  <button type="button" data-mega><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg>Каталог</button>
+  <a href="/services/stomatologiya-pod-klyuch/"><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg>Клиника</a>
+  <button type="button" data-contact><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Связаться</button>
+  <a href="/favorites/"><span class="tb-ic"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg><span class="cnt" data-cnt="fav" hidden>0</span></span>Избранное</a>
+  <a class="kpb" href="/kp/"><span class="tb-ic"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg><span class="cnt" data-cnt="kp" hidden>0</span></span>КП</a>
+</nav>
+<dialog class="ksh c2" id="contactSheet" aria-labelledby="cshT">
+<div class="ksh-in"><div class="c2-hd"><div><b id="cshT">Связаться с компанией ЯрМед</b><small>Отдел продаж: Пн–Пт 9:00–18:30</small></div><button class="c2-x" type="button" data-close aria-label="Закрыть">✕</button></div><div class="c2-list"><a class="c2-row c2-tel" href="tel:+74951201401"><span class="c2-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg></span><span class="c2-tx"><b>+7 (495) 120-14-01</b><small>Отдел продаж, позвонить</small></span><span class="c2-go" aria-hidden="true">›</span></a><a class="c2-row c2-mob" href="tel:+79853433387"><span class="c2-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 1h-9A2.5 2.5 0 0 0 5 3.5v17A2.5 2.5 0 0 0 7.5 23h9a2.5 2.5 0 0 0 2.5-2.5v-17A2.5 2.5 0 0 0 16.5 1zM12 21.2a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4zM17 17H7V4h10v13z"/></svg></span><span class="c2-tx"><b>+7 (985) 343-33-87</b><small>Мобильный</small></span><span class="c2-go" aria-hidden="true">›</span></a><a class="c2-row c2-tg" href="https://t.me/ocean_86" target="_blank" rel="noopener"><span class="c2-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.9 11.4l12.4-4.8c.58-.21 1.08.14.9 1.02l-2.11 9.95c-.16.7-.58.88-1.17.54l-3.24-2.39-1.56 1.5c-.17.17-.32.32-.66.32l.23-3.31 6.03-5.45c.26-.23-.06-.36-.41-.13l-7.45 4.69-3.21-1c-.7-.22-.71-.7.15-1.04z"/></svg></span><span class="c2-tx"><b>Написать в Telegram</b><small>Ответим в рабочее время</small></span><span class="c2-go" aria-hidden="true">›</span></a><a class="c2-row c2-doc" href="/kp/"><span class="c2-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6.5A2.5 2.5 0 0 0 4 4.5v15A2.5 2.5 0 0 0 6.5 22h11a2.5 2.5 0 0 0 2.5-2.5V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg></span><span class="c2-tx"><b>Отправить запрос</b><small>КП или описание задачи</small></span><span class="c2-go" aria-hidden="true">›</span></a></div><p class="c2-adr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span>Москва, Кронштадтский бульвар, 5а<br>В выходные по договорённости</span></p></div>
+<style id="c2-css">#contactSheet.c2[open]{place-items:center!important}#contactSheet.c2::backdrop{background:#0a162c8c;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}#contactSheet.c2 .ksh-in{width:min(420px,calc(100vw - 28px))!important;max-height:calc(100dvh - 40px);overflow:auto;padding:0!important;border-radius:26px!important;background:#fff;box-shadow:0 30px 80px #08142d73;animation:c2-pop .34s cubic-bezier(.2,1.25,.4,1) both}#contactSheet .c2-hd{position:relative;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:22px 20px 26px;color:#fff;background:radial-gradient(120% 140% at 100% 0,#2fa8f5 0,#2fa8f500 55%),linear-gradient(150deg,#2b539f,#16264a);overflow:hidden}#contactSheet .c2-hd:after{content:"";position:absolute;right:-30px;bottom:-60px;width:160px;height:160px;border-radius:50%;border:24px solid rgba(255,255,255,.06)}#contactSheet .c2-hd b{display:block;font-size:1.25rem;font-weight:800;letter-spacing:-.01em;line-height:1.2}#contactSheet .c2-hd small{display:flex;align-items:center;gap:7px;margin-top:6px;font-size:.82rem;color:#ffffffc7}#contactSheet .c2-hd small:before{content:"";width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 #3ddc8499;animation:c2-dot 2s infinite}#contactSheet .c2-x{position:relative;z-index:1;flex:none;width:36px;height:36px;border:0;border-radius:50%;background:#ffffff29;color:#fff;font-size:.85rem;cursor:pointer}#contactSheet .c2-x:focus:not(:focus-visible){outline:none}#contactSheet .c2-list{display:grid;gap:10px;padding:16px 16px 6px;margin-top:-12px;position:relative;background:#fff;border-radius:20px 20px 0 0}#contactSheet .c2-row{display:grid;grid-template-columns:50px 1fr 16px;gap:14px;align-items:center;padding:12px 14px 12px 12px;border-radius:18px;background:#f4f7fb;color:#14213d;text-decoration:none;transition:transform .15s,background .15s;animation:c2-up .4s ease both}#contactSheet .c2-row:nth-child(2){animation-delay:.05s}#contactSheet .c2-row:nth-child(3){animation-delay:.1s}#contactSheet .c2-row:nth-child(4){animation-delay:.15s}#contactSheet .c2-row:active{transform:scale(.97)}#contactSheet .c2-ic{display:grid;place-items:center;width:50px;height:50px;border-radius:16px;color:#fff;box-shadow:0 8px 18px -8px currentColor}#contactSheet .c2-ic svg{width:26px;height:26px;fill:#fff}#contactSheet .c2-tel .c2-ic{background:linear-gradient(150deg,#34d27b,#12a150);color:#12a150}#contactSheet .c2-mob .c2-ic{background:linear-gradient(150deg,#3c6fd1,#1f3b73);color:#1f3b73}#contactSheet .c2-tg .c2-ic{background:linear-gradient(150deg,#37bbfe,#1e96d3);color:#1e96d3;border-radius:50%}#contactSheet .c2-tg .c2-ic svg{width:30px;height:30px;margin-left:-2px}#contactSheet .c2-doc .c2-ic{background:linear-gradient(150deg,#ffb547,#f07b1a);color:#f07b1a}#contactSheet .c2-tg{background:#e9f6fe}#contactSheet .c2-tx b{display:block;font-size:1rem;font-weight:800;line-height:1.25}#contactSheet .c2-tx small{display:block;margin-top:2px;font-size:.8rem;color:#667085}#contactSheet .c2-go{font-size:1.6rem;line-height:1;color:#9aa6b6}#contactSheet .c2-adr{display:flex;gap:10px;align-items:flex-start;margin:0;padding:12px 20px 20px;font-size:.8rem;line-height:1.4;color:#667085}#contactSheet .c2-adr svg{flex:none;width:18px;height:18px;fill:#9aa6b6;margin-top:1px}@keyframes c2-pop{0%{opacity:0;transform:translateY(14px) scale(.92)}to{opacity:1;transform:none}}@keyframes c2-up{0%{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@keyframes c2-dot{70%{box-shadow:0 0 0 7px #3ddc8400}to{box-shadow:0 0 #3ddc8400}}@media (prefers-reduced-motion:reduce){#contactSheet .ksh-in,#contactSheet .c2-row,#contactSheet .c2-hd small:before{animation:none}}</style>
+</dialog>
+<dialog class="srch" id="srch" data-idx="/assets/ymsearch.js?v=7020515b" aria-label="Поиск по каталогу">
+  <div class="srch-in in">
+    <div class="srch-row"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><input id="srchQ" type="search" placeholder="Модель, бренд или тип: S380, автоклав, NSK" autocomplete="off" aria-label="Что ищем"><button class="ksh-x" type="button" data-close aria-label="Закрыть">✕</button></div>
+    <div class="srch-hint" id="srchHint"><span>Часто ищут:</span><button type="button">Stern Weber</button><button type="button">автоклав</button><button type="button">томограф</button><button type="button">NSK</button><button type="button">компрессор</button><button type="button">Hyperion</button></div>
+    <div class="srch-res" id="srchRes"></div>
+  </div>
+</dialog>
+<script src="/assets/products.js?v=4e978d2b"></script><script src="/local/ajax/ceny.php"></script>
+<script src="/assets/site.js?v=4277218b"></script>
+<div class="ckb" id="ckb" hidden><p>Сайт использует cookie и Яндекс Метрику для работы списка КП и статистики посещений. Подробнее в <a href="/policy/">политике обработки персональных данных</a>.</p><button class="btn grad" type="button" id="ckbOk">Понятно</button></div>
+<script src="/assets/zayavka.js?v=cb8191c5" defer></script>
+<script src="/assets/akcenty.js?v=2dddd7b6"></script><script>(()=>{const e=document.getElementById("cdrop"),r=document.querySelector("header.ph");if(!e||!r)return;const t=()=>{if(e.hidden||getComputedStyle(e).position!=="fixed"){e.style.top="";return}e.style.top=Math.max(0,Math.round(r.getBoundingClientRect().bottom))+"px"};new MutationObserver(t).observe(e,{attributes:!0,attributeFilter:["hidden","class"]}),addEventListener("scroll",t,{passive:!0}),addEventListener("resize",t)})();</script>
+</body>
+</html>
