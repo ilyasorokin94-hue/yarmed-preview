@@ -1643,6 +1643,7 @@ RewriteRule ^catalog/vanny\-gidromassazhnye(?:/.*)?$ /catalog/meditsinskoe-oboru
 # запасной путь: фильтр → свой раздел, неизвестный адрес каталога, бренда, акции → общий раздел; index.php → папка
 RewriteRule ^(.*/)?index\.php$ /$1 [R=301,L]
 RewriteRule ^catalog/(.+?)/filter/ /catalog/$1/ [R=301,L]
+RewriteRule ^sitemap-[a-z0-9-]+\.xml$ /sitemap.xml [R=301,L]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^promotions/.+$ /promotions/ [R=301,L]
