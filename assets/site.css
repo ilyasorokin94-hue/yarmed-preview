@@ -1588,3 +1588,51 @@ a.svc:hover { border-color: var(--blue); transform: translateY(-2px); box-shadow
 .cmp2 th, .cmp2 td { hyphens: manual; -webkit-hyphens: manual; overflow-wrap: normal; }
 @media (max-width: 760px) { .cmp2 > * > tr > :first-child { width: 116px; min-width: 116px; max-width: 116px; } }
 @media (min-width: 761px) { .cmp2 { width: 100%; } .cmp2 td, .cmp2 thead th:not(:first-child) { width: auto; max-width: none; } }
+
+/* 04.12.2026 (Илья): кольцо моделей. Фото крупнее и органичнее: обрезаны белые поля (img/p/orb/), фото на всю ширину карточки
+   от края до края; фото с фоном заполняют рамку, предмет на белом целиком. Карточки чуть крупнее. */
+.orb-ring { height: 560px; }
+.orb-c { width: 370px; padding: 0 0 16px; overflow: hidden; }
+.orb-im { aspect-ratio: 4 / 3; overflow: hidden; background: #fff; border-radius: 24px 24px 0 0; }
+.orb-im img { object-fit: contain; padding: 10px 12px 0; }
+.orb-im.kph img { object-fit: cover; padding: 0; }
+.orb-tx { padding: 12px 64px 0 18px; }
+.orb-go { right: 16px; }
+@media (max-width: 960px) {
+  .orb-ring { height: 350px; }
+  .orb-c { width: 240px; padding: 0 0 12px; border-radius: 20px; }
+  .orb-im { border-radius: 20px 20px 0 0; }
+  .orb-im img { padding: 6px 8px 0; }
+  .orb-tx { padding: 8px 46px 0 12px; }
+  .orb-go { right: 10px; }
+}
+
+/* 04.12.2026 (Илья): во всех карточках кнопки на одном уровне, прижаты к низу карточки (акции, комплекты, на компьютере и телефоне).
+   Карточка тянется на высоту ряда, содержимое колонкой; у комплекта к низу прижаты цена, лизинг и кнопка. */
+.pc { grid-template-rows: auto 1fr; align-content: stretch; }
+.pc > div { display: flex; flex-direction: column; gap: 6px; }
+.pc > div > .btn { margin-top: auto; }
+.pc > div > p:has(+ .btn) { margin-bottom: 8px; }
+.pc.kit > div > .pr { margin-top: auto; padding-top: 6px; }
+.pc.kit > div > .btn { margin-top: 6px; }
+.pc:not(:has(img)) { grid-template-rows: 1fr; }
+
+/* 04.12.2026 (Илья): тёмная полоса бренда. Фото крупнее (квадрат), на плитке «Подробнее о модели ›» */
+.fb-im .fb-ph { aspect-ratio: 1 / 1; }
+.fb-im .fb-ph img { padding: 4px; }
+.fb-im a .kc-more { padding: 6px 14px 14px; margin-top: auto; align-self: flex-start; }
+.fb-im em { padding-bottom: 0 !important; }
+
+/* 04.12.2026 (Илья): стрелки и ссылки «… →» в карточках справа в правом нижнем углу, везде */
+.ent .ico { left: auto; right: 24px; }
+.std > div { display: flex; flex-direction: column; }
+.std > div > a.lnk:last-child { margin-top: auto; align-self: flex-end; padding-top: 12px; }
+.ct-go { left: auto; right: 20px; }
+.ct.big .ct-go { left: auto; right: 30px; }
+.svc > .ico { top: auto; bottom: 18px; right: 18px; }
+.svc { padding-bottom: 44px !important; }
+@media (max-width: 960px) {
+  .ct-go { display: grid; width: 32px; height: 32px; right: 12px; bottom: 12px; }
+  .ct-go .ico { width: 16px; height: 16px; }
+  .ct.big .ct-go { width: 40px; height: 40px; right: 16px; bottom: 16px; }
+}
