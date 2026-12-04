@@ -1522,3 +1522,69 @@ a.svc:hover { border-color: var(--blue); transform: translateY(-2px); box-shadow
   .ct img { width: 92%; max-height: 136px; flex-basis: 96px; }
   .ct.big img { width: 74%; max-height: 210px; flex-basis: 160px; }
 }
+
+/* 04.12.2026 (Илья): в полосе бренда фото крупнее — на всю ширину плитки, без белых полей; название и цена под фото */
+.fb-im a { padding: 0; gap: 0; justify-content: flex-start; overflow: hidden; }
+.fb-im .fb-ph { display: block; width: 100%; aspect-ratio: 4 / 3; background: #fff; overflow: hidden; }
+.fb-im .fb-ph img { width: 100%; height: 100%; max-height: none; object-fit: contain; padding: 8px; transition: transform .4s; }
+.fb-im a.fbp .fb-ph img { object-fit: cover; padding: 0; }
+.fb-im a:hover .fb-ph img { transform: scale(1.05); }
+.fb-im small { padding: 10px 14px 0; font-size: .86rem; text-align: left; align-self: stretch; }
+.fb-im em { text-align: left; align-self: stretch; }
+.fb-im em { display: block; padding: 4px 14px 14px; font-style: normal; font-size: .76rem; font-weight: 700; color: var(--muted); }
+@media (max-width: 760px) {
+  .fb-im a { padding: 0; }
+  .fb-im .fb-ph { aspect-ratio: 1 / 1; }
+  .fb-im .fb-ph img { height: 100%; padding: 6px; }
+  .fb-im a.fbp .fb-ph img { padding: 0; }
+  .fb-im small { padding: 9px 11px 0; font-size: .8rem; }
+  .fb-im em { padding: 3px 11px 12px; font-size: .72rem; }
+}
+
+/* 04.12.2026 (Илья): карточка модели. Фото во всю ширину без белых полей (обрезанные копии img/p/kc/),
+   «›» у названия и строка «Подробнее о модели», чтобы было видно, что карточка открывается. */
+.kc { grid-template-rows: auto 1fr auto auto auto; }
+.row4 .kc:not(:has(.kc-more)) { grid-template-rows: auto 1fr auto auto; }
+.kc-im { aspect-ratio: 4 / 3; overflow: hidden; }
+.kc-im img { width: 100%; height: 100% !important; aspect-ratio: auto; object-fit: contain; transition: transform .4s; }
+.kc-im.kph img { object-fit: cover; }
+.kc:hover .kc-im img { transform: scale(1.03); }
+.kc-nm::after { content: "\00a0›"; color: var(--blue-ink); font-weight: 800; }
+.kc-more { display: inline-flex; align-items: center; gap: 4px; justify-self: start; font-size: .8rem; font-weight: 700; color: var(--blue-ink); }
+.kc-more::after { content: "›"; font-size: 1.1rem; line-height: 1; }
+.kc-more:hover { text-decoration: underline; }
+@media (max-width: 760px) { .kc-more { font-size: .74rem; } }
+
+/* 04.12.2026 (Илья): таблица сравнения линейки. Первый столбец закреплён при листании вбок,
+   в шапке фото, название и цена, строки через одну, прочерки бледнее, внизу «Подробнее» */
+.cmp2 { min-width: 0; width: max-content; border-collapse: separate; border-spacing: 0; font-size: .86rem; }
+.cmp2 th, .cmp2 td { width: 168px; min-width: 168px; max-width: 168px; padding: 12px 14px; border-bottom: 1px solid var(--line); line-height: 1.4; }
+.cmp2 > * > tr > :first-child { position: sticky; left: 0; z-index: 2; width: 150px; min-width: 150px; max-width: 150px; background: #fff; white-space: normal; color: var(--ink); font-weight: 700; box-shadow: 1px 0 0 var(--line), 8px 0 12px -8px rgba(14, 26, 44, .18); }
+.cmp2 thead th { background: #fff; vertical-align: bottom; padding-top: 14px; }
+.cmp2 thead > tr > :first-child { background: #F6F8FA; }
+.cmp-cap { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.cmp-md { display: grid; gap: 4px; color: inherit; }
+.cmp-md b { color: var(--blue-ink); font-size: 1rem; font-weight: 800; }
+.cmp-md b::after { content: "\00a0›"; }
+.cmp-md small { color: var(--ink); font-weight: 700; font-size: .84rem; white-space: nowrap; }
+.cmp-im { display: block; aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; background: #fff; margin-bottom: 4px; }
+.cmp-im img { width: 100%; height: 100% !important; object-fit: contain; }
+.cmp-im.kph img { object-fit: cover; }
+.cmp2 tbody tr:nth-child(odd) > td { background: #F8FAFC; }
+.cmp2 tbody tr:nth-child(odd) > th { background: #F4F7FA; }
+.cmp2 td.no { color: #B3BCC8; }
+.cmp2 tr:last-child > * { border-bottom: 0; }
+.cmp2 .cmp-go > * { background: #fff !important; padding-top: 10px; padding-bottom: 14px; }
+.cmp-hint { display: none; margin: 6px 0 0; color: var(--muted); font-size: .8rem; }
+.cmp-hint::after { content: " →"; }
+@media (max-width: 760px) {
+  .cmp-hint { display: block; }
+  .cmp2 { font-size: .8rem; }
+  .cmp2 th, .cmp2 td { width: 138px; min-width: 138px; max-width: 138px; padding: 10px 10px; }
+  .cmp2 > * > tr > :first-child { width: 104px; min-width: 104px; max-width: 104px; font-size: .76rem; padding-left: 12px; }
+  .cmp-md b { font-size: .9rem; }
+  .cmp-md small { font-size: .76rem; }
+}
+.cmp2 th, .cmp2 td { hyphens: manual; -webkit-hyphens: manual; overflow-wrap: normal; }
+@media (max-width: 760px) { .cmp2 > * > tr > :first-child { width: 116px; min-width: 116px; max-width: 116px; } }
+@media (min-width: 761px) { .cmp2 { width: 100%; } .cmp2 td, .cmp2 thead th:not(:first-child) { width: auto; max-width: none; } }

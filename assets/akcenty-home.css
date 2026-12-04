@@ -1,0 +1,58 @@
+/* ===== Цветовые акценты: главная (поверх стилей start-7), 04.12.2026 ===== */
+:root { --akN: linear-gradient(150deg, #3C6FD1, #1F3B73); --akG: linear-gradient(150deg, #34D27B, #12A150); --akS: linear-gradient(150deg, #37BBFE, #1E96D3); --akO: linear-gradient(150deg, var(--ak-o1, #3FD9C8), var(--ak-o2, #0E9F94)); }
+
+/* первый экран: лизинг в бирюзовой плашке */
+html:root body .sl-price span { display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 10px; background: var(--ak-orange-bg, #E4F7F4); color: var(--ak-orange-ink, #0A7268) !important; font-weight: 600; }
+html:root body .sl-price span strong { color: var(--ak-orange-ink, #0A7268) !important; }
+
+/* разделы магазина: значок группы цветом */
+html:root body a.cat { position: relative; }
+html:root body a.cat::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 4px; border-radius: 0 4px 4px 0; background: var(--akN); }
+html:root body a.cat[href*="rentgen"]::before, html:root body a.cat[href*="mikroskop"]::before, html:root body a.cat[href*="skaner"]::before, html:root body a.cat[href*="tsifrov"]::before { background: var(--akS); }
+html:root body a.cat[href*="avtoklav"]::before, html:root body a.cat[href*="steril"]::before, html:root body a.cat[href*="kompressor"]::before { background: var(--akG); }
+html:root body a.cat[href*="khirurg"]::before, html:root body a.cat[href*="mebel"]::before, html:root body a.cat[href*="meditsinsk"]::before { background: var(--akO); }
+
+/* преимущества: значки в цветных плитках, как в окне «Связаться» */
+html:root body .perks svg { width: 40px !important; height: 40px !important; padding: 9px; border-radius: 13px; stroke: #fff !important; background: var(--akS); box-shadow: 0 8px 16px -8px #1E96D3; }
+html:root body .perks div:nth-of-type(2) svg { background: var(--akN); box-shadow: 0 8px 16px -8px #1F3B73; }
+html:root body .perks div:nth-of-type(3) svg, html:root body .perks div:nth-of-type(4) svg { background: var(--akG); box-shadow: 0 8px 16px -8px #12A150; }
+html:root body .perks div:nth-of-type(5) svg, html:root body .perks div:nth-of-type(6) svg { background: var(--akO); box-shadow: 0 8px 16px -8px var(--ak-o2, #0E9F94); }
+
+/* акции: метка карточки цветной капсулой */
+html:root body .pv5-top .k, html:root body .pm-card .fx-k { display: inline-block; padding: 5px 9px; border-radius: 8px; color: #fff !important; background: var(--akO); letter-spacing: .08em; }
+html:root body .pv5-card.c3 .pv5-top .k, html:root body .pm-card:nth-child(3) .fx-k { background: var(--akG); }
+html:root body .pv5-card.c2 .pv5-top .k { background: rgba(255, 255, 255, .18); }
+html:root body .pv5-card.c2 .pr { color: var(--ak-o-lt, #A6EEE5) !important; }
+
+/* карточки хитов: бейджи и лизинг */
+html:root body .card .badge { border: 0 !important; color: #fff !important; font-weight: 700; padding: 4px 8px; border-radius: 7px; box-shadow: 0 6px 12px -6px rgba(0, 0, 0, .35); }
+html:root body .card .badge.hit { background: var(--akO); }
+html:root body .card .badge.hit::before { content: "★ "; }
+html:root body .card .badge.new { background: var(--akS); }
+html:root body .card .badge.sale { background: var(--akO); }
+html:root body .card .badge.sale::before { content: "% "; }
+html:root body .card .lease { display: inline-flex !important; width: fit-content; padding: 3px 8px; border-radius: 8px; background: var(--ak-orange-bg, #E4F7F4); color: var(--ak-orange-ink, #0A7268) !important; font-weight: 600; }
+html:root body .card .lease i { background: var(--akO) !important; color: #fff !important; }
+html:root body .in-kp, html:root body .card .kp[aria-pressed="true"] { background: #E8F8EF !important; color: #0B7A3B !important; border-color: #BFE8CF !important; }
+
+/* услуги на тёмной полосе: цветной значок у каждой */
+html:root body .svc a > svg { width: 40px !important; height: 40px !important; padding: 9px; border-radius: 13px; stroke: #fff !important; color: #fff; background: var(--akG); margin-bottom: 8px; }
+html:root body .svc a:nth-child(2) > svg { background: var(--akS); }
+html:root body .svc a:nth-child(3) > svg { background: var(--akN); }
+html:root body .svc a:nth-child(4) > svg { background: var(--akS); }
+html:root body .svc a:nth-child(5) > svg { background: var(--akO); }
+html:root body .svc a:nth-child(6) > svg { background: var(--akO); }
+html:root body .svc span { color: var(--ak-o-lt, #A6EEE5) !important; }
+
+/* нижняя панель: «Связаться» круглой зелёной кнопкой, счётчик КП оранжевый */
+html:root body .tb6 [data-contact] svg { width: 52px !important; height: 52px !important; padding: 14px; margin-top: -26px; border-radius: 50%; color: #fff; stroke: #fff; background: var(--akG); box-shadow: 0 10px 22px -6px rgba(18, 161, 80, .6), 0 0 0 5px #fff; }
+html:root body .tb6 .tb-cnt { background: var(--ak-o2, #0E9F94) !important; }
+
+/* формы: отмеченные галочки зелёные */
+html:root body input[type=checkbox]:checked { accent-color: #12A150; }
+
+/* разделы на телефоне (полосы-аккордеон): цветная метка группы у названия */
+html:root body .cx1-acc a.pn { position: relative; }
+html:root body .cx1-acc a.pn::after { content: ""; position: absolute; left: 0; top: 18%; bottom: 18%; width: 4px; border-radius: 0 4px 4px 0; background: var(--akN); z-index: 2; }
+html:root body .cx1-acc a.pn:is(:nth-child(2), :nth-child(5), :nth-child(6))::after { background: var(--akS); }
+html:root body .cx1-acc a.pn:is(:nth-child(3), :nth-child(7))::after { background: var(--akG); }

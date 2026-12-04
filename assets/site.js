@@ -8,7 +8,7 @@ window.LMIN = 100000;
   const read = k => { try { const v = localStorage.getItem(KEYS[k]); if (v) return JSON.parse(v); } catch (e) {} return mem[k] || (k === 'sent' ? null : []); };
   const write = (k, v) => { mem[k] = v; try { localStorage.setItem(KEYS[k], JSON.stringify(v)); } catch (e) {} dispatchEvent(new CustomEvent('ymstore', { detail: k })); };
   const rub = n => Math.round(n).toLocaleString('ru-RU').replace(/\s/g, '\u00a0') + '\u00a0₽';
-  /* тот же пример расчёта, что на главной: аванс 10 %, 36 месяцев */
+  /* тот же пример расчёта, что на главной: аванс 10 %, 36 месяцев */
   const lease = (price, n = 36, adv = 0.1, rate = 0.18) => { const s = price * (1 - adv); return Math.round(s * (1 / n + 0.014152) / 100) * 100; };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const word = (n, one, few, many) => { const a = n % 10, b = n % 100; return n + ' ' + (a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many); };
@@ -101,7 +101,7 @@ window.LMIN = 100000;
         <button class="kpi-x" type="button" data-rm aria-label="Убрать из списка">✕</button></article>`).join('');
       $('#kpN').textContent = items.length ? 'В списке ' + YM.word(items.length, 'позиция', 'позиции', 'позиций') : 'Список пуст';
       $('#kpSum').textContent = sum ? YM.rub(sum) : items.length ? 'по запросу' : '—';
-      $('#kpLease').textContent = sum >= LMIN ? 'в лизинг от\u00a0' + YM.rub(YM.lease(sum)) + '/\u2060мес, пример: аванс 10 %, 36 месяцев' : '';
+      $('#kpLease').textContent = sum >= LMIN ? 'в лизинг от\u00a0' + YM.rub(YM.lease(sum)) + '/\u2060мес, пример: аванс 10 %, 36 месяцев' : '';
       $('#kpUn').textContent = un && sum ? 'Без цены ' + YM.word(un, 'позиция', 'позиции', 'позиций') + ': её уточнит менеджер' : '';
       /* счёт только когда у всех позиций есть цена */
       const inv = $('#optInv'), canInv = items.length && !un;

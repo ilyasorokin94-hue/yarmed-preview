@@ -1,0 +1,114 @@
+/* ===== Цветовые акценты ЯрМеда (по образцу окна «Связаться»), 03.12.2026; 04.12.2026 Илья выбрал бирюзовый вместо оранжевого =====
+   Смысловые цвета: зелёный — «есть, готово, позвонить»; бирюзовый (переменные --ak-orange*) — «деньги, выгода, запрос»;
+   голубой — «новое, информация, написать»; красный — только «убрать» и ошибки.
+   Тёмно-синий бренда остаётся основой: шапки, заголовки, главные кнопки. */
+:root {
+  --ak-navy: linear-gradient(150deg, #3C6FD1, #1F3B73); --ak-navy-c: #1F3B73;
+  --ak-green: linear-gradient(150deg, #34D27B, #12A150); --ak-green-c: #12A150; --ak-green-bg: #E8F8EF; --ak-green-ink: #0B7A3B;
+  --ak-sky: linear-gradient(150deg, #37BBFE, #1E96D3); --ak-sky-c: #1E96D3; --ak-sky-bg: #E9F6FE; --ak-sky-ink: #0B6FA4;
+  --ak-o1: #3FD9C8; --ak-o2: #0E9F94; --ak-orange: linear-gradient(150deg, var(--ak-o1), var(--ak-o2)); --ak-orange-c: var(--ak-o2); --ak-orange-bg: #E4F7F4; --ak-orange-ink: #0A7268; --ak-o-lt: #A6EEE5;
+  --ak-red: #E0352B;
+  --ak-head: radial-gradient(120% 140% at 100% 0, #2FA8F5 0, rgba(47, 168, 245, 0) 55%), linear-gradient(150deg, #2B539F, #16264A);
+}
+
+/* ---------- значок-плитка, как в окне «Связаться» ---------- */
+.ak-ic { display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 14px; color: #fff; background: var(--ak-navy); box-shadow: 0 8px 16px -8px var(--ak-c, #1F3B73); }
+.ak-ic svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ak-ic.g { background: var(--ak-green); --ak-c: var(--ak-green-c); }
+.ak-ic.s { background: var(--ak-sky); --ak-c: var(--ak-sky-c); }
+.ak-ic.o { background: var(--ak-orange); --ak-c: var(--ak-orange-c); }
+.ak-ic.n { background: var(--ak-navy); --ak-c: var(--ak-navy-c); }
+.ak-ic.sm { width: 36px; height: 36px; border-radius: 12px; }
+.ak-ic.sm svg { width: 19px; height: 19px; }
+
+/* ---------- 1. Список КП ---------- */
+.kpi { border-color: #E4EAF2; box-shadow: 0 6px 18px rgba(14, 26, 44, .05); }
+.kpi-pr small { display: inline-block !important; margin-top: 4px; padding: 3px 8px; border-radius: 8px; background: var(--ak-orange-bg); color: var(--ak-orange-ink) !important; font-weight: 700; }
+.kpi-tx small:empty { display: none; }
+.kpi-tx .ak-in { display: inline-flex; align-items: center; gap: 5px; margin-top: 6px; font-size: .74rem; font-weight: 700; color: var(--ak-green-ink); }
+.kpi-tx .ak-in::before { content: "✓"; display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: var(--ak-green); color: #fff; font-size: .62rem; }
+.kp-side { padding: 0 !important; overflow: hidden; background: #fff !important; border: 0 !important; box-shadow: 0 24px 60px rgba(8, 20, 45, .16) !important; border-radius: 24px !important; }
+.kp-side form { padding: 0 18px 20px; }
+.kp-total { position: relative; margin: 0 -18px 6px; padding: 20px 20px 24px; color: #fff; background: var(--ak-head); overflow: hidden; }
+.kp-total::after { content: ""; position: absolute; right: -30px; bottom: -60px; width: 160px; height: 160px; border-radius: 50%; border: 24px solid rgba(255, 255, 255, .06); }
+.kp-total span { color: rgba(255, 255, 255, .75) !important; }
+.kp-total b { color: #fff; font-size: 2.1rem !important; }
+.kp-total small.lz { display: inline-flex !important; align-items: center; gap: 6px; margin-top: 10px; padding: 7px 12px; border-radius: 12px; background: var(--ak-orange); color: #fff !important; font-weight: 700; font-size: .8rem; line-height: 1.3; box-shadow: 0 8px 18px -8px var(--ak-o2); }
+.opt { grid-template-columns: 20px 36px 1fr !important; align-items: center !important; background: #F4F7FB; border-color: transparent !important; border-radius: 16px !important; }
+.opt:has(input:checked) { background: #fff !important; border-color: var(--ak-sky-c) !important; box-shadow: 0 0 0 3px rgba(30, 150, 211, .12); }
+.kp-side .btn.grad { height: 54px; font-size: .84rem; }
+.sug button { background: var(--ak-green-bg) !important; border-color: #BFE8CF !important; color: var(--ak-green-ink) !important; }
+
+/* ---------- 2. Карточки моделей: бейджи, лизинг, «В КП» ---------- */
+.badge { display: inline-flex; align-items: center; gap: 4px; border-radius: 8px !important; padding: 6px 8px !important; box-shadow: 0 6px 14px -6px rgba(0, 0, 0, .35); }
+.badge.hit { background: var(--ak-orange) !important; }
+.badge.hit::before { content: "★"; font-size: .7rem; }
+.badge.new { background: var(--ak-sky) !important; }
+.badge.sale { background: var(--ak-orange) !important; }
+.badge.sale::before { content: "%"; font-size: .7rem; }
+.badge.stock { top: auto !important; bottom: 0; background: #fff !important; color: var(--ak-green-ink) !important; box-shadow: 0 4px 12px rgba(14, 26, 44, .12); }
+.badge.stock::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #22C55E; box-shadow: 0 0 0 3px rgba(34, 197, 94, .2); }
+.kc-pr small { display: inline-block; margin-top: 4px; padding: 3px 7px; border-radius: 8px; font-size: .72rem !important; line-height: 1.3; background: var(--ak-orange-bg); color: var(--ak-orange-ink) !important; font-weight: 700; }
+.kc .btn.ak-on, .kc .btn.on { background: var(--ak-green-bg) !important; color: var(--ak-green-ink) !important; border-color: #BFE8CF !important; box-shadow: none !important; }
+.kc-br { color: var(--ak-sky-ink) !important; }
+
+/* ---------- 3. Карточка товара ---------- */
+.pd-price small[data-lz] { display: inline-flex; margin-top: 8px; padding: 7px 12px; border-radius: 12px; background: var(--ak-orange); color: #fff !important; font-weight: 700; box-shadow: 0 8px 18px -8px var(--ak-o2); }
+.pd-trust li { grid-template-columns: 40px 1fr !important; }
+.pd-trust li > svg { display: none; }
+.pd-trust .ak-ic { width: 40px; height: 40px; border-radius: 13px; }
+.pd-trust .ak-ic svg { width: 20px; height: 20px; }
+.feats div { position: relative; border: 0 !important; background: #F4F7FB; padding-left: 64px !important; }
+.feats .ak-ic { position: absolute; left: 14px; top: 14px; }
+
+/* ---------- 4. Каталог: значок раздела по группе ---------- */
+.ct .ak-ic { margin-bottom: 8px; }
+.ct.big .ak-ic { width: 52px; height: 52px; border-radius: 16px; }
+.ct.big .ak-ic svg { width: 26px; height: 26px; }
+.ct[data-ak="g"] { background: linear-gradient(160deg, #EAF8F0, #EEF3F8 60%); }
+.ct[data-ak="s"] { background: linear-gradient(160deg, #E8F5FD, #EEF3F8 60%); }
+.ct[data-ak="o"] { background: linear-gradient(160deg, #E4F7F4, #EEF3F8 60%); }
+.ct-go { box-shadow: 0 6px 14px rgba(14, 26, 44, .08); }
+.ent a { position: relative; }
+.ent .ak-ic { margin-bottom: 12px; }
+.cx-tabs a.on { color: #fff !important; background: var(--ak-navy) !important; }
+
+/* ---------- 5. Этапы: цветные номера, финиш зелёный ---------- */
+.steps .st-n { width: 40px; height: 40px; border-radius: 13px; font-size: 1rem; box-shadow: 0 8px 16px -8px #1F3B73; background: var(--ak-navy); }
+.steps li:nth-child(4n+2) .st-n { background: var(--ak-sky); box-shadow: 0 8px 16px -8px #1E96D3; }
+.steps li:nth-child(4n+3) .st-n { background: var(--ak-orange); box-shadow: 0 8px 16px -8px var(--ak-o2); }
+.steps li:nth-child(4n+4) .st-n { background: var(--ak-green); box-shadow: 0 8px 16px -8px #12A150; }
+.steps li:last-child { background: var(--ak-head) !important; }
+.steps li:last-child .st-n { background: var(--ak-green) !important; }
+.steps li:last-child em { color: #6BE59F !important; }
+.steps em { display: inline-block; justify-self: start; padding: 4px 9px; border-radius: 999px; background: #fff; }
+
+/* ---------- 6. Услуги ---------- */
+.svc { padding-top: 20px !important; }
+.svc .ak-ic { margin-bottom: 4px; }
+.svc-pr { justify-self: start; padding: 5px 10px; border-radius: 10px; background: var(--ak-orange-bg); color: var(--ak-orange-ink) !important; }
+
+/* ---------- 7. «Не знаете, что выбрать?» как мини-окно «Связаться» ---------- */
+.help { border: 0 !important; color: #fff; background: var(--ak-head) !important; position: relative; overflow: hidden; }
+.help > svg { display: none; }
+.help p { color: rgba(255, 255, 255, .8) !important; }
+.help .btn.line { background: #fff; border-color: #fff; color: #14213D; }
+.help .ak-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.help .ak-row a { display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 14px 0 6px; border-radius: 14px; background: rgba(255, 255, 255, .12); color: #fff; font-weight: 700; font-size: .84rem; }
+.help .ak-row .ak-ic { width: 34px; height: 34px; border-radius: 11px; }
+.help .ak-row .ak-ic svg { width: 18px; height: 18px; }
+
+/* ---------- 8. Нижняя панель: «Связаться» в центре, круглая ---------- */
+@media (max-width: 960px) {
+  .tabbar [data-contact] { position: relative; color: var(--ink); }
+  .tabbar [data-contact] .ico { width: 52px !important; height: 52px !important; padding: 14px; margin-top: -26px; border-radius: 50%; color: #fff; background: var(--ak-green); box-shadow: 0 10px 22px -6px rgba(18, 161, 80, .6), 0 0 0 5px #fff; }
+  .tabbar .kpb .cnt { background: var(--ak-orange) !important; color: #fff; }
+}
+
+/* ---------- 9. Формы: отметки и согласие ---------- */
+.chk input:checked, .fo input:checked { accent-color: var(--ak-green-c); }
+
+/* ---------- 10. Подсказка «Добавлено в КП»: зелёная галочка ---------- */
+.toast { background: #fff !important; color: var(--ink) !important; border: 1px solid #BFE8CF; box-shadow: 0 16px 40px rgba(14, 26, 44, .18); align-items: center; gap: 10px; }
+.toast::before { content: "✓"; flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ak-green); color: #fff; font-weight: 800; font-size: .8rem; }
+.toast a { color: var(--ak-green-ink) !important; }
