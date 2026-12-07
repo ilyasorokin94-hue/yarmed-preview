@@ -1,11 +1,870 @@
-window.LMIN=1e5,(function(){const e={},h={kp:"ym-kp",fav:"ym-fav",sent:"ym-sent"},n=l=>{try{const i=localStorage.getItem(h[l]);if(i)return JSON.parse(i)}catch{}return e[l]||(l==="sent"?null:[])},b=(l,i)=>{e[l]=i;try{localStorage.setItem(h[l],JSON.stringify(i))}catch{}dispatchEvent(new CustomEvent("ymstore",{detail:l}))},v=l=>Math.round(l).toLocaleString("ru-RU").replace(/\s/g," ")+" ₽",k=(l,i=36,f=.1,$=.18)=>{const d=l*(1-f);return Math.round(d*(1/i+.014152)/100)*100},w=l=>String(l??"").replace(/[&<>"]/g,i=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[i]),L=(l,i,f,$)=>{const d=l%10,p=l%100;return l+" "+(d===1&&p!==11?i:d>=2&&d<=4&&(p<12||p>14)?f:$)},x=window.YM={rub:v,lease:k,esc:w,word:L,kp:()=>n("kp"),fav:()=>n("fav"),inKp:l=>n("kp").some(i=>i.id===l),inFav:l=>n("fav").some(i=>i.id===l),addKp(l){const i=window.YMALIAS||{};l=l.map(d=>i[d.id]?Object.assign({},d,i[d.id]):d);const f=n("kp");let $=0;return l.forEach(d=>{f.some(p=>p.id===d.id)||(f.push(Object.assign({qty:1},d)),$++)}),b("kp",f),$},removeKp(l){b("kp",n("kp").filter(i=>i.id!==l))},setQty(l,i){b("kp",i<1?n("kp").filter(f=>f.id!==l):n("kp").map(f=>f.id===l?Object.assign({},f,{qty:Math.min(99,i)}):f))},clearKp(){b("kp",[])},toggleFav(l){(window.YMALIAS||{})[l.id]&&(l=Object.assign({},l,window.YMALIAS[l.id]));const i=n("fav"),f=i.some($=>$.id===l.id);return b("fav",f?i.filter($=>$.id!==l.id):i.concat([l])),!f},setFav(l){b("fav",l)},sum:l=>l.reduce((i,f)=>i+(f.price||0)*(f.qty||1),0),unpriced:l=>l.filter(i=>!i.price).length,send(l){const i="ЯМ-"+String(Date.now()).slice(-6);return b("sent",Object.assign({no:i,at:new Date().toISOString()},l)),i},sent:()=>n("sent"),paint(){const l={kp:n("kp").length,fav:n("fav").length};document.querySelectorAll("[data-cnt]").forEach(i=>{const f=l[i.dataset.cnt]||0;i.textContent=f,i.hidden=!f})}};addEventListener("ymstore",()=>x.paint()),addEventListener("storage",l=>{Object.values(h).includes(l.key)&&dispatchEvent(new CustomEvent("ymstore",{detail:"other"}))}),document.readyState==="loading"?document.addEventListener("DOMContentLoaded",()=>x.paint()):x.paint()})(),(function(){const e=window.YM,h=window.PRODUCTS||[],n=(d,p)=>(p||document).querySelector(d),b=(d,p)=>[...(p||document).querySelectorAll(d)],v=d=>h.find(p=>p.id===d),k=d=>({id:d.id,name:d.brand+" "+d.model,kind:d.kind||"",price:d.price||null,img:d.img,url:d.url}),w=d=>/^https?:/.test(d||"")?' target="_blank" rel="noopener"':"",L=document.body.dataset.page,x=n("#contactSheet");document.addEventListener("click",d=>{d.target.closest("[data-contact]")&&(d.preventDefault(),x.showModal()),x.open&&(d.target===x||d.target.closest("[data-close]"))&&x.close();const p=d.target.closest("[data-ids]");if(p){const E=p.dataset.kit||"",M=p.dataset.ids.split(",").map(v).filter(Boolean).map(t=>Object.assign(k(t),E?{kind:(t.kind||"")+", "+E}:{})),a=e.addKp(M);i(a?"В КП: +"+e.word(a,"позиция","позиции","позиций"):"Комплект уже в КП")}const A=d.target.closest("[data-add]");if(A){const E=JSON.parse(A.dataset.add),M=[].concat(E);if(!Array.isArray(E)){const t=window.YMALIAS||{},s=[E.id,(t[E.id]||{}).id].filter(Boolean);if(s.some(c=>e.inKp(c))){s.forEach(c=>e.removeKp(c)),i("Убрано из КП");return}}const a=e.addKp(M);i(a?M.length>1?"В КП: +"+e.word(a,"позиция","позиции","позиций"):"Добавлено в КП":"Уже в КП")}});let l;function i(d){let p=n(".toast");p||(p=document.createElement("div"),p.className="toast",p.setAttribute("role","status"),document.body.appendChild(p)),p.innerHTML=`<span>${e.esc(d)}</span><a href="/kp/">Открыть КП</a>`,p.classList.add("on"),clearTimeout(l),l=setTimeout(()=>p.classList.remove("on"),3200)}if(L==="kp"){let a=function(){const t=e.kp(),s=e.sum(t),c=e.unpriced(t);p.hidden=!!t.length,d.innerHTML=t.map(u=>`<article class="kpi" data-id="${e.esc(u.id)}">
-        <a class="kpi-im" href="${e.esc(u.url)}"${w(u.url)}><img src="${e.esc(u.img)}" alt=""></a>
-        <div class="kpi-tx"><a class="kpi-nm" href="${e.esc(u.url)}"${w(u.url)}>${e.esc(u.name)}</a><small>${e.esc(u.kind)}</small></div>
-        <div class="kpi-q" aria-label="Количество"><button type="button" data-q="-1" aria-label="Меньше">−</button><span>${u.qty||1}</span><button type="button" data-q="1" aria-label="Больше">+</button></div>
-        <div class="kpi-pr">${u.price?`<b>${e.rub(u.price*(u.qty||1))}</b><small>${(u.qty||1)>1?e.rub(u.price)+" за шт.":u.price>=LMIN?"в лизинг от "+e.rub(e.lease(u.price))+"/⁠мес":""}</small>`:'<span class="ask">Цену уточнит менеджер</span>'}</div>
-        <button class="kpi-x" type="button" data-rm aria-label="Убрать из списка">✕</button></article>`).join(""),n("#kpN").textContent=t.length?"В списке "+e.word(t.length,"позиция","позиции","позиций"):"Список пуст",n("#kpSum").textContent=s?e.rub(s):t.length?"по запросу":"—",n("#kpLease").textContent=s>=LMIN?"в лизинг от "+e.rub(e.lease(s))+"/⁠мес, пример: аванс 10 %, 36 месяцев":"",n("#kpUn").textContent=c&&s?"Без цены "+e.word(c,"позиция","позиции","позиций")+": её уточнит менеджер":"";const r=n("#optInv"),o=t.length&&!c;r.classList.toggle("off",!o),r.querySelector("input").disabled=!o,!o&&r.querySelector("input").checked&&(E.type.value="КП"),n("#invHint").textContent=t.length?c?"Недоступен: цену части позиций уточнит менеджер":"Для юрлица по ценам сайта, без переписки":"Сначала добавьте оборудование в список",n("#whatL").firstChild.textContent=t.length?"Комментарий к запросу":"Что нужно подобрать";const g=new Set(t.map(u=>u.id)),S=new Set(t.map(u=>String(u.id).split("-")[0])),C=[...new Set([].concat(...["ustanovka","avtoklav","rentgen"].filter(u=>S.has(u)).map(u=>M[u]),t.length?[]:M.any))].filter(u=>!g.has(u)),q=(C.length?C:M.any.filter(u=>!g.has(u))).map(v).filter(Boolean).slice(0,4);A.hidden=!q.length,n(".kp-with-row",A).innerHTML=q.map(u=>`<div class="sug"><img src="${e.esc(u.img)}" alt="" loading="lazy"><b>${e.esc(u.brand+" "+u.model)}</b><small>${e.esc(u.kind||"")}</small><span>${e.rub(u.price)}</span><button type="button" data-sug="${u.id}">+ В КП</button></div>`).join(""),n("#kpWithT").textContent=t.length?"С этим берут":"Чаще всего берут"};var $=a;const d=n("#kpList"),p=n("#kpEmpty"),A=n("#kpWith"),E=n("#kpForm"),M={ustanovka:["kompressor-lifedent-sa075","nakonechnik-nsk-s-max-m600l","avtoklav-castellini-c22","rentgen-myray-zen-x-hd"],avtoklav:["avtoklav-melag-melatherm-10","kompressor-lifedent-sa075"],rentgen:["rentgen-vatech-ezsensor-hd","rentgen-myray-zen-x-hd"],any:["kompressor-lifedent-sa075","avtoklav-castellini-c22","nakonechnik-nsk-s-max-m600l","rentgen-vatech-ezsensor-hd"]};location.hash==="#lease"&&(E.lease.checked=!0),d.addEventListener("click",t=>{const s=t.target.closest(".kpi");if(!s)return;const c=s.dataset.id,r=e.kp().find(g=>g.id===c);if(!r)return;const o=t.target.closest("[data-q]");o&&e.setQty(c,(r.qty||1)+Number(o.dataset.q)),t.target.closest("[data-rm]")&&e.removeKp(c)}),A.addEventListener("click",t=>{const s=t.target.closest("[data-sug]");if(s){const c=v(s.dataset.sug);c&&e.addKp([k(c)])}}),E.addEventListener("submit",t=>{t.preventDefault();const s=n(".status",E);if(!e.kp().length&&E.what.value.trim().length<3){s.textContent="Добавьте оборудование в список или опишите, что нужно подобрать.";return}if(E.contact.value.trim().length<5){s.textContent="Укажите телефон или почту, чтобы мы могли ответить.";return}if(!E.ok.checked){s.textContent="Отметьте согласие на обработку данных.";return}e.send({type:E.type.value,items:e.kp(),what:E.what.value.trim(),clinic:E.clinic.value.trim(),contact:E.contact.value.trim(),lease:E.lease.checked,from:"страница КП"}),e.clearKp(),location.href="/kp/sent/"}),addEventListener("ymstore",a),a()}if(L==="fav"||L==="favorites"){let t=function(){const c=e.fav();p.hidden=!!c.length,A.hidden=!c.length,d.innerHTML=c.map(r=>{const o=e.inKp(r.id);return`<article class="fc" data-id="${e.esc(r.id)}">
-        <button class="fav-x" type="button" data-unfav aria-label="Убрать из избранного">${M}</button>
-        <a href="${e.esc(r.url)}"${w(r.url)}><img src="${e.esc(r.img)}" alt="" loading="lazy"></a>
-        <a class="fc-nm" href="${e.esc(r.url)}"${w(r.url)}>${e.esc(r.name)}</a><small>${e.esc(r.kind)}</small>
-        <span class="fc-pr">${r.price?e.rub(r.price):"цена по запросу"}</span>${r.price>=LMIN?`<span class="fc-lz">в лизинг от ${e.rub(e.lease(r.price))}/⁠мес</span>`:""}
-        <div class="fc-acts"><button class="btn ${o?"line on":"grad"}" type="button" data-tokp>${o?"В КП ✓":"В КП"}</button><button class="hrt" type="button" data-unfav aria-label="Убрать из избранного">${M}</button></div></article>`}).join("")};var $=t;const d=n("#favGrid"),p=n("#favEmpty"),A=n("#favBar"),E=n("#favMsg"),M='<svg class="ico" style="width:20px;height:20px"><use href="#i-heart"/></svg>',a=(new URLSearchParams(location.search).get("ids")||"").split(",").map(v).filter(Boolean).map(k);if(a.length){const c=n("#favShared");c.hidden=!1,n("b",c).textContent="Список от коллеги: "+e.word(a.length,"позиция","позиции","позиций"),n("[data-save]",c).addEventListener("click",()=>{const r=e.fav();e.setFav(r.concat(a.filter(o=>!r.some(g=>g.id===o.id)))),history.replaceState(null,"",location.pathname),c.hidden=!0,E.textContent="Список сохранён в вашем избранном"})}d.addEventListener("click",c=>{const r=c.target.closest(".fc");if(!r)return;const o=e.fav().find(g=>g.id===r.dataset.id);o&&(c.target.closest("[data-unfav]")&&e.toggleFav(o),c.target.closest("[data-tokp]")&&(e.inKp(o.id)?e.removeKp(o.id):e.addKp([o])))}),n("#favAll").addEventListener("click",()=>{const c=e.addKp(e.fav());i(c?"В КП: +"+e.word(c,"позиция","позиции","позиций"):"Избранное уже в КП")}),n("#favShare").addEventListener("click",()=>{const c=e.fav().map(g=>g.id).filter(v),r=location.href.split(/[?#]/)[0]+"?ids="+c.join(","),o=()=>{E.textContent="Ссылка скопирована. Её можно отправить владельцу клиники или врачу."};navigator.share?navigator.share({title:"Оборудование ЯрМед",url:r}).catch(()=>{}):navigator.clipboard?navigator.clipboard.writeText(r).then(o,()=>{E.textContent=r}):E.textContent=r}),addEventListener("ymstore",t),t()}if(L==="sent"){const d=e.sent();if(!d)n("#sentNo").closest("p").textContent="Здесь появится подтверждение, когда вы отправите запрос.",n("#sentCard").hidden=!0;else{n("#sentNo").textContent=d.no,n("#sentH").textContent=d.type==="Звонок"?"Заявка на звонок принята":d.type==="Расчёт проекта"?"Запрос на расчёт отправлен":"Запрос отправлен";const p=[["Что прислать",d.type==="Счёт"?"Счёт на оплату":d.type==="КП"?"Коммерческое предложение":d.type],["Клиника или ИНН",d.clinic],["Контакт",d.contact],["Запрос",d.what],["Расчёт лизинга",d.lease?"нужен":""],["Проект",d.project]].filter(M=>M[1]),A=d.items||[],E=e.sum(A);n("#sentCard").innerHTML=`<dl>${p.map(M=>`<dt>${M[0]}</dt><dd>${e.esc(M[1])}</dd>`).join("")}</dl>`+A.map(M=>`<div class="sent-it"><img src="${e.esc(M.img)}" alt=""><span>${e.esc(M.name)}${(M.qty||1)>1?" × "+M.qty:""}</span><em>${M.price?e.rub(M.price*(M.qty||1)):"по запросу"}</em></div>`).join("")+(E?`<div class="sent-it"><span></span><span><b>Итого</b></span><em>${e.rub(E)}</em></div>`:"")}}const f=n("#projForm");if(f){const d=n("#projKp"),p=e.kp().length;p&&(d.textContent="К заявке приложим ваш список КП: "+e.word(p,"позиция","позиции","позиций")+"."),f.addEventListener("submit",A=>{A.preventDefault();const E=n(".status",f);if(f.contact.value.trim().length<5){E.textContent="Укажите телефон или почту, чтобы мы могли ответить.";return}if(!f.ok.checked){E.textContent="Отметьте согласие на обработку данных.";return}const M=[f.city.value.trim(),f.area.value?f.area.value+" м²":"",f.stage.value].filter(Boolean).join(", ");e.send({type:"Расчёт проекта",items:e.kp(),project:M,contact:f.contact.value.trim(),from:"страница «Стоматология под ключ»"}),location.href="/kp/sent/"})}b("[data-lease]").forEach(d=>{d.textContent="от "+e.rub(e.lease(Number(d.dataset.lease)))+"/⁠мес"})})(),(function(){const e=window.YM,h=(i,f)=>(f||document).querySelector(i),n=(i,f)=>[...(f||document).querySelectorAll(i)];function b(){n("[data-fav]").forEach(i=>{const f=JSON.parse(i.dataset.fav);i.setAttribute("aria-pressed",e.inFav(f.id)?"true":"false")})}function v(){n("[data-add]").forEach(i=>{const f=JSON.parse(i.dataset.add),$=e.inKp(f.id);i.classList.toggle("on",$),i.dataset.l&&(i.lastChild.textContent=$?"В списке КП ✓":i.dataset.l)})}document.addEventListener("click",i=>{const f=i.target.closest("[data-fav]");f&&(i.preventDefault(),e.toggleFav(JSON.parse(f.dataset.fav)))}),n("[data-add]").forEach(i=>{i.dataset.l=i.textContent,i.textContent="",i.append(document.createTextNode(i.dataset.l))}),addEventListener("ymstore",()=>{b(),v()}),b(),v();const k=h("#grid");if(k){let c=function(o){const g=t();o||(M=E);const S=A.value,C=i.slice().sort((I,y)=>S==="asc"?I.dataset.pr-y.dataset.pr:S==="desc"?y.dataset.pr-I.dataset.pr:I.dataset.rank-y.dataset.rank);C.forEach(I=>k.appendChild(I));const q=h(".help",k);q&&k.insertBefore(q,C.filter(I=>s(I,g))[6]||null);let u=0;C.forEach(I=>{const y=s(I,g);y&&u++,I.hidden=!y||u>M}),h(".empty-f",k).hidden=!!u,$.textContent=e.word(u,"модель","модели","моделей"),d.hidden=u<=M,d.querySelector("span").textContent=Math.min(E,u-M),n(".fo",f).forEach(I=>{const y=h("input",I),R=y.name,F=i.filter(N=>s(N,Object.assign({},g,{[R]:[y.value]}),null)).length;I.querySelector("small").textContent=F,I.classList.toggle("off",!F&&!y.checked)}),p.innerHTML=n("input:checked",f).map(I=>`<button type="button" data-un="${I.name}:${I.value}">${e.esc(I.closest(".fo").dataset.t)} ✕</button>`).join(""),h("#fgo span").textContent=u};var l=c;const i=n(".kc",k),f=h("#flt"),$=h("#cntT"),d=h("#more"),p=h("#chosen"),A=h("#sort"),E=+k.dataset.page||18;let M=E;const a={};n("input[name=price]",f).forEach(o=>a[o.value]=[+o.dataset.min,+o.dataset.max]);const t=()=>{const o={};return n("input:checked",f).forEach(g=>(o[g.name]=o[g.name]||[]).push(g.value)),o},s=(o,g,S)=>Object.keys(g).every(C=>{if(C===S)return!0;const q=o.dataset;return C==="price"?g[C].some(u=>+q.pr>0&&+q.pr>=a[u][0]&&+q.pr<a[u][1]):g[C].some(u=>(q[C]||"").split(" ").includes(u))});f.addEventListener("change",()=>c()),A.addEventListener("change",()=>c(!0)),p.addEventListener("click",o=>{const g=o.target.closest("[data-un]");if(!g)return;const[S,C]=g.dataset.un.split(":"),q=h(`input[name="${S}"][value="${C}"]`,f);q&&(q.checked=!1,c())}),h("#freset").addEventListener("click",()=>{n("input:checked",f).forEach(o=>o.checked=!1),c()}),d.addEventListener("click",()=>{M+=E,c(!0)});const r=h("#fbtn");h("fieldset",f)||(r.hidden=!0),r.addEventListener("click",()=>{f.classList.add("open"),document.body.style.overflow="hidden"}),n("[data-fclose]").forEach(o=>o.addEventListener("click",()=>{f.classList.remove("open"),document.body.style.overflow="",k.scrollIntoView({block:"start"})})),c()}const w=h("#pdMain");w&&n(".pd-th [data-src]").forEach(i=>i.addEventListener("click",()=>{w.src=i.dataset.src,n(".pd-th [aria-current]").forEach(f=>f.removeAttribute("aria-current")),i.setAttribute("aria-current","true")}));const L=h("#pdVar");if(L){const i=n("[data-buy]"),f=()=>{const $=h("input:checked",L),d=JSON.parse($.dataset.item);n("[data-price]").forEach(p=>p.textContent=d.price?e.rub(d.price):"Цена по запросу"),n("[data-lz]").forEach(p=>p.textContent=d.price>=(window.LMIN||1e5)?"в лизинг от "+e.rub(e.lease(d.price))+"/⁠мес":""),i.forEach(p=>{p.dataset.add=JSON.stringify(d)}),n("[data-fav].pd-fav").forEach(p=>{p.dataset.fav=JSON.stringify(d)}),b(),v()};L.addEventListener("change",f),f()}const x=h(".pd-nav");if(x&&"IntersectionObserver"in window){const i=n("a",x),f=new IntersectionObserver(p=>p.forEach(A=>{A.isIntersecting&&i.forEach(E=>E.classList.toggle("on",E.getAttribute("href")==="#"+A.target.id))}),{rootMargin:"-40% 0px -55% 0px"});n(".pd-sec").forEach(p=>f.observe(p));const $=h(".buybar"),d=h(".pd-buy");$&&d&&new IntersectionObserver(p=>$.classList.toggle("hide",p[0].isIntersecting)).observe(d)}})(),(function(){if(window.YMFIND)return;const e=t=>String(t||"").toLowerCase().replace(/ё/g,"е").replace(/[\u00e0-\u024f]/g,s=>s.normalize("NFD")[0]),h=t=>t.replace(/(^|\s)([a-z]{1,4}) (?=\d)/g,"$1$2"),n=t=>e(t).replace(/&/g," ").replace(/[^a-zа-я0-9]+/g," ").trim(),b=new Set("для и с со на в во по от до к из под над а или the of".split(" ")),v={стерн:"stern",штерн:"stern",вебер:"weber",вeбер:"weber",майрей:"myray",майрэй:"myray",мирей:"myray",майрай:"myray",кастеллини:"castellini",кастелини:"castellini",каво:"kavo",нск:"nsk",мелаг:"melag",меркурий:"mercury",меркури:"mercury",дюрр:"durr",дюр:"durr",дрегер:"drager",драгер:"drager",лайфдент:"lifedent",ревилайн:"revyline",эйтис:"eighteeth",восон:"woson",вузон:"woson",сирона:"sirona",дентсплай:"dentsply",генорей:"genoray",генорэй:"genoray",ромакс:"romax",эком:"ekom",евронда:"euronda",эуронда:"euronda",хакори:"hakori",миндрей:"mindray",антос:"anthos",ватек:"vatech",ватеч:"vatech",зумакс:"zumax",руньес:"runyes",раньес:"runyes",саешин:"saeshin",каттани:"cattani",катани:"cattani",моком:"mocom",карестрим:"carestream",кэрстрим:"carestream",морита:"morita",ньютом:"newtom",цейс:"zeiss",цейсс:"zeiss",вудпекер:"woodpecker",планмека:"planmeca",актеон:"acteon",медит:"medit",филипс:"philips",ультрадент:"ultradent",эмс:"ems",гиперион:"hyperion",хиперион:"hyperion",скема:"skema",эскема:"skema",зен:"zen",пана:"pana",макс:"max",шайнинг:"shining",медерго:"medergo",бова:"bowa",аджакс:"ajax",аякс:"ajax",тоси:"tosi",шиллер:"schiller",ойропа:"europa",европа:"europa",мастерторк:"mastertorque",мастер:"master",лакс:"lux",люкс:"lux"},k={кт:["томограф","кт"],клкт:["томограф","клкт"],"3д":["3d","томограф"],кресло:["установк","кресл"],юнит:["установк"],стерилизатор:["автоклав","стерилизатор"],бормашина:["микромотор","установк"],турбина:["турбин"],опг:["ортопантомограф"],пантомограф:["ортопантомограф","пантомограф"],панорамный:["ортопантомограф","панорам"],визиограф:["радиовизиограф","визиограф"],слюноотсос:["аспирац","слюноотсос"],отсос:["аспирац","отсасыват"],сканер:["сканер"],лупы:["луп"],лупа:["луп"],скалер:["скалер"],эндомотор:["эндомотор"],компрессор:["компрессор"],рентген:["рентген","томограф","ортопантомограф","визиограф"]},w="qwertyuiop[]asdfghjkl;'zxcvbnm,.`",L="йцукенгшщзхъфывапролджэячсмитьбюё",x=(t,s,c)=>t.split("").map(r=>{const o=s.indexOf(r);return o<0?r:c[o]}).join(""),l=t=>/\d/.test(t)||t.length<=4?t:t.slice(0,Math.max(4,Math.ceil(t.length*.75)));let i=null,f=[];function $(){const t=window.YMS;!t||t===i||(i=t,f=(t.p||[]).map((s,c)=>{const r=n(s[0]),o=h(n([s[0],s[1],s[2],s[11]||""].join(" ")));return{r:s,i:c,nm:" "+h(r)+" "+r+" ",kind:" "+n(s[1]+" "+(s[11]||""))+" ",all:" "+o+" "+n([s[0],s[2]].join(" "))+" ",brand:e(s[2])}}))}function d(t){if(v[t])return[v[t]];const s=new Set([t]);return(k[t]||k[l(t)]||[]).forEach(c=>s.add(c)),Object.keys(k).forEach(c=>{c.length>4&&t.length>4&&l(t)===l(c)&&k[c].forEach(r=>s.add(r))}),[...s].map(l)}function p(t,s){let c=0;for(const r of s){if(t.includes(" "+r+" "))return 3;t.includes(" "+r)?c=Math.max(c,2):/\d/.test(r)&&r.length>1&&t.includes(r)&&(c=Math.max(c,1))}return c}const A={"stern weber":3,myray:2,castellini:1};function E(t){const s=h(n(t)).split(" ").filter(y=>y&&!b.has(y)),c=s.filter(y=>y.length>1||/\d/.test(y)),r=c.length?c:s;if(!r.length)return null;const o=r.map(d),g=r.some(y=>y.startsWith("anth")||y.startsWith("антос")),S=[];for(const y of f){let R=0,F=0,N=0,J=0;o.forEach(V=>{const G=p(y.all,V);G&&(F++,R+=G,p(y.nm,V)&&N++,p(y.kind,V)&&J++)}),F&&S.push({x:y,n:F,s:R+N*2+J*3})}const C=S.filter(y=>y.n===o.length),q=C.length?C:o.length>1?S.filter(y=>y.n>=o.length-1):[];q.sort((y,R)=>R.n-y.n||R.s-y.s||(R.x.r[5]>0)-(y.x.r[5]>0)||!g&&(y.x.brand==="anthos")-(R.x.brand==="anthos")||(A[R.x.brand]||0)-(A[y.x.brand]||0)||y.x.i-R.x.i);const u=y=>{const R=" "+n(y)+" ";return o.every(F=>p(R,F))},I=i||{s:[],b:[]};return{prods:q.map(y=>y.x.r),partial:!C.length&&q.length>0,words:r,secs:(I.s||[]).filter(y=>u(y[0])).slice(0,6),brands:(I.b||[]).filter(y=>u(y[0])).slice(0,4)}}function M(t){$();const s=E(t);if(!s)return null;if(s.prods.length||s.secs.length||s.brands.length)return Object.assign(s,{q:t});const c=e(t),r=/[a-z]/.test(c)&&!/[а-я]/.test(c)?x(c,w,L):/[а-я]/.test(c)&&!/[a-z]/.test(c)?x(c,L,w):"";if(r){const o=E(r);if(o&&(o.prods.length||o.secs.length||o.brands.length))return Object.assign(o,{q:r,fixed:!0})}return Object.assign(s,{q:t})}function a(t){$();const s=E(t);if(s&&(s.prods.length||s.secs.length||s.brands.length))return t;const c=M(t);return c&&c.fixed?c.q:t}window.YMFIND={find:M,fix:a,norm:n,alts:d,hit:p,stem:l,ready:()=>($(),f.length>0)}})(),(function(){const e=(a,t)=>(t||document).querySelector(a),h=(a,t)=>[...(t||document).querySelectorAll(a)],n=window.YM,b=matchMedia("(prefers-reduced-motion: reduce)").matches,v=e("#mega"),k=e("#megaBtn");if(v&&window.YMMEGA&&!v.children.length&&(v.innerHTML=window.YMMEGA),v){const a=r=>{v.hidden=!r,k&&k.setAttribute("aria-expanded",r?"true":"false"),document.body.classList.toggle("mg-open",r)},t=e("#cdrop"),s=r=>{t.hidden=!r,k&&k.setAttribute("aria-expanded",r?"true":"false"),document.body.classList.toggle("cd-open",r),r&&(t.scrollTop=0)};if(t){const r=o=>{o.preventDefault(),o.stopPropagation(),s(t.hidden)};k&&k.addEventListener("click",r),h("[data-mega]").forEach(o=>o.addEventListener("click",r)),h("[data-cd-close]",t).forEach(o=>o.addEventListener("click",()=>s(!1))),document.addEventListener("keydown",o=>{o.key==="Escape"&&!t.hidden&&(s(!1),k&&k.focus())}),document.addEventListener("click",o=>{o.isTrusted&&!t.hidden&&!o.target.closest("#cdrop")&&s(!1)})}else k&&k.addEventListener("click",()=>a(v.hidden)),h("[data-mega]").forEach(r=>r.addEventListener("click",()=>{a(v.hidden),scrollTo({top:0})}));document.addEventListener("keydown",r=>{r.key==="Escape"&&!v.hidden&&a(!1)}),document.addEventListener("click",r=>{!v.hidden&&!r.target.closest("#mega, #megaBtn, [data-mega]")&&a(!1)});const c=r=>{h(".mg-i",v).forEach(o=>o.toggleAttribute("aria-current",o.dataset.pane===r)),h(".mg-p",v).forEach(o=>o.hidden=o.dataset.p!==r)};h(".mg-i",v).forEach(r=>{r.addEventListener("mouseenter",()=>{matchMedia("(min-width: 1024px)").matches&&c(r.dataset.pane)}),r.addEventListener("focus",()=>c(r.dataset.pane))})}const w=e("#srch"),L=e("#srchQ"),x=e("#srchRes"),l=e("#srchHint");let i={p:[],s:[],b:[]},f=[];const $=a=>String(a).toLowerCase().replace(/ё/g,"е").replace(/[^a-zа-я0-9]+/g," ").trim(),d=()=>{window.YMS&&i!==window.YMS&&(i=window.YMS,f=i.p.map(a=>({r:a,k:$(a[0]+" "+a[1]+" "+a[2])})))},p=()=>{if(d(),window.YMS||p.on||!w||!w.dataset.idx)return;p.on=1;const a=document.createElement("script");a.src=w.dataset.idx,a.async=!0,a.onload=()=>{d(),L&&L.value&&E()},a.onerror=()=>{p.on=0},document.head.appendChild(a)};function A(a){p();const t=$(a).split(" ").filter(Boolean);if(!t.length)return null;if(window.YMFIND&&window.YMS){const g=window.YMFIND.find(a);return{secs:g.secs.slice(0,4),brands:g.brands.slice(0,3),prods:g.prods.slice(0,7),total:g.prods.length,q:g.q,fixed:g.fixed}}const s=g=>t.every(S=>g.includes(S)),c=i.s.filter(g=>s($(g[0]))).slice(0,4),r=i.b.filter(g=>s($(g[0]))).slice(0,3),o=f.filter(g=>s(g.k)).slice(0,8).map(g=>g.r);return{secs:c,brands:r,prods:o,total:f.filter(g=>s(g.k)).length}}function E(){const a=A(L.value);if(l.hidden=!!a,!a){x.innerHTML="";return}if(!a.secs.length&&!a.brands.length&&!a.prods.length){x.innerHTML=`<p class="sr-none">Ничего не нашли по «${n.esc(L.value)}». Напишите модель иначе или <button type="button" data-contact>спросите менеджера</button>: подберём аналог.</p>`;return}const t=a.brands.map(s=>`<a class="sr-chip b" href="${s[1]}">${n.esc(s[0])}</a>`).concat(a.secs.map(s=>`<a class="sr-chip" href="${s[1]}">${n.esc(s[0])}</a>`)).join("");x.innerHTML=(t?`<div class="sr-chips">${t}</div>`:"")+'<div class="sr-list">'+a.prods.map(s=>`<a class="sr-p" href="${s[3]}">${s[4]?`<img src="${s[4]}" alt="" loading="lazy">`:"<span></span>"}<span><b>${n.esc(s[0])}</b><small>${n.esc(s[2]||"")}, ${n.esc(s[1])}</small></span><em>${s[5]?n.rub(s[5]):"по запросу"}</em></a>`).join("")+"</div>"+(a.fixed?`<p class="sr-more">Показаны результаты по запросу «${n.esc(a.q)}»</p>`:"")+`<a class="sr-all" href="/search/?q=${encodeURIComponent(L.value.trim())}"><b>${a.total>a.prods.length?"Все результаты: "+a.total:"Открыть результаты списком"}</b><span>с ценами и фильтром по виду</span></a>`}w&&(h("[data-search]").forEach(a=>a.addEventListener("pointerenter",p,{once:!0})),h("[data-search]").forEach(a=>a.addEventListener("click",()=>{p(),w.showModal(),setTimeout(()=>L.focus(),30)})),w.addEventListener("click",a=>{(a.target===w||a.target.closest("[data-close]"))&&w.close(),a.target.closest("[data-contact]")&&w.close()}),L.addEventListener("input",E),L.addEventListener("keydown",a=>{a.key==="Enter"&&L.value.trim()&&(a.preventDefault(),location.href="/search/?q="+encodeURIComponent(L.value.trim()))}),h("button",l).forEach(a=>a.addEventListener("click",()=>{L.value=a.textContent,E(),L.focus()}))),h("[data-stage]").forEach(a=>{const t=h(".st-i",a);if(t.length<2){t.forEach(S=>S.classList.add("front"));return}let s=0,c;const r=e(".st-tag",a),o=S=>{s=S,t.forEach((C,q)=>{const u=(q-S+t.length)%t.length;C.dataset.pos=u}),r&&r.getAttribute("href")!==t[S].getAttribute("href")&&(r.classList.add("swap"),setTimeout(()=>{r.href=t[S].getAttribute("href"),r.querySelector("b").textContent=t[S].dataset.cap,r.querySelector("span").textContent=t[S].dataset.pr,r.classList.remove("swap")},250))};o(0);const g=()=>{c=setTimeout(()=>{o((s+1)%t.length),g()},4200)};b||g(),t.forEach((S,C)=>S.addEventListener("mouseenter",()=>{clearTimeout(c),o(C)})),a.addEventListener("mouseleave",()=>{b||(clearTimeout(c),g())}),b||a.addEventListener("pointermove",S=>{const C=a.getBoundingClientRect();a.style.setProperty("--mx",((S.clientX-C.left)/C.width-.5).toFixed(3)),a.style.setProperty("--my",((S.clientY-C.top)/C.height-.5).toFixed(3))})}),h("[data-orb]").forEach(a=>{const t=e(".orb-ring",a),s=h(".orb-c",a),c=h(".orb-d",a),r=s.length;if(r<2)return;const o=new URLSearchParams(location.search),g=a.dataset.mode=o.get("hero")==="lenta"?"lenta":"krug",S=Math.min(8e3,Math.max(500,+o.get("pauza")||1700)),C=700,q=5e3;a.style.setProperty("--hold",S+"ms");let u=0,I=0,y=0,R=0,F=0,N=0,J=0,V=0,G=0,rt=0,ut=!0,xt=0,K=!1,W=!1,nt=null,ot=0,ft=0,_=0,St=0,ht=0,Ot=0;const Ft=m=>m<.5?4*m*m*m:1-Math.pow(-2*m+2,3)/2,Yt=s.map(()=>({}));let mt=0;const Rt=()=>{mt||(mt=requestAnimationFrame(()=>{mt=0,P()}))},it=m=>(m%r+r)%r,pt=m=>(m=it(m),m>r/2?m-r:m),$t=()=>Math.min(V*.37,rt*1.05),gt=()=>g==="krug"?$t()*.9:rt+14,Ct=()=>{V=t.clientWidth,G=t.clientHeight,rt=s[0].offsetWidth},P=()=>{const m=$t();for(let O=0;O<r;O++){let Y=it(O-u);Y>r/2&&(Y-=r);let D,tt,U,X,dt,kt,Tt=0;if(g==="krug"){const B=Y*2*Math.PI/r,Mt=Math.cos(B);dt=(Mt+1)/2,D=Math.sin(B)*m,tt=-(1-Mt)*G*.15+Math.sin(B)*G*.035,Tt=-Math.sin(B)*30,U=1/(1+.62*(1-Mt)),X=.5+.5*Math.pow(dt,.7),kt=Math.max(0,Math.min(1,1.9-Math.abs(Y)))}else{const B=Math.abs(Y);dt=1-Math.min(B,1),D=Y*(rt+14),tt=0,U=1-.08*Math.min(B,1),X=B>1.5?Math.max(0,1-(B-1.5)*2):1,kt=1}const lt=s[O],et=Yt[O];lt.style.transform=`translate3d(calc(-50% + ${D.toFixed(1)}px), calc(-50% + ${tt.toFixed(1)}px), 0) perspective(900px) rotateY(${Tt.toFixed(1)}deg) scale(${U.toFixed(3)})`;const Et=X.toFixed(2);et.o!==Et&&(lt.style.opacity=Et,et.o=Et);const wt=10+Math.round(dt*20);et.z!==wt&&(lt.style.zIndex=wt,et.z=wt);const Lt=(Math.round(kt*5)/5).toFixed(1);et.t!==Lt&&(lt.style.setProperty("--t",Lt),et.t=Lt)}const T=it(Math.round(u));c.forEach((O,Y)=>O.classList.toggle("on",Y===T))},Q=()=>{clearTimeout(J),a.classList.remove("run")},z=()=>{if(Q(),b||!ut||K||F)return;const m=xt-Date.now();if(m>0){J=setTimeout(z,m);return}a.offsetWidth,a.classList.add("run"),J=setTimeout(()=>Z(Math.round(y)+1),S)},At=m=>{const T=Math.min(1,(m-R)/C);u=I+(y-I)*Ft(T),P(),T<1?F=requestAnimationFrame(At):(F=0,u=y,z())},Z=m=>{if(Q(),cancelAnimationFrame(F),F=0,N&&(cancelAnimationFrame(N),N=0),I=u,y=m,b){u=y,P();return}R=performance.now(),F=requestAnimationFrame(At)},H=()=>{xt=Date.now()+q},at=()=>it(Math.round(u));let st=0,vt=0,yt=!1;const j=[],bt=()=>{cancelAnimationFrame(F),F=0,cancelAnimationFrame(N),N=0},ct=(m,T)=>{if(Q(),bt(),y=m,st=T*1e3,vt=performance.now(),b){u=y,P(),z();return}const O=210,Y=2*Math.sqrt(O)*.92,D=tt=>{let U=Math.min(.05,(tt-vt)/1e3);for(vt=tt;U>0;){const X=Math.min(U,.004166666666666667);st+=(-O*(u-y)-Y*st)*X,u+=st*X,U-=X}if(Math.abs(u-y)<.0015&&Math.abs(st)<.02){u=y,P(),N=0,z();return}P(),N=requestAnimationFrame(D)};N=requestAnimationFrame(D)},It=()=>{const m=performance.now();for(;j.length>1&&m-j[0][1]>100;)j.shift();if(j.length<2)return 0;const[T,O]=j[0],[Y,D]=j[j.length-1];return D-O>0?(Y-T)/(D-O):0};t.addEventListener("pointerdown",m=>{m.button>0||m.pointerType==="mouse"||(nt=m.pointerId,ot=St=m.clientX,ft=m.clientY,Ot=0,ht=performance.now(),K=!0,W=!1,j.length=0,j.push([m.clientX,ht]),Q(),H(),yt=!!(F||N)&&Math.abs(u-Math.round(u))>.02,(F||N)&&(bt(),u=Math.round(u*1e3)/1e3),_=u)}),t.addEventListener("pointermove",m=>{if(!K||m.pointerId!==nt)return;const T=m.clientX-ot;if(!W){if(Math.abs(T)<6&&Math.abs(m.clientY-ft)<6)return;if(Math.abs(m.clientY-ft)>Math.abs(T)){K=!1,Math.round(u)!==u?ct(Math.round(u),0):z();return}W=!0,bt(),_=u,ot=m.clientX;try{t.setPointerCapture(nt)}catch{}}const O=performance.now();St=m.clientX,ht=O,j.push([m.clientX,O]),j.length>20&&j.shift(),u=_-(m.clientX-ot)/gt(),Rt()});const Nt=m=>{if(!K||m&&m.pointerId!==nt)return;if(K=!1,m&&j.push([m.clientX,performance.now()]),!W){Math.round(u)!==u?ct(Math.round(u),0):z();return}const T=-It()/gt(),O=u+T*260;let Y=Math.round(O);Y===Math.round(_)&&Math.abs(T)>.0012&&(Y+=T>0?1:-1),Y=Math.max(Math.round(_)-3,Math.min(Math.round(_)+3,Y)),H(),ct(Y,T)};t.addEventListener("pointerup",Nt),t.addEventListener("pointercancel",m=>{!K||m.pointerId!==nt||(K=!1,H(),ct(Math.round(u),W?-It()/gt():0))});let qt=!1;t.addEventListener("pointerdown",m=>{qt=m.pointerType==="mouse"},!0),s.forEach((m,T)=>{m.addEventListener("dragstart",O=>O.preventDefault()),m.addEventListener("click",O=>{if(W||yt){O.preventDefault(),W=!1,yt=!1;return}T!==at()&&!qt&&(O.preventDefault(),H(),Z(Math.round(u)+pt(T-at())))}),m.addEventListener("focus",()=>{m.matches(":focus-visible")&&T!==at()&&(H(),Z(Math.round(u)+pt(T-at())))})}),h(".orb-ar",a).forEach(m=>m.addEventListener("click",()=>{H(),Z(Math.round(F?y:u)+ +m.dataset.d)})),c.forEach((m,T)=>m.addEventListener("click",()=>{H(),Z(Math.round(u)+pt(T-at()))})),a.addEventListener("keydown",m=>{(m.key==="ArrowRight"||m.key==="ArrowLeft")&&(m.preventDefault(),H(),Z(Math.round(F?y:u)+(m.key==="ArrowRight"?1:-1)))}),"IntersectionObserver"in window&&new IntersectionObserver(m=>{ut=m[0].isIntersecting,ut?z():Q()},{threshold:.4}).observe(t),document.addEventListener("visibilitychange",()=>{document.hidden?Q():z()}),addEventListener("resize",()=>{Ct(),P()}),Ct(),P(),z()});const M=e("#bchips");M&&M.addEventListener("click",a=>{const t=a.target.closest("[data-c]");t&&(h(".chip",M).forEach(s=>s.classList.toggle("on",s===t)),h(".bgrid .bc").forEach(s=>s.hidden=t.dataset.c&&s.dataset.country!==t.dataset.c))}),h("form[data-req]").forEach(a=>a.addEventListener("submit",t=>{t.preventDefault();const s=e(".status",a),c=a.contact;if(c.classList.remove("bad"),c.value.trim().length<5){c.classList.add("bad"),s.textContent="Укажите телефон, чтобы мы могли ответить.",c.focus();return}if(!a.ok.checked){s.textContent="Отметьте согласие на обработку данных.";return}const r=h("input:not([type=checkbox]):not([name=contact]), select, textarea",a).map(o=>o.value.trim()).filter(Boolean).join("; ");n.send({type:a.dataset.req,items:[],what:r,contact:c.value.trim(),from:document.title.split(" | ")[0]}),location.href="/kp/sent/"})),h("[data-calc]").forEach(a=>{const t=o=>e(`input[name=${o}]`,a),s=(o,g)=>h(`[data-o=${o}]`,a).forEach(S=>S.textContent=g),c=+a.dataset.rate||.014152,r=()=>{const o=+t("price").value,g=+t("adv").value/100,S=+t("term").value,C=Math.round(o*(1-g)*(1/S+c)),q=C*S+o*g,u=q/3;s("price",n.rub(o)),s("adv",Math.round(g*100)+" %"),s("term",S+" мес."),s("pay",n.rub(C)),s("advr",n.rub(o*g)),s("total",n.rub(q)),s("tax",n.rub(u)),s("cost",n.rub(q-u)),h(".cl-pick button",a).forEach(I=>I.classList.toggle("on",+I.dataset.p===o))};h("input",a).forEach(o=>o.addEventListener("input",r)),h(".cl-pick button",a).forEach(o=>o.addEventListener("click",()=>{t("price").value=o.dataset.p,r()})),r()}),h(".hrail, .rail").forEach(a=>{if(a.scrollWidth<=a.clientWidth+8)return;const t=document.createElement("div");t.className="rail-nav",t.innerHTML='<button type="button" aria-label="Назад">‹</button><button type="button" aria-label="Вперёд">›</button>',a.after(t);const[s,c]=t.children;s.addEventListener("click",()=>a.scrollBy({left:-a.clientWidth*.8,behavior:b?"auto":"smooth"})),c.addEventListener("click",()=>a.scrollBy({left:a.clientWidth*.8,behavior:b?"auto":"smooth"}))})})(),document.addEventListener("click",function(e){var h=e.target.closest&&e.target.closest("[data-mp4]");if(h){var n=document.createElement("video");n.src=h.getAttribute("data-mp4"),n.controls=!0,n.autoplay=!0,n.playsInline=!0,n.preload="auto";var b=h.querySelector("img");b&&(n.poster=b.getAttribute("src")),n.setAttribute("aria-label",h.getAttribute("aria-label")||"Видео"),h.replaceWith(n);var v=n.play&&n.play();v&&v.catch&&v.catch(function(){});return}var k=e.target.closest&&e.target.closest("[data-yt]");if(k){var w=document.createElement("iframe");w.src="https://www.youtube-nocookie.com/embed/"+k.getAttribute("data-yt")+"?autoplay=1&rel=0",w.allow="autoplay; encrypted-media; picture-in-picture; fullscreen",w.allowFullscreen=!0,w.title=k.getAttribute("aria-label")||"Видео",k.replaceWith(w)}});function ymCkb(){var e=document.getElementById("ckb");if(e){var h=!1;try{h=localStorage.getItem("ym_ckb")==="1"}catch{}h||(e.hidden=!1);var n=document.getElementById("ckbOk");n&&n.addEventListener("click",function(){e.hidden=!0;try{localStorage.setItem("ym_ckb","1")}catch{}})}}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",ymCkb):setTimeout(ymCkb,0),(function(){const e=window.YM;if(!e)return;const h=document.getElementById("favReq");h&&h.addEventListener("click",()=>{e.addKp(e.fav())});const n=()=>{const b=document.getElementById("favMail"),v=document.getElementById("kpMail");b&&(b.hidden=!e.fav().length),v&&(v.hidden=!e.kp().length)};addEventListener("ymstore",n),n()})(),(()=>{const e=matchMedia("(max-width: 960px)"),h=window.visualViewport,n=()=>[...document.querySelectorAll(".hx3 .hx-drop, .hx-search.open .hx-drop, #srchRes")].filter(v=>v.offsetParent),b=()=>{if(!e.matches)return;const v=h?h.height+h.offsetTop:innerHeight;n().forEach(k=>{const w=k.getBoundingClientRect().top;k.style.maxHeight=Math.max(160,Math.round(v-w-10))+"px"})};document.addEventListener("input",v=>{!e.matches||!v.target.closest(".hx-search, #srch")||requestAnimationFrame(()=>{n().forEach(k=>{k.scrollTop=0,k.scrollLeft=0}),b()})},!0),document.addEventListener("focusin",v=>{v.target.closest&&v.target.closest(".hx-search, #srch")&&(b(),setTimeout(b,400))}),h&&(h.addEventListener("resize",b),h.addEventListener("scroll",b))})(),(()=>{const e=[...document.querySelectorAll(".choose2, .steps, .ok-val-g, .ok-cards")];if(!e.length)return;const h=matchMedia("(max-width: 760px)");let n=0;const b=()=>{const w=document.querySelector("header.hdr, .hdr, header"),L=w?Math.max(0,w.getBoundingClientRect().bottom):0;document.documentElement.style.setProperty("--stk-top",Math.round(L+12)+"px")},v=()=>{n=0,e.forEach(w=>{const L=[...w.children];L.forEach((x,l)=>{const i=L[l+1],f=(w.matches(".ok-val-g, .ok-cards")?matchMedia("(max-width: 600px)").matches:h.matches)&&i&&i.getBoundingClientRect().top<x.getBoundingClientRect().bottom-24;x.classList.toggle("under",!!f)})})},k=()=>{n||(n=requestAnimationFrame(v))};b(),v(),addEventListener("scroll",k,{passive:!0}),addEventListener("resize",()=>{b(),k()})})(),(()=>{const e=new Set;document.addEventListener("click",h=>{const n=h.target.closest('.kpi [data-rm], .kpi [data-q="-1"]');if(!n||!window.YM||!YM.kp)return;const b=n.closest(".kpi"),v=b.dataset.id,k=YM.kp().find(w=>w.id===v);k&&(n.matches("[data-q]")&&(k.qty||1)>1||(h.preventDefault(),h.stopImmediatePropagation(),!e.has(v)&&(e.add(v),b.style.maxHeight=b.offsetHeight+"px",b.classList.add("rm-go"),requestAnimationFrame(()=>b.classList.add("rm-1")),setTimeout(()=>b.classList.add("rm-2"),650),setTimeout(()=>{e.delete(v),YM.removeKp(v)},1400))))},!0)})(),(function(){var e=/^(SCRIPT|STYLE|SVG|IMG|INPUT|TEXTAREA|SELECT|OPTION|VIDEO|PICTURE|SOURCE|BR|USE|PATH|IFRAME)$/i;function h(L){return L==="rgba(0, 0, 0, 0)"||L==="transparent"}function n(L){for(var x=L.parentElement;x&&x!==document.body;x=x.parentElement){var l=getComputedStyle(x);if(l.overflowX==="auto"||l.overflowX==="scroll"||l.visibility==="hidden"||parseFloat(l.opacity)<.1)return null;if(l.overflowX!=="visible"||!h(l.backgroundColor)||l.backgroundImage!=="none"||parseFloat(l.borderRightWidth)>0)return x;var i=x.parentElement,f=i&&getComputedStyle(i);if(f&&f.display.indexOf("grid")>=0&&f.gridTemplateColumns.split(" ").length>1||f&&f.display.indexOf("flex")>=0&&f.flexDirection.indexOf("row")===0&&i.children.length>1)return x}return null}function b(){for(var L=document.body?document.body.getElementsByTagName("*"):[],x=0;x<L.length;x++){var l=L[x];if(!e.test(l.tagName)){l.classList.contains("ym-hy")&&l.classList.remove("ym-hy");for(var i=!1,f=l.firstChild;f;f=f.nextSibling)if(f.nodeType===3&&/[^\s ]{6,}/.test(f.nodeValue)){i=!0;break}if(i){var $=l.clientWidth;if($){var d=getComputedStyle(l);if(!(d.whiteSpace.indexOf("nowrap")>=0||d.whiteSpace==="pre"||d.textOverflow==="ellipsis"||d.overflowX!=="visible"||d.position==="absolute"||d.position==="fixed"||d.writingMode.indexOf("vertical")===0)){var p=l.scrollWidth>$+1;if(!p){var A=n(l);if(A){var E=A.getBoundingClientRect(),M=getComputedStyle(A),a=l.getBoundingClientRect();p=a.right>E.right-parseFloat(M.borderRightWidth)-parseFloat(M.paddingRight)+1&&a.left<E.right}}p&&l.classList.add("ym-hy")}}}}}v&&v.takeRecords()}var v=window.MutationObserver?new MutationObserver(function(L){for(var x=0;x<L.length;x++){var l=L[x].target;if(!(l.closest&&l.closest("[data-orb], [data-stage], .marq, .tabbar"))){clearTimeout(k),k=setTimeout(b,600);return}}}):null,k;function w(){clearTimeout(k),k=setTimeout(b,150)}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",function(){b(),w()}):(b(),w()),document.fonts&&document.fonts.ready&&document.fonts.ready.then(w),window.addEventListener("load",function(){w(),setTimeout(b,1500)}),window.addEventListener("resize",w),v&&v.observe(document.documentElement,{attributes:!0,attributeFilter:["class","open","hidden","aria-expanded"],subtree:!0}),window.ymFit=b})();
+window.LMIN = 100000;
+/* ---------- Список «КП» и избранное: общее для главной и остальных страниц макета ----------
+   Позиция списка: { id, name, kind, note, price (число или null, если цену уточнит менеджер), img, url, qty }.
+   Хранится в браузере посетителя (localStorage), без регистрации. На Битриксе это корзина модуля «Интернет-магазин». */
+(function () {
+  const mem = {};
+  const KEYS = { kp: 'ym-kp', fav: 'ym-fav', sent: 'ym-sent' };
+  const read = k => { try { const v = localStorage.getItem(KEYS[k]); if (v) return JSON.parse(v); } catch (e) {} return mem[k] || (k === 'sent' ? null : []); };
+  const write = (k, v) => { mem[k] = v; try { localStorage.setItem(KEYS[k], JSON.stringify(v)); } catch (e) {} dispatchEvent(new CustomEvent('ymstore', { detail: k })); };
+  const rub = n => Math.round(n).toLocaleString('ru-RU').replace(/\s/g, '\u00a0') + '\u00a0₽';
+  /* тот же пример расчёта, что на главной: аванс 10 %, 36 месяцев */
+  const lease = (price, n = 36, adv = 0.1, rate = 0.18) => { const s = price * (1 - adv); return Math.round(s * (1 / n + 0.014152) / 100) * 100; };
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const word = (n, one, few, many) => { const a = n % 10, b = n % 100; return n + ' ' + (a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many); };
+
+  const YM = window.YM = {
+    rub, lease, esc, word,
+    kp: () => read('kp'),
+    fav: () => read('fav'),
+    inKp: id => read('kp').some(x => x.id === id),
+    inFav: id => read('fav').some(x => x.id === id),
+    /* добавить позиции; уже лежащие в списке не дублируются. Возвращает, сколько добавилось новых */
+    addKp(items) {
+      const A = window.YMALIAS || {}; items = items.map(it => A[it.id] ? Object.assign({}, it, A[it.id]) : it);
+      const list = read('kp'); let added = 0;
+      items.forEach(it => { if (!list.some(x => x.id === it.id)) { list.push(Object.assign({ qty: 1 }, it)); added++; } });
+      write('kp', list); return added;
+    },
+    removeKp(id) { write('kp', read('kp').filter(x => x.id !== id)); },
+    setQty(id, q) { write('kp', q < 1 ? read('kp').filter(x => x.id !== id) : read('kp').map(x => x.id === id ? Object.assign({}, x, { qty: Math.min(99, q) }) : x)); },
+    clearKp() { write('kp', []); },
+    toggleFav(it) {
+      if ((window.YMALIAS || {})[it.id]) it = Object.assign({}, it, window.YMALIAS[it.id]);
+      const list = read('fav'), on = list.some(x => x.id === it.id);
+      write('fav', on ? list.filter(x => x.id !== it.id) : list.concat([it])); return !on;
+    },
+    setFav(list) { write('fav', list); },
+    sum: list => list.reduce((a, x) => a + (x.price || 0) * (x.qty || 1), 0),
+    unpriced: list => list.filter(x => !x.price).length,
+    /* отправленный запрос: страница «Запрос отправлен» показывает его номер и состав */
+    send(req) {
+      const no = 'ЯМ-' + String(Date.now()).slice(-6);
+      write('sent', Object.assign({ no, at: new Date().toISOString() }, req));
+      return no;
+    },
+    sent: () => read('sent'),
+    /* счётчики в шапке и нижней панели: любой элемент с data-cnt="kp" или data-cnt="fav" */
+    paint() {
+      const n = { kp: read('kp').length, fav: read('fav').length };
+      document.querySelectorAll('[data-cnt]').forEach(c => { const v = n[c.dataset.cnt] || 0; c.textContent = v; c.hidden = !v; });
+    }
+  };
+  addEventListener('ymstore', () => YM.paint());
+  /* другая вкладка поменяла список: обновляем счётчики и здесь */
+  addEventListener('storage', e => { if (Object.values(KEYS).includes(e.key)) dispatchEvent(new CustomEvent('ymstore', { detail: 'other' })); });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => YM.paint()); else YM.paint();
+})();
+/* ---------- Страницы макета: КП, избранное, «Запрос отправлен», заглушки разделов ---------- */
+(function () {
+  const YM = window.YM, P = window.PRODUCTS || [], $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
+  const byId = id => P.find(p => p.id === id);
+  const item = p => ({ id: p.id, name: p.brand + ' ' + p.model, kind: p.kind || '', price: p.price || null, img: p.img, url: p.url });
+  const ext = u => /^https?:/.test(u || '') ? ' target="_blank" rel="noopener"' : '';
+  const page = document.body.dataset.page;
+
+  /* общее: лист «Связаться», всплывающая подсказка, кнопки «в КП» на заглушках */
+  const cs = $('#contactSheet');
+  document.addEventListener('click', e => {
+    if (e.target.closest('[data-contact]')) { e.preventDefault(); cs.showModal(); }
+    if (cs.open && (e.target === cs || e.target.closest('[data-close]'))) cs.close();
+    const k = e.target.closest('[data-ids]');
+    if (k) { const t = k.dataset.kit || '', list = k.dataset.ids.split(',').map(byId).filter(Boolean).map(p => Object.assign(item(p), t ? { kind: (p.kind || '') + ', ' + t } : {})); const n = YM.addKp(list); toast(n ? 'В КП: +' + YM.word(n, 'позиция', 'позиции', 'позиций') : 'Комплект уже в КП'); }
+    const a = e.target.closest('[data-add]');
+    if (a) { const v = JSON.parse(a.dataset.add), list = [].concat(v); if (!Array.isArray(v)) { const A = window.YMALIAS || {}, ids = [v.id, (A[v.id] || {}).id].filter(Boolean); if (ids.some(i => YM.inKp(i))) { ids.forEach(i => YM.removeKp(i)); toast('Убрано из КП'); return; } } const n = YM.addKp(list); toast(n ? (list.length > 1 ? 'В КП: +' + YM.word(n, 'позиция', 'позиции', 'позиций') : 'Добавлено в КП') : 'Уже в КП'); }
+  });
+  let tt;
+  function toast(text) {
+    let t = $('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+    t.innerHTML = `<span>${YM.esc(text)}</span><a href="/kp/">Открыть КП</a>`;
+    t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 3200);
+  }
+
+  /* ---------- КП ---------- */
+  if (page === 'kp') {
+    const list = $('#kpList'), empty = $('#kpEmpty'), withBox = $('#kpWith'), form = $('#kpForm');
+    const WITH = {
+      ustanovka: ['kompressor-lifedent-sa075', 'nakonechnik-nsk-s-max-m600l', 'avtoklav-castellini-c22', 'rentgen-myray-zen-x-hd'],
+      avtoklav: ['avtoklav-melag-melatherm-10', 'kompressor-lifedent-sa075'],
+      rentgen: ['rentgen-vatech-ezsensor-hd', 'rentgen-myray-zen-x-hd'],
+      any: ['kompressor-lifedent-sa075', 'avtoklav-castellini-c22', 'nakonechnik-nsk-s-max-m600l', 'rentgen-vatech-ezsensor-hd']
+    };
+    if (location.hash === '#lease') form.lease.checked = true;
+    function draw() {
+      const items = YM.kp(), sum = YM.sum(items), un = YM.unpriced(items);
+      empty.hidden = !!items.length;
+      list.innerHTML = items.map(x => `<article class="kpi" data-id="${YM.esc(x.id)}">
+        <a class="kpi-im" href="${YM.esc(x.url)}"${ext(x.url)}><img src="${YM.esc(x.img)}" alt=""></a>
+        <div class="kpi-tx"><a class="kpi-nm" href="${YM.esc(x.url)}"${ext(x.url)}>${YM.esc(x.name)}</a><small>${YM.esc(x.kind)}</small></div>
+        <div class="kpi-q" aria-label="Количество"><button type="button" data-q="-1" aria-label="Меньше">−</button><span>${x.qty || 1}</span><button type="button" data-q="1" aria-label="Больше">+</button></div>
+        <div class="kpi-pr">${x.price ? `<b>${YM.rub(x.price * (x.qty || 1))}</b><small>${(x.qty || 1) > 1 ? YM.rub(x.price) + ' за шт.' : (x.price >= LMIN ? 'в лизинг от\u00a0' + YM.rub(YM.lease(x.price)) + '/\u2060мес' : '')}</small>` : '<span class="ask">Цену уточнит менеджер</span>'}</div>
+        <button class="kpi-x" type="button" data-rm aria-label="Убрать из списка">✕</button></article>`).join('');
+      $('#kpN').textContent = items.length ? 'В списке ' + YM.word(items.length, 'позиция', 'позиции', 'позиций') : 'Список пуст';
+      $('#kpSum').textContent = sum ? YM.rub(sum) : items.length ? 'по запросу' : '—';
+      $('#kpLease').textContent = sum >= LMIN ? 'в лизинг от\u00a0' + YM.rub(YM.lease(sum)) + '/\u2060мес, пример: аванс 10 %, 36 месяцев' : '';
+      $('#kpUn').textContent = un && sum ? 'Без цены ' + YM.word(un, 'позиция', 'позиции', 'позиций') + ': её уточнит менеджер' : '';
+      /* счёт только когда у всех позиций есть цена */
+      const inv = $('#optInv'), canInv = items.length && !un;
+      inv.classList.toggle('off', !canInv); inv.querySelector('input').disabled = !canInv;
+      if (!canInv && inv.querySelector('input').checked) form.type.value = 'КП';
+      $('#invHint').textContent = !items.length ? 'Сначала добавьте оборудование в список' : un ? 'Недоступен: цену части позиций уточнит менеджер' : 'Для юрлица по ценам сайта, без переписки';
+      $('#whatL').firstChild.textContent = items.length ? 'Комментарий к запросу' : 'Что нужно подобрать';
+      /* «С этим берут»: из того, чего ещё нет в списке */
+      const has = new Set(items.map(x => x.id)), kinds = new Set(items.map(x => String(x.id).split('-')[0]));
+      const ids = [...new Set([].concat(...['ustanovka', 'avtoklav', 'rentgen'].filter(k => kinds.has(k)).map(k => WITH[k]), items.length ? [] : WITH.any))].filter(id => !has.has(id));
+      const sug = (ids.length ? ids : WITH.any.filter(id => !has.has(id))).map(byId).filter(Boolean).slice(0, 4);
+      withBox.hidden = !sug.length;
+      $('.kp-with-row', withBox).innerHTML = sug.map(p => `<div class="sug"><img src="${YM.esc(p.img)}" alt="" loading="lazy"><b>${YM.esc(p.brand + ' ' + p.model)}</b><small>${YM.esc(p.kind || '')}</small><span>${YM.rub(p.price)}</span><button type="button" data-sug="${p.id}">+ В КП</button></div>`).join('');
+      $('#kpWithT').textContent = items.length ? 'С этим берут' : 'Чаще всего берут';
+    }
+    list.addEventListener('click', e => {
+      const row = e.target.closest('.kpi'); if (!row) return;
+      const id = row.dataset.id, x = YM.kp().find(i => i.id === id); if (!x) return;
+      const q = e.target.closest('[data-q]'); if (q) YM.setQty(id, (x.qty || 1) + Number(q.dataset.q));
+      if (e.target.closest('[data-rm]')) YM.removeKp(id);
+    });
+    withBox.addEventListener('click', e => { const b = e.target.closest('[data-sug]'); if (b) { const p = byId(b.dataset.sug); if (p) YM.addKp([item(p)]); } });
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const st = $('.status', form);
+      if (!YM.kp().length && form.what.value.trim().length < 3) { st.textContent = 'Добавьте оборудование в список или опишите, что нужно подобрать.'; return; }
+      if (form.contact.value.trim().length < 5) { st.textContent = 'Укажите телефон или почту, чтобы мы могли ответить.'; return; }
+      if (!form.ok.checked) { st.textContent = 'Отметьте согласие на обработку данных.'; return; }
+      YM.send({ type: form.type.value, items: YM.kp(), what: form.what.value.trim(), clinic: form.clinic.value.trim(), contact: form.contact.value.trim(), lease: form.lease.checked, from: 'страница КП' });
+      YM.clearKp(); location.href = '/kp/sent/';
+    });
+    addEventListener('ymstore', draw); draw();
+  }
+
+  /* ---------- Избранное ---------- */
+  if (page === 'fav' || page === 'favorites') {
+    const grid = $('#favGrid'), empty = $('#favEmpty'), bar = $('#favBar'), msg = $('#favMsg');
+    const HEART = '<svg class="ico" style="width:20px;height:20px"><use href="#i-heart"/></svg>';
+    /* ссылка от коллеги: ?ids=… показывает его список и предлагает сохранить */
+    const shared = (new URLSearchParams(location.search).get('ids') || '').split(',').map(byId).filter(Boolean).map(item);
+    if (shared.length) {
+      const box = $('#favShared'); box.hidden = false;
+      $('b', box).textContent = 'Список от коллеги: ' + YM.word(shared.length, 'позиция', 'позиции', 'позиций');
+      $('[data-save]', box).addEventListener('click', () => {
+        const mine = YM.fav(); YM.setFav(mine.concat(shared.filter(s => !mine.some(m => m.id === s.id))));
+        history.replaceState(null, '', location.pathname); box.hidden = true; msg.textContent = 'Список сохранён в вашем избранном';
+      });
+    }
+    function draw() {
+      const items = YM.fav();
+      empty.hidden = !!items.length; bar.hidden = !items.length;
+      grid.innerHTML = items.map(x => { const on = YM.inKp(x.id); return `<article class="fc" data-id="${YM.esc(x.id)}">
+        <button class="fav-x" type="button" data-unfav aria-label="Убрать из избранного">${HEART}</button>
+        <a href="${YM.esc(x.url)}"${ext(x.url)}><img src="${YM.esc(x.img)}" alt="" loading="lazy"></a>
+        <a class="fc-nm" href="${YM.esc(x.url)}"${ext(x.url)}>${YM.esc(x.name)}</a><small>${YM.esc(x.kind)}</small>
+        <span class="fc-pr">${x.price ? YM.rub(x.price) : 'цена по запросу'}</span>${x.price >= LMIN ? `<span class="fc-lz">в лизинг от\u00a0${YM.rub(YM.lease(x.price))}/\u2060мес</span>` : ''}
+        <div class="fc-acts"><button class="btn ${on ? 'line on' : 'grad'}" type="button" data-tokp>${on ? 'В КП ✓' : 'В КП'}</button><button class="hrt" type="button" data-unfav aria-label="Убрать из избранного">${HEART}</button></div></article>`; }).join('');
+    }
+    grid.addEventListener('click', e => {
+      const c = e.target.closest('.fc'); if (!c) return;
+      const x = YM.fav().find(i => i.id === c.dataset.id); if (!x) return;
+      if (e.target.closest('[data-unfav]')) YM.toggleFav(x);
+      if (e.target.closest('[data-tokp]')) { YM.inKp(x.id) ? YM.removeKp(x.id) : YM.addKp([x]); }
+    });
+    $('#favAll').addEventListener('click', () => { const n = YM.addKp(YM.fav()); toast(n ? 'В КП: +' + YM.word(n, 'позиция', 'позиции', 'позиций') : 'Избранное уже в КП'); });
+    $('#favShare').addEventListener('click', () => {
+      const ids = YM.fav().map(x => x.id).filter(byId);
+      const url = location.href.split(/[?#]/)[0] + '?ids=' + ids.join(',');
+      const done = () => { msg.textContent = 'Ссылка скопирована. Её можно отправить владельцу клиники или врачу.'; };
+      if (navigator.share) navigator.share({ title: 'Оборудование ЯрМед', url }).catch(() => {});
+      else if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, () => { msg.textContent = url; });
+      else msg.textContent = url;
+    });
+    addEventListener('ymstore', draw); draw();
+  }
+
+  /* ---------- Запрос отправлен ---------- */
+  if (page === 'sent') {
+    const r = YM.sent();
+    if (!r) { $('#sentNo').closest('p').textContent = 'Здесь появится подтверждение, когда вы отправите запрос.'; $('#sentCard').hidden = true; }
+    else {
+      $('#sentNo').textContent = r.no;
+      $('#sentH').textContent = r.type === 'Звонок' ? 'Заявка на звонок принята' : r.type === 'Расчёт проекта' ? 'Запрос на расчёт отправлен' : 'Запрос отправлен';
+      const rows = [['Что прислать', r.type === 'Счёт' ? 'Счёт на оплату' : r.type === 'КП' ? 'Коммерческое предложение' : r.type], ['Клиника или ИНН', r.clinic], ['Контакт', r.contact], ['Запрос', r.what], ['Расчёт лизинга', r.lease ? 'нужен' : ''], ['Проект', r.project]].filter(x => x[1]);
+      const items = r.items || [], sum = YM.sum(items);
+      $('#sentCard').innerHTML = `<dl>${rows.map(x => `<dt>${x[0]}</dt><dd>${YM.esc(x[1])}</dd>`).join('')}</dl>` + items.map(x => `<div class="sent-it"><img src="${YM.esc(x.img)}" alt=""><span>${YM.esc(x.name)}${(x.qty || 1) > 1 ? ' × ' + x.qty : ''}</span><em>${x.price ? YM.rub(x.price * (x.qty || 1)) : 'по запросу'}</em></div>`).join('')
+        + (sum ? `<div class="sent-it"><span></span><span><b>Итого</b></span><em>${YM.rub(sum)}</em></div>` : '');
+    }
+  }
+
+  /* ---------- Расчёт проекта (услуга «под ключ»): своя форма, список КП прикладывается ---------- */
+  const pf = $('#projForm');
+  if (pf) {
+    const att = $('#projKp'), n = YM.kp().length;
+    if (n) att.textContent = 'К заявке приложим ваш список КП: ' + YM.word(n, 'позиция', 'позиции', 'позиций') + '.';
+    pf.addEventListener('submit', e => {
+      e.preventDefault();
+      const st = $('.status', pf);
+      if (pf.contact.value.trim().length < 5) { st.textContent = 'Укажите телефон или почту, чтобы мы могли ответить.'; return; }
+      if (!pf.ok.checked) { st.textContent = 'Отметьте согласие на обработку данных.'; return; }
+      const project = [pf.city.value.trim(), pf.area.value ? pf.area.value + ' м²' : '', pf.stage.value].filter(Boolean).join(', ');
+      YM.send({ type: 'Расчёт проекта', items: YM.kp(), project, contact: pf.contact.value.trim(), from: 'страница «Стоматология под ключ»' });
+      location.href = '/kp/sent/';
+    });
+  }
+
+  /* ---------- Лизинг: примеры платежа ---------- */
+  $$('[data-lease]').forEach(el => { el.textContent = 'от ' + YM.rub(YM.lease(Number(el.dataset.lease))) + '/\u2060мес'; });
+})();
+/* ---------- Шаблоны каталога: фильтр раздела, избранное, галерея и исполнения карточки ----------
+   На Битриксе фильтр делает компонент bitrix:catalog.smart.filter, здесь та же логика в браузере. */
+(function () {
+  const YM = window.YM, $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
+
+  /* избранное: кнопки с data-fav на списке и в карточке */
+  function paintFav() { $$('[data-fav]').forEach(b => { const it = JSON.parse(b.dataset.fav); b.setAttribute('aria-pressed', YM.inFav(it.id) ? 'true' : 'false'); }); }
+  function paintKp() { $$('[data-add]').forEach(b => { const it = JSON.parse(b.dataset.add); const on = YM.inKp(it.id); b.classList.toggle('on', on); if (b.dataset.l) b.lastChild.textContent = on ? 'В списке КП ✓' : b.dataset.l; }); }
+  document.addEventListener('click', e => {
+    const f = e.target.closest('[data-fav]');
+    if (f) { e.preventDefault(); YM.toggleFav(JSON.parse(f.dataset.fav)); }
+  });
+  $$('[data-add]').forEach(b => { b.dataset.l = b.textContent; b.textContent = ''; b.append(document.createTextNode(b.dataset.l)); });
+  addEventListener('ymstore', () => { paintFav(); paintKp(); });
+  paintFav(); paintKp();
+
+  /* ---------- раздел и подборки: фильтр ---------- */
+  const grid = $('#grid');
+  if (grid) {
+    const cards = $$('.kc', grid), form = $('#flt'), cnt = $('#cntT'), more = $('#more'), chosen = $('#chosen'), sort = $('#sort');
+    const PAGE = +grid.dataset.page || 18; let shown = PAGE;
+    const PR = {}; $$('input[name=price]', form).forEach(i => (PR[i.value] = [+i.dataset.min, +i.dataset.max]));
+    const get = () => { const v = {}; $$('input:checked', form).forEach(i => (v[i.name] = v[i.name] || []).push(i.value)); return v; };
+    const fits = (c, v, skip) => Object.keys(v).every(k => {
+      if (k === skip) return true;
+      const d = c.dataset;
+      if (k === 'price') return v[k].some(r => +d.pr > 0 && +d.pr >= PR[r][0] && +d.pr < PR[r][1]);
+      return v[k].some(x => (d[k] || '').split(' ').includes(x));
+    });
+    function run(keep) {
+      const v = get();
+      if (!keep) shown = PAGE;
+      /* сортировка */
+      const s = sort.value, arr = cards.slice().sort((a, b) => s === 'asc' ? a.dataset.pr - b.dataset.pr : s === 'desc' ? b.dataset.pr - a.dataset.pr : a.dataset.rank - b.dataset.rank);
+      arr.forEach(c => grid.appendChild(c));
+      const help = $('.help', grid); if (help) grid.insertBefore(help, arr.filter(c => fits(c, v))[6] || null);
+      let n = 0;
+      arr.forEach(c => { const ok = fits(c, v); if (ok) n++; c.hidden = !ok || n > shown; });
+      $('.empty-f', grid).hidden = !!n;
+      cnt.textContent = YM.word(n, 'модель', 'модели', 'моделей');
+      more.hidden = n <= shown; more.querySelector('span').textContent = Math.min(PAGE, n - shown);
+      /* счётчики у пунктов: сколько будет, если отметить */
+      $$('.fo', form).forEach(l => { const i = $('input', l), k = i.name; const m = cards.filter(c => fits(c, Object.assign({}, v, { [k]: [i.value] }), null) ).length; l.querySelector('small').textContent = m; l.classList.toggle('off', !m && !i.checked); });
+      chosen.innerHTML = $$('input:checked', form).map(i => `<button type="button" data-un="${i.name}:${i.value}">${YM.esc(i.closest('.fo').dataset.t)} ✕</button>`).join('');
+      $('#fgo span').textContent = n;
+    }
+    form.addEventListener('change', () => run());
+    sort.addEventListener('change', () => run(true));
+    chosen.addEventListener('click', e => { const b = e.target.closest('[data-un]'); if (!b) return; const [k, val] = b.dataset.un.split(':'); const i = $(`input[name="${k}"][value="${val}"]`, form); if (i) { i.checked = false; run(); } });
+    $('#freset').addEventListener('click', () => { $$('input:checked', form).forEach(i => (i.checked = false)); run(); });
+    more.addEventListener('click', () => { shown += PAGE; run(true); });
+    /* телефон: фильтр во весь экран */
+    const fb = $('#fbtn'); if (!$('fieldset', form)) fb.hidden = true;
+    fb.addEventListener('click', () => { form.classList.add('open'); document.body.style.overflow = 'hidden'; });
+    $$('[data-fclose]').forEach(b => b.addEventListener('click', () => { form.classList.remove('open'); document.body.style.overflow = ''; grid.scrollIntoView({ block: 'start' }); }));
+    run();
+  }
+
+  /* ---------- карточка: галерея ---------- */
+  const main = $('#pdMain');
+  if (main) {
+    $$('.pd-th [data-src]').forEach(b => b.addEventListener('click', () => { main.src = b.dataset.src; $$('.pd-th [aria-current]').forEach(x => x.removeAttribute('aria-current')); b.setAttribute('aria-current', 'true'); }));
+  }
+
+  /* ---------- карточка: исполнение меняет цену, лизинг и то, что кладём в КП ---------- */
+  const vf = $('#pdVar');
+  if (vf) {
+    const buy = $$('[data-buy]');
+    const set = () => {
+      const i = $('input:checked', vf), it = JSON.parse(i.dataset.item);
+      $$('[data-price]').forEach(el => (el.textContent = it.price ? YM.rub(it.price) : 'Цена по запросу'));
+      $$('[data-lz]').forEach(el => (el.textContent = it.price >= (window.LMIN || 100000) ? 'в лизинг от\u00a0' + YM.rub(YM.lease(it.price)) + '/\u2060мес' : ''));
+      buy.forEach(b => { b.dataset.add = JSON.stringify(it); });
+      $$('[data-fav].pd-fav').forEach(b => { b.dataset.fav = JSON.stringify(it); });
+      paintFav(); paintKp();
+    };
+    vf.addEventListener('change', set); set();
+  }
+
+  /* ---------- карточка: подсветка пункта меню разделов и нижняя панель покупки ---------- */
+  const nav = $('.pd-nav');
+  if (nav && 'IntersectionObserver' in window) {
+    const links = $$('a', nav), io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-40% 0px -55% 0px' });
+    $$('.pd-sec').forEach(s => io.observe(s));
+    const bb = $('.buybar'), box = $('.pd-buy');
+    if (bb && box) new IntersectionObserver(es => bb.classList.toggle('hide', es[0].isIntersecting)).observe(box);
+  }
+})();
+/* ---------- поиск по каталогу: общий движок (04.12.2026) ----------
+   Работает по индексу window.YMS (/assets/ymsearch.js): p — товары, s — разделы, b — бренды.
+   Строка товара: [название, вид, бренд, адрес, превью, цена, фото плитки, страна, код позиции КП, вид для КП, «от», раздел, подраздел].
+   Понимает: окончания («автоклавы», «установок»), бренды кириллицей («стерн вебер», «майрей»),
+   частые синонимы («кт», «кресло», «стерилизатор»), запрос в другой раскладке («fdnjrkfd» → «автоклав»),
+   модель с пробелом или дефисом («s 380», «sw17»). Используют: окно поиска на внутренних страницах,
+   выпадающий поиск главной и страница результатов /search/. */
+(function () {
+  if (window.YMFIND) return;
+  const fold = s => String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/[\u00e0-\u024f]/g, c => c.normalize('NFD')[0]);   /* ä → a, кириллицу («й») не трогаем */
+  /* «s 380», «sw-17» → «s380», «sw17»: модель ищется слитно и раздельно */
+  const glue = s => s.replace(/(^|\s)([a-z]{1,4}) (?=\d)/g, '$1$2');
+  const norm = s => fold(s).replace(/&/g, ' ').replace(/[^a-zа-я0-9]+/g, ' ').trim();
+  const STOP = new Set('для и с со на в во по от до к из под над а или the of'.split(' '));
+  /* бренды и слова кириллицей → как в каталоге */
+  const ALIAS = {
+    'стерн': 'stern', 'штерн': 'stern', 'вебер': 'weber', 'вeбер': 'weber', 'майрей': 'myray', 'майрэй': 'myray', 'мирей': 'myray', 'майрай': 'myray',
+    'кастеллини': 'castellini', 'кастелини': 'castellini', 'каво': 'kavo', 'нск': 'nsk', 'мелаг': 'melag', 'меркурий': 'mercury', 'меркури': 'mercury',
+    'дюрр': 'durr', 'дюр': 'durr', 'дрегер': 'drager', 'драгер': 'drager', 'лайфдент': 'lifedent', 'ревилайн': 'revyline', 'эйтис': 'eighteeth',
+    'восон': 'woson', 'вузон': 'woson', 'сирона': 'sirona', 'дентсплай': 'dentsply', 'генорей': 'genoray', 'генорэй': 'genoray', 'ромакс': 'romax',
+    'эком': 'ekom', 'евронда': 'euronda', 'эуронда': 'euronda', 'хакори': 'hakori', 'миндрей': 'mindray', 'антос': 'anthos', 'ватек': 'vatech',
+    'ватеч': 'vatech', 'зумакс': 'zumax', 'руньес': 'runyes', 'раньес': 'runyes', 'саешин': 'saeshin', 'каттани': 'cattani', 'катани': 'cattani',
+    'моком': 'mocom', 'карестрим': 'carestream', 'кэрстрим': 'carestream', 'морита': 'morita', 'ньютом': 'newtom', 'цейс': 'zeiss',
+    'цейсс': 'zeiss', 'вудпекер': 'woodpecker', 'планмека': 'planmeca', 'актеон': 'acteon', 'медит': 'medit', 'филипс': 'philips', 'ультрадент': 'ultradent',
+    'эмс': 'ems', 'гиперион': 'hyperion', 'хиперион': 'hyperion', 'скема': 'skema', 'эскема': 'skema', 'зен': 'zen', 'пана': 'pana', 'макс': 'max',
+    'шайнинг': 'shining', 'медерго': 'medergo', 'бова': 'bowa', 'аджакс': 'ajax', 'аякс': 'ajax', 'тоси': 'tosi', 'шиллер': 'schiller',
+    'ойропа': 'europa', 'европа': 'europa', 'мастерторк': 'mastertorque', 'мастер': 'master', 'лакс': 'lux', 'люкс': 'lux',
+  };
+  /* синонимы: слово находит товар, если в нём есть любое из перечисленного */
+  const SYN = {
+    'кт': ['томограф', 'кт'], 'клкт': ['томограф', 'клкт'], '3д': ['3d', 'томограф'], 'кресло': ['установк', 'кресл'], 'юнит': ['установк'],
+    'стерилизатор': ['автоклав', 'стерилизатор'], 'бормашина': ['микромотор', 'установк'], 'турбина': ['турбин'], 'опг': ['ортопантомограф'],
+    'пантомограф': ['ортопантомограф', 'пантомограф'], 'панорамный': ['ортопантомограф', 'панорам'], 'визиограф': ['радиовизиограф', 'визиограф'],
+    'слюноотсос': ['аспирац', 'слюноотсос'], 'отсос': ['аспирац', 'отсасыват'], 'сканер': ['сканер'], 'лупы': ['луп'], 'лупа': ['луп'],
+    'скалер': ['скалер'], 'эндомотор': ['эндомотор'], 'компрессор': ['компрессор'], 'рентген': ['рентген', 'томограф', 'ортопантомограф', 'визиограф'],
+  };
+  const EN = 'qwertyuiop[]asdfghjkl;\'zxcvbnm,.`', RU = 'йцукенгшщзхъфывапролджэячсмитьбюё';
+  const swap = (s, a, b) => s.split('').map(ch => { const i = a.indexOf(ch); return i < 0 ? ch : b[i]; }).join('');
+  const stem = w => /\d/.test(w) || w.length <= 4 ? w : w.slice(0, Math.max(4, Math.ceil(w.length * 0.75)));
+
+  let SRC = null, ROWS = [];
+  function load() {
+    const S = window.YMS; if (!S || S === SRC) return; SRC = S;
+    ROWS = (S.p || []).map((r, i) => {
+      const nm = norm(r[0]), all = glue(norm([r[0], r[1], r[2], r[11] || ''].join(' ')));
+      return { r, i, nm: ' ' + glue(nm) + ' ' + nm + ' ', kind: ' ' + norm(r[1] + ' ' + (r[11] || '')) + ' ', all: ' ' + all + ' ' + norm([r[0], r[2]].join(' ')) + ' ', brand: fold(r[2]) };
+    });
+  }
+  /* слово запроса → варианты, любой из которых должен найтись */
+  function alts(w) {
+    if (ALIAS[w]) return [ALIAS[w]];   /* бренд кириллицей: ищем только латинское написание, иначе «стерн» найдёт «стерилизацию» */
+    const out = new Set([w]);
+    (SYN[w] || SYN[stem(w)] || []).forEach(x => out.add(x));
+    Object.keys(SYN).forEach(k => { if (k.length > 4 && w.length > 4 && stem(w) === stem(k)) SYN[k].forEach(x => out.add(x)); });
+    return [...out].map(stem);
+  }
+  /* насколько хорошо слово находится в тексте: 3 — целое слово, 2 — начало слова, 1 — внутри модели (цифры) */
+  function hit(text, a) {
+    let best = 0;
+    for (const s of a) {
+      if (text.includes(' ' + s + ' ')) return 3;
+      if (text.includes(' ' + s)) best = Math.max(best, 2);
+      else if (/\d/.test(s) && s.length > 1 && text.includes(s)) best = Math.max(best, 1);
+    }
+    return best;
+  }
+  const PRIO = { 'stern weber': 3, 'myray': 2, 'castellini': 1 };
+  function run(q) {
+    const words = glue(norm(q)).split(' ').filter(w => w && !STOP.has(w));
+    const sig = words.filter(w => w.length > 1 || /\d/.test(w));
+    const use = (sig.length ? sig : words);
+    if (!use.length) return null;
+    const A = use.map(alts), wantAnthos = use.some(w => w.startsWith('anth') || w.startsWith('антос'));
+    const scored = [];
+    for (const x of ROWS) {
+      let s = 0, n = 0, inName = 0, inKind = 0;
+      A.forEach(a => { const h = hit(x.all, a); if (h) { n++; s += h; if (hit(x.nm, a)) inName++; if (hit(x.kind, a)) inKind++; } });
+      /* вид товара важнее упоминания в названии: «установка» — сначала установки, а не компрессоры «для установок» */
+      if (n) scored.push({ x, n, s: s + inName * 2 + inKind * 3 });
+    }
+    const full = scored.filter(o => o.n === A.length);
+    const list = full.length ? full : (A.length > 1 ? scored.filter(o => o.n >= A.length - 1) : []);
+    list.sort((a, b) => b.n - a.n || b.s - a.s
+      || (b.x.r[5] > 0) - (a.x.r[5] > 0)
+      || (!wantAnthos && ((a.x.brand === 'anthos') - (b.x.brand === 'anthos')))
+      || (PRIO[b.x.brand] || 0) - (PRIO[a.x.brand] || 0)
+      || a.x.i - b.x.i);
+    const ok = name => { const t = ' ' + norm(name) + ' '; return A.every(a => hit(t, a)); };
+    const S = SRC || { s: [], b: [] };
+    return { prods: list.map(o => o.x.r), partial: !full.length && list.length > 0, words: use,
+             secs: (S.s || []).filter(r => ok(r[0])).slice(0, 6), brands: (S.b || []).filter(r => ok(r[0])).slice(0, 4) };
+  }
+  /* поиск с подстраховкой: если ничего нет, пробуем другую раскладку */
+  function find(q) {
+    load();
+    const r = run(q); if (!r) return null;
+    if (r.prods.length || r.secs.length || r.brands.length) return Object.assign(r, { q });
+    const f = fold(q), alt = /[a-z]/.test(f) && !/[а-я]/.test(f) ? swap(f, EN, RU) : /[а-я]/.test(f) && !/[a-z]/.test(f) ? swap(f, RU, EN) : '';
+    if (alt) { const r2 = run(alt); if (r2 && (r2.prods.length || r2.secs.length || r2.brands.length)) return Object.assign(r2, { q: alt, fixed: true }); }
+    return Object.assign(r, { q });
+  }
+  /* запрос в другой раскладке для поиска главной (у неё своя выдача) */
+  function fix(q) {
+    load(); const r = run(q); if (r && (r.prods.length || r.secs.length || r.brands.length)) return q;
+    const x = find(q); return x && x.fixed ? x.q : q;
+  }
+  window.YMFIND = { find, fix, norm, alts, hit, stem, ready: () => { load(); return ROWS.length > 0; } };
+})();
+/* ---------- Новый сайт: меню каталога, поиск, сцена раздела, фильтр брендов по стране ----------
+   На Битриксе: меню каталога — bitrix:menu (шаблон yarmed_mega), поиск — bitrix:search.title. */
+(function () {
+  const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
+  const YM = window.YM;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- меню каталога ---------- */
+  const mega = $('#mega'), mbtn = $('#megaBtn');
+  if (mega && window.YMMEGA && !mega.children.length) mega.innerHTML = window.YMMEGA;
+  if (mega) {
+    const open = on => { mega.hidden = !on; mbtn && mbtn.setAttribute('aria-expanded', on ? 'true' : 'false'); document.body.classList.toggle('mg-open', on); };
+    // 03.12.2026: на компьютере кнопка «Каталог» открывает блок как на главной (#cdrop), панель #mega остаётся для телефона
+    const cd = $('#cdrop');
+    // 03.12.2026 (Илья): и на компьютере, и на телефоне каталог открывается как на главной: разделы с фото и ценами (#cdrop)
+    const openCd = on => { cd.hidden = !on; mbtn && mbtn.setAttribute('aria-expanded', on ? 'true' : 'false'); document.body.classList.toggle('cd-open', on); if (on) cd.scrollTop = 0; };
+    if (cd) {
+      const tog = e => { e.preventDefault(); e.stopPropagation(); openCd(cd.hidden); };
+      mbtn && mbtn.addEventListener('click', tog);
+      $$('[data-mega]').forEach(b => b.addEventListener('click', tog));
+      $$('[data-cd-close]', cd).forEach(b => b.addEventListener('click', () => openCd(false)));
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && !cd.hidden) { openCd(false); mbtn && mbtn.focus(); } });
+      document.addEventListener('click', e => { if (e.isTrusted && !cd.hidden && !e.target.closest('#cdrop')) openCd(false); });
+    } else {
+      mbtn && mbtn.addEventListener('click', () => open(mega.hidden));
+      $$('[data-mega]').forEach(b => b.addEventListener('click', () => { open(mega.hidden); scrollTo({ top: 0 }); }));
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !mega.hidden) open(false); });
+    document.addEventListener('click', e => { if (!mega.hidden && !e.target.closest('#mega, #megaBtn, [data-mega]')) open(false); });
+    const show = i => { $$('.mg-i', mega).forEach(a => a.toggleAttribute('aria-current', a.dataset.pane === i)); $$('.mg-p', mega).forEach(p => (p.hidden = p.dataset.p !== i)); };
+    $$('.mg-i', mega).forEach(a => {
+      a.addEventListener('mouseenter', () => { if (matchMedia('(min-width: 1024px)').matches) show(a.dataset.pane); });
+      a.addEventListener('focus', () => show(a.dataset.pane));
+    });
+  }
+
+  /* ---------- поиск по каталогу ---------- */
+  const dlg = $('#srch'), q = $('#srchQ'), res = $('#srchRes'), hint = $('#srchHint');
+  let S = { p: [], s: [], b: [] }, P = [];
+  const norm = s => String(s).toLowerCase().replace(/ё/g, 'е').replace(/[^a-zа-я0-9]+/g, ' ').trim();
+  const ymsUse = () => { if (window.YMS && S !== window.YMS) { S = window.YMS; P = S.p.map(r => ({ r, k: norm(r[0] + ' ' + r[1] + ' ' + r[2]) })); } };
+  const ymsLoad = () => {   /* индекс каталога грузится, только когда открывают поиск (skorost.py) */
+    ymsUse(); if (window.YMS || ymsLoad.on || !dlg || !dlg.dataset.idx) return; ymsLoad.on = 1;
+    const el = document.createElement('script'); el.src = dlg.dataset.idx; el.async = true;
+    el.onload = () => { ymsUse(); if (q && q.value) draw(); }; el.onerror = () => { ymsLoad.on = 0; };
+    document.head.appendChild(el);
+  };
+  function find(text) {
+    ymsLoad();
+    const words = norm(text).split(' ').filter(Boolean);
+    if (!words.length) return null;
+    /* 04.12.2026: общий движок поиска (/assets/ymfind.js): окончания, бренды кириллицей, раскладка */
+    if (window.YMFIND && window.YMS) { const r = window.YMFIND.find(text); return { secs: r.secs.slice(0, 4), brands: r.brands.slice(0, 3), prods: r.prods.slice(0, 7), total: r.prods.length, q: r.q, fixed: r.fixed }; }
+    const hit = k => words.every(w => k.includes(w));
+    const secs = S.s.filter(r => hit(norm(r[0]))).slice(0, 4), brands = S.b.filter(r => hit(norm(r[0]))).slice(0, 3);
+    const prods = P.filter(x => hit(x.k)).slice(0, 8).map(x => x.r);
+    return { secs, brands, prods, total: P.filter(x => hit(x.k)).length };
+  }
+  function draw() {
+    const r = find(q.value);
+    hint.hidden = !!r;
+    if (!r) { res.innerHTML = ''; return; }
+    if (!r.secs.length && !r.brands.length && !r.prods.length) { res.innerHTML = `<p class="sr-none">Ничего не нашли по «${YM.esc(q.value)}». Напишите модель иначе или <button type="button" data-contact>спросите менеджера</button>: подберём аналог.</p>`; return; }
+    const chips = r.brands.map(b => `<a class="sr-chip b" href="${b[1]}">${YM.esc(b[0])}</a>`).concat(r.secs.map(s => `<a class="sr-chip" href="${s[1]}">${YM.esc(s[0])}</a>`)).join('');
+    res.innerHTML = (chips ? `<div class="sr-chips">${chips}</div>` : '') + `<div class="sr-list">` + r.prods.map(p => `<a class="sr-p" href="${p[3]}">${p[4] ? `<img src="${p[4]}" alt="" loading="lazy">` : '<span></span>'}<span><b>${YM.esc(p[0])}</b><small>${YM.esc(p[2] || '')}, ${YM.esc(p[1])}</small></span><em>${p[5] ? YM.rub(p[5]) : 'по запросу'}</em></a>`).join('') + `</div>` + (r.fixed ? `<p class="sr-more">Показаны результаты по запросу «${YM.esc(r.q)}»</p>` : '')
+      + `<a class="sr-all" href="/search/?q=${encodeURIComponent(q.value.trim())}"><b>${r.total > r.prods.length ? 'Все результаты: ' + r.total : 'Открыть результаты списком'}</b><span>с ценами и фильтром по виду</span></a>`;
+  }
+  if (dlg) {
+    $$('[data-search]').forEach(b => b.addEventListener('pointerenter', ymsLoad, { once: true }));
+    $$('[data-search]').forEach(b => b.addEventListener('click', () => { ymsLoad(); dlg.showModal(); setTimeout(() => q.focus(), 30); }));
+    dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); if (e.target.closest('[data-contact]')) dlg.close(); });
+    q.addEventListener('input', draw);
+    /* Enter: страница результатов со всеми найденными моделями */
+    q.addEventListener('keydown', e => { if (e.key === 'Enter' && q.value.trim()) { e.preventDefault(); location.href = '/search/?q=' + encodeURIComponent(q.value.trim()); } });
+    $$('button', hint).forEach(b => b.addEventListener('click', () => { q.value = b.textContent; draw(); q.focus(); }));
+  }
+
+  /* ---------- сцена на первом экране раздела: передний план сменяется сам, лёгкий параллакс ---------- */
+  $$('[data-stage]').forEach(st => {
+    const items = $$('.st-i', st); if (items.length < 2) { items.forEach(i => i.classList.add('front')); return; }
+    let cur = 0, t;
+    const cap = $('.st-tag', st);
+    const set = i => {
+      cur = i; items.forEach((el, j) => { const pos = (j - i + items.length) % items.length; el.dataset.pos = pos; });
+      if (cap && cap.getAttribute('href') !== items[i].getAttribute('href')) {
+        cap.classList.add('swap');
+        setTimeout(() => { cap.href = items[i].getAttribute('href'); cap.querySelector('b').textContent = items[i].dataset.cap; cap.querySelector('span').textContent = items[i].dataset.pr; cap.classList.remove('swap'); }, 250);
+      }
+    };
+    set(0);
+    const go = () => { t = setTimeout(() => { set((cur + 1) % items.length); go(); }, 4200); };
+    if (!reduce) go();
+    items.forEach((el, j) => el.addEventListener('mouseenter', () => { clearTimeout(t); set(j); }));
+    st.addEventListener('mouseleave', () => { if (!reduce) { clearTimeout(t); go(); } });
+    if (!reduce) st.addEventListener('pointermove', e => { const r = st.getBoundingClientRect(); st.style.setProperty('--mx', ((e.clientX - r.left) / r.width - 0.5).toFixed(3)); st.style.setProperty('--my', ((e.clientY - r.top) / r.height - 0.5).toFixed(3)); });
+  });
+
+  /* ---------- 03.12.2026 верх раздела «по кругу»: модели сами сдвигаются по кольцу, листаются пальцем ----------
+     Передняя карточка открывает товар, боковая сначала выезжает вперёд. ?hero=lenta: те же карточки лентой,
+     ?pauza=1000: другая пауза между шагами (мс). Автопрокрутка стоит, пока блок не виден, под курсором и после касания. */
+  $$('[data-orb]').forEach(orb => {
+    const ring = $('.orb-ring', orb), cards = $$('.orb-c', orb), dots = $$('.orb-d', orb), n = cards.length;
+    if (n < 2) return;
+    const qs = new URLSearchParams(location.search);
+    const mode = orb.dataset.mode = qs.get('hero') === 'lenta' ? 'lenta' : 'krug';
+    const HOLD = Math.min(8000, Math.max(500, +qs.get('pauza') || 1700)), MOVE = 700, IDLE = 5000;
+    orb.style.setProperty('--hold', HOLD + 'ms');
+    let a = 0, from = 0, to = 0, t0 = 0, raf = 0, spr = 0, timer = 0, W = 0, H = 0, CW = 0, seen = true, idleUntil = 0;
+    let drag = false, moved = false, pid = null, sx = 0, sy = 0, sa = 0, lx = 0, lt = 0, vx = 0;
+    const ease = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+    const memo = cards.map(() => ({}));
+    let pend = 0;
+    const placeSoon = () => { if (!pend) pend = requestAnimationFrame(() => { pend = 0; place(); }); };
+    const mod = i => ((i % n) + n) % n;
+    const near = d => { d = mod(d); return d > n / 2 ? d - n : d; };
+    const radius = () => Math.min(W * .37, CW * 1.05);
+    const step = () => mode === 'krug' ? radius() * .9 : CW + 14;
+    const measure = () => { W = ring.clientWidth; H = ring.clientHeight; CW = cards[0].offsetWidth; };
+    const place = () => {
+      const R = radius();
+      for (let i = 0; i < n; i++) {
+        let r = mod(i - a); if (r > n / 2) r -= n;
+        let x, y, s, o, f, t, ry = 0;
+        if (mode === 'krug') {
+          const th = r * 2 * Math.PI / n, c = Math.cos(th);
+          // 03.12.2026 (Илья): кольцо наклонено, дальние карточки выглядывают сверху, справа чуть ниже, чем слева
+          f = (c + 1) / 2; x = Math.sin(th) * R; y = -(1 - c) * H * .15 + Math.sin(th) * H * .035; ry = -Math.sin(th) * 30;
+          s = 1 / (1 + .62 * (1 - c)); o = .5 + .5 * Math.pow(f, .7); t = Math.max(0, Math.min(1, 1.9 - Math.abs(r)));   // дальние меньше и выше
+        } else {
+          const ar = Math.abs(r);
+          f = 1 - Math.min(ar, 1); x = r * (CW + 14); y = 0; s = 1 - .08 * Math.min(ar, 1); o = ar > 1.5 ? Math.max(0, 1 - (ar - 1.5) * 2) : 1; t = 1;
+        }
+        const el = cards[i], m = memo[i];      // в кадре меняем только transform и opacity; остальное, когда правда изменилось
+        el.style.transform = `translate3d(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px), 0) perspective(900px) rotateY(${ry.toFixed(1)}deg) scale(${s.toFixed(3)})`;
+        const os = o.toFixed(2); if (m.o !== os) { el.style.opacity = os; m.o = os; }
+        const z = 10 + Math.round(f * 20); if (m.z !== z) { el.style.zIndex = z; m.z = z; }
+        const ts = (Math.round(t * 5) / 5).toFixed(1); if (m.t !== ts) { el.style.setProperty('--t', ts); m.t = ts; }
+      }
+      const cur = mod(Math.round(a));
+      dots.forEach((d, j) => d.classList.toggle('on', j === cur));
+    };
+    const stop = () => { clearTimeout(timer); orb.classList.remove('run'); };
+    const schedule = () => {
+      stop();
+      if (reduce || !seen || drag || raf) return;
+      const wait = idleUntil - Date.now();
+      if (wait > 0) { timer = setTimeout(schedule, wait); return; }
+      void orb.offsetWidth; orb.classList.add('run');          // полоска у точки: сколько до следующего шага
+      timer = setTimeout(() => go(Math.round(to) + 1), HOLD);
+    };
+    const tick = now => {
+      const p = Math.min(1, (now - t0) / MOVE);
+      a = from + (to - from) * ease(p); place();
+      if (p < 1) raf = requestAnimationFrame(tick); else { raf = 0; a = to; schedule(); }
+    };
+    const go = target => {
+      stop(); cancelAnimationFrame(raf); raf = 0; if (spr) { cancelAnimationFrame(spr); spr = 0; }
+      from = a; to = target;
+      if (reduce) { a = to; place(); return; }
+      t0 = performance.now(); raf = requestAnimationFrame(tick);
+    };
+    const user = () => { idleUntil = Date.now() + IDLE; };
+    const front = () => mod(Math.round(a));
+
+    /* 03.12.2026 (Илья): палец — карточки идут за пальцем 1:1, лёгкий флик листает (с инерцией, до 3 моделей),
+       отпустил — пружина доводит до ближайшей карточки, продолжая скорость пальца, без рывка и остановки.
+       Касание сразу ставит автоповорот на паузу (IDLE после жеста), вертикальная прокрутка страницы не мешает. */
+    let sv = 0, st = 0, caught = false;
+    const samples = [];
+    const halt = () => { cancelAnimationFrame(raf); raf = 0; cancelAnimationFrame(spr); spr = 0; };
+    const spring = (target, v0) => {                 // v0 — скорость в карточках за мс
+      stop(); halt(); to = target; sv = v0 * 1000; st = performance.now();
+      if (reduce) { a = to; place(); schedule(); return; }
+      const K = 210, C = 2 * Math.sqrt(K) * .92;     // почти критическое затухание: мягко, без отскока
+      const f = now => {
+        let dt = Math.min(.05, (now - st) / 1000); st = now;
+        while (dt > 0) { const h = Math.min(dt, 1 / 240); sv += (-K * (a - to) - C * sv) * h; a += sv * h; dt -= h; }
+        if (Math.abs(a - to) < .0015 && Math.abs(sv) < .02) { a = to; place(); spr = 0; schedule(); return; }
+        place(); spr = requestAnimationFrame(f);
+      };
+      spr = requestAnimationFrame(f);
+    };
+    const velocity = () => {                         // по последним ~100 мс, а не по одному событию: флик читается ровно
+      const now = performance.now();
+      while (samples.length > 1 && now - samples[0][1] > 100) samples.shift();
+      if (samples.length < 2) return 0;
+      const [x0, t0_] = samples[0], [x1, t1] = samples[samples.length - 1];
+      return t1 - t0_ > 0 ? (x1 - x0) / (t1 - t0_) : 0;
+    };
+    ring.addEventListener('pointerdown', e => {
+      if (e.button > 0 || e.pointerType === 'mouse') return;   // мышь кольцо не тянет: на компьютере только стрелки, точки и клик по карточке
+      pid = e.pointerId; sx = lx = e.clientX; sy = e.clientY; vx = 0; lt = performance.now();
+      drag = true; moved = false; samples.length = 0; samples.push([e.clientX, lt]);
+      stop(); user();
+      caught = !!(raf || spr) && Math.abs(a - Math.round(a)) > .02;
+      if (raf || spr) { halt(); a = Math.round(a * 1000) / 1000; }   // поймали на ходу — карточки замирают под пальцем, касание ничего не открывает
+      sa = a;
+    });
+    ring.addEventListener('pointermove', e => {
+      if (!drag || e.pointerId !== pid) return;
+      const dx = e.clientX - sx;
+      if (!moved) {
+        if (Math.abs(dx) < 6 && Math.abs(e.clientY - sy) < 6) return;
+        if (Math.abs(e.clientY - sy) > Math.abs(dx)) { drag = false; if (Math.round(a) !== a) spring(Math.round(a), 0); else schedule(); return; }   // вертикальная прокрутка страницы
+        moved = true; halt(); sa = a; sx = e.clientX;
+        try { ring.setPointerCapture(pid); } catch (err) {}
+      }
+      const now = performance.now(); lx = e.clientX; lt = now; samples.push([e.clientX, now]); if (samples.length > 20) samples.shift();
+      a = sa - (e.clientX - sx) / step(); placeSoon();
+    });
+    const end = e => {
+      if (!drag || (e && e.pointerId !== pid)) return;
+      drag = false;
+      if (e) samples.push([e.clientX, performance.now()]);
+      if (!moved) { if (Math.round(a) !== a) spring(Math.round(a), 0); else schedule(); return; }
+      const v = -velocity() / step();                // карточек за мс; плюс — вперёд
+      const proj = a + v * 260;                      // куда «докатится» по инерции
+      let k = Math.round(proj);
+      if (k === Math.round(sa) && Math.abs(v) > .0012) k += v > 0 ? 1 : -1;   // лёгкий флик тоже листает
+      k = Math.max(Math.round(sa) - 3, Math.min(Math.round(sa) + 3, k));
+      user(); spring(k, v);
+    };
+    ring.addEventListener('pointerup', end);
+    ring.addEventListener('pointercancel', e => { if (!drag || e.pointerId !== pid) return; drag = false; user(); spring(Math.round(a), moved ? -velocity() / step() : 0); });
+    let mouse = false;   // наведение мышью движение не останавливает (Илья, 03.12.2026)
+    ring.addEventListener('pointerdown', e => { mouse = e.pointerType === 'mouse'; }, true);
+    cards.forEach((c, j) => {
+      c.addEventListener('dragstart', e => e.preventDefault());
+      c.addEventListener('click', e => {
+        if (moved || caught) { e.preventDefault(); moved = false; caught = false; return; }
+        if (j !== front() && !mouse) { e.preventDefault(); user(); go(Math.round(a) + near(j - front())); }   // мышью сразу открывается та карточка, по которой кликнули
+      });
+      c.addEventListener('focus', () => { if (c.matches(':focus-visible') && j !== front()) { user(); go(Math.round(a) + near(j - front())); } });
+    });
+    $$('.orb-ar', orb).forEach(b => b.addEventListener('click', () => { user(); go(Math.round(raf ? to : a) + +b.dataset.d); }));
+    dots.forEach((d, j) => d.addEventListener('click', () => { user(); go(Math.round(a) + near(j - front())); }));
+    orb.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); user(); go(Math.round(raf ? to : a) + (e.key === 'ArrowRight' ? 1 : -1)); }
+    });
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => { seen = es[0].isIntersecting; if (seen) schedule(); else stop(); }, { threshold: .4 }).observe(ring);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else schedule(); });
+    addEventListener('resize', () => { measure(); place(); });
+    measure(); place(); schedule();
+  });
+
+  /* ---------- бренды: фильтр по стране ---------- */
+  const chips = $('#bchips');
+  if (chips) chips.addEventListener('click', e => {
+    const b = e.target.closest('[data-c]'); if (!b) return;
+    $$('.chip', chips).forEach(x => x.classList.toggle('on', x === b));
+    $$('.bgrid .bc').forEach(c => (c.hidden = b.dataset.c && c.dataset.country !== b.dataset.c));
+  });
+
+  /* ---------- формы заявок (ремонт, лицензия, вопрос): на Битриксе bitrix:form.result.new, после отправки «Запрос отправлен» ---------- */
+  $$('form[data-req]').forEach(f => f.addEventListener('submit', e => {
+    e.preventDefault();
+    const st = $('.status', f), c = f.contact;
+    c.classList.remove('bad');
+    if (c.value.trim().length < 5) { c.classList.add('bad'); st.textContent = 'Укажите телефон, чтобы мы могли ответить.'; c.focus(); return; }
+    if (!f.ok.checked) { st.textContent = 'Отметьте согласие на обработку данных.'; return; }
+    const what = $$('input:not([type=checkbox]):not([name=contact]), select, textarea', f).map(i => i.value.trim()).filter(Boolean).join('; ');
+    YM.send({ type: f.dataset.req, items: [], what, contact: c.value.trim(), from: document.title.split(' | ')[0] });
+    location.href = '/kp/sent/';
+  }));
+
+  /* ---------- калькулятор лизинга: модель лизинговой компании-партнёра (сверено 19.11.2026, см. tekst/otvety.py) ----------
+     платёж = (цена − аванс) × (1 / срок + месячное удорожание), с НДС; экономия по налогам до 1/3 суммы договора */
+  $$('[data-calc]').forEach(box => {
+    const inp = n => $(`input[name=${n}]`, box), put = (n, v) => $$(`[data-o=${n}]`, box).forEach(o => (o.textContent = v));
+    const k = +box.dataset.rate || 0.014152;
+    const calc = () => {
+      const price = +inp('price').value, adv = +inp('adv').value / 100, term = +inp('term').value;
+      const pay = Math.round(price * (1 - adv) * (1 / term + k)), total = pay * term + price * adv, tax = total / 3;
+      put('price', YM.rub(price)); put('adv', Math.round(adv * 100) + ' %'); put('term', term + ' мес.');
+      put('pay', YM.rub(pay)); put('advr', YM.rub(price * adv)); put('total', YM.rub(total)); put('tax', YM.rub(tax)); put('cost', YM.rub(total - tax));
+      $$('.cl-pick button', box).forEach(b => b.classList.toggle('on', +b.dataset.p === price));
+    };
+    $$('input', box).forEach(i => i.addEventListener('input', calc));
+    $$('.cl-pick button', box).forEach(b => b.addEventListener('click', () => { inp('price').value = b.dataset.p; calc(); }));
+    calc();
+  });
+
+  /* ---------- ленты: стрелки на компьютере ---------- */
+  $$('.hrail, .rail').forEach(r => {
+    if (r.scrollWidth <= r.clientWidth + 8) return;
+    const w = document.createElement('div'); w.className = 'rail-nav';
+    w.innerHTML = '<button type="button" aria-label="Назад">‹</button><button type="button" aria-label="Вперёд">›</button>';
+    r.after(w);
+    const [a, b] = w.children;
+    a.addEventListener('click', () => r.scrollBy({ left: -r.clientWidth * 0.8, behavior: reduce ? 'auto' : 'smooth' }));
+    b.addEventListener('click', () => r.scrollBy({ left: r.clientWidth * 0.8, behavior: reduce ? 'auto' : 'smooth' }));
+  });
+})();
+
+/* 26.11.2026: ролик производителя открывается по клику, без загрузки YouTube заранее.
+   04.12.2026: ролик со своего сервера (data-mp4) играет обычным плеером браузера */
+document.addEventListener('click', function (e) {
+  var m = e.target.closest && e.target.closest('[data-mp4]');
+  if (m) {
+    var v = document.createElement('video');
+    v.src = m.getAttribute('data-mp4'); v.controls = true; v.autoplay = true; v.playsInline = true; v.preload = 'auto';
+    var im = m.querySelector('img'); if (im) v.poster = im.getAttribute('src');
+    v.setAttribute('aria-label', m.getAttribute('aria-label') || 'Видео');
+    m.replaceWith(v); var pr = v.play && v.play(); if (pr && pr.catch) pr.catch(function () {});
+    return;
+  }
+  var b = e.target.closest && e.target.closest('[data-yt]');
+  if (!b) return;
+  var f = document.createElement('iframe');
+  f.src = 'https://www.youtube-nocookie.com/embed/' + b.getAttribute('data-yt') + '?autoplay=1&rel=0';
+  f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  f.allowFullscreen = true;
+  f.title = b.getAttribute('aria-label') || 'Видео';
+  b.replaceWith(f);
+});
+
+/* 03.12.2026: уведомление о cookie (один раз, запоминается в браузере) */
+function ymCkb() {
+  var b = document.getElementById('ckb'); if (!b) return;
+  var seen = false; try { seen = localStorage.getItem('ym_ckb') === '1'; } catch (e) {}
+  if (!seen) b.hidden = false;
+  var ok = document.getElementById('ckbOk');
+  if (ok) ok.addEventListener('click', function () { b.hidden = true; try { localStorage.setItem('ym_ckb', '1'); } catch (e) {} });
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ymCkb); else setTimeout(ymCkb, 0);
+
+/* ---------- 03.12.2026 (Илья): избранное и список КП — «Запросить КП» и «Отправить себе на почту» ---------- */
+(function () {
+  const YM = window.YM; if (!YM) return;
+  const req = document.getElementById('favReq');
+  if (req) req.addEventListener('click', () => { YM.addKp(YM.fav()); });   // всё избранное в список КП, дальше обычная форма запроса
+  const sync = () => {
+    const f = document.getElementById('favMail'), k = document.getElementById('kpMail');
+    if (f) f.hidden = !YM.fav().length;
+    if (k) k.hidden = !YM.kp().length;
+  };
+  addEventListener('ymstore', sync); sync();
+})();
+
+/* 03.12.2026 (Илья): поиск на телефоне статичный: результаты не ездят вбок, список кончается над клавиатурой и при вводе начинается сверху */
+(() => {
+  const mq = matchMedia('(max-width: 960px)'), vv = window.visualViewport;
+  const drops = () => [...document.querySelectorAll('.hx3 .hx-drop, .hx-search.open .hx-drop, #srchRes')].filter(d => d.offsetParent);
+  const fit = () => {
+    if (!mq.matches) return;
+    const bottom = vv ? vv.height + vv.offsetTop : innerHeight;
+    drops().forEach(d => { const top = d.getBoundingClientRect().top; d.style.maxHeight = Math.max(160, Math.round(bottom - top - 10)) + 'px'; });
+  };
+  document.addEventListener('input', e => {
+    if (!mq.matches || !e.target.closest('.hx-search, #srch')) return;
+    requestAnimationFrame(() => { drops().forEach(d => { d.scrollTop = 0; d.scrollLeft = 0; }); fit(); });
+  }, true);
+  document.addEventListener('focusin', e => { if (e.target.closest && e.target.closest('.hx-search, #srch')) { fit(); setTimeout(fit, 400); } });
+  if (vv) { vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); }
+})();
+
+/* 03.12.2026 (Илья): «Как выбрать» на телефоне — стопка карточек: отступ под шапку, нижняя карточка чуть уменьшается, когда на неё наезжает следующая */
+(() => {
+  const lists = [...document.querySelectorAll('.choose2, .steps, .ok-val-g, .ok-cards')];
+  if (!lists.length) return;
+  const mq = matchMedia('(max-width: 760px)');
+  let raf = 0;
+  const top = () => {
+    const h = document.querySelector('header.hdr, .hdr, header');
+    const b = h ? Math.max(0, h.getBoundingClientRect().bottom) : 0;
+    document.documentElement.style.setProperty('--stk-top', Math.round(b + 12) + 'px');
+  };
+  const run = () => {
+    raf = 0;
+    lists.forEach(ol => {
+      const li = [...ol.children];
+      li.forEach((x, i) => {
+        const n = li[i + 1];
+        const on = (ol.matches('.ok-val-g, .ok-cards') ? matchMedia('(max-width: 600px)').matches : mq.matches) && n && n.getBoundingClientRect().top < x.getBoundingClientRect().bottom - 24;
+        x.classList.toggle('under', !!on);
+      });
+    });
+  };
+  const ask = () => { if (!raf) raf = requestAnimationFrame(run); };
+  top(); run();
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', () => { top(); ask(); });
+})();
+
+/* 04.12.2026 (Илья): в списке КП товар убирается не мгновенно — карточка краснеет, «Убрано из КП», затем плавно сжимается */
+(() => {
+  const busy = new Set();
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.kpi [data-rm], .kpi [data-q="-1"]');
+    if (!b || !window.YM || !YM.kp) return;
+    const row = b.closest('.kpi'), id = row.dataset.id, x = YM.kp().find(i => i.id === id);
+    if (!x) return;
+    if (b.matches('[data-q]') && (x.qty || 1) > 1) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    if (busy.has(id)) return; busy.add(id);
+    row.style.maxHeight = row.offsetHeight + 'px';
+    row.classList.add('rm-go');
+    requestAnimationFrame(() => row.classList.add('rm-1'));
+    setTimeout(() => row.classList.add('rm-2'), 650);
+    setTimeout(() => { busy.delete(id); YM.removeKp(id); }, 1400);
+  }, true);
+})();
+
+/* Вёрстка 03.12.2026: если длинное слово не влезло в свою плитку или строку, только этому элементу
+   включаем перенос по слогам (класс ym-hy), остальные заголовки переносятся по словам как обычно.
+   Проверяется заново после загрузки шрифтов, поворота экрана и кликов (раскрытие панелей). */
+(function () {
+  var SKIP = /^(SCRIPT|STYLE|SVG|IMG|INPUT|TEXTAREA|SELECT|OPTION|VIDEO|PICTURE|SOURCE|BR|USE|PATH|IFRAME)$/i;
+  function clear(s) { return s === 'rgba(0, 0, 0, 0)' || s === 'transparent'; }
+  // ближайшая видимая рамка: фон, граница или обрезка; в прокручиваемой ленте и в скрытой панели не проверяем
+  function frame(e) {
+    for (var a = e.parentElement; a && a !== document.body; a = a.parentElement) {
+      var s = getComputedStyle(a);
+      if (s.overflowX === 'auto' || s.overflowX === 'scroll' || s.visibility === 'hidden' || parseFloat(s.opacity) < 0.1) return null;
+      if (s.overflowX !== 'visible' || !clear(s.backgroundColor) || s.backgroundImage !== 'none' || parseFloat(s.borderRightWidth) > 0) return a;
+      var p = a.parentElement, ps = p && getComputedStyle(p);   // ячейка сетки из нескольких колонок: дальше соседняя колонка
+      if (ps && ps.display.indexOf('grid') >= 0 && ps.gridTemplateColumns.split(' ').length > 1) return a;
+      if (ps && ps.display.indexOf('flex') >= 0 && ps.flexDirection.indexOf('row') === 0 && p.children.length > 1) return a;
+    }
+    return null;
+  }
+  function fit() {
+    var all = document.body ? document.body.getElementsByTagName('*') : [];
+    for (var i = 0; i < all.length; i++) {
+      var e = all[i];
+      if (SKIP.test(e.tagName)) continue;
+      if (e.classList.contains('ym-hy')) e.classList.remove('ym-hy');   // перепроверяем: место могло появиться
+      var t = false;
+      for (var c = e.firstChild; c; c = c.nextSibling) if (c.nodeType === 3 && /[^\s ]{6,}/.test(c.nodeValue)) { t = true; break; }
+      if (!t) continue;
+      var w = e.clientWidth;
+      if (!w) continue;
+      var s = getComputedStyle(e);
+      if (s.whiteSpace.indexOf('nowrap') >= 0 || s.whiteSpace === 'pre' || s.textOverflow === 'ellipsis' || s.overflowX !== 'visible' ||
+          s.position === 'absolute' || s.position === 'fixed' || s.writingMode.indexOf('vertical') === 0) continue;
+      var over = e.scrollWidth > w + 1;              // слово шире самого элемента
+      if (!over) {                                   // элемент шире своей рамки (колонку сетки раздвинуло слово)
+        var f = frame(e);
+        if (f) {
+          var fr = f.getBoundingClientRect(), fs = getComputedStyle(f), er = e.getBoundingClientRect();
+          over = er.right > fr.right - parseFloat(fs.borderRightWidth) - parseFloat(fs.paddingRight) + 1 && er.left < fr.right;
+        }
+      }
+      if (over) e.classList.add('ym-hy');
+    }
+    if (mo) mo.takeRecords();                        // свои правки классов не считаем
+  }
+  // блоки, которые проявляются при прокрутке, раскрытые панели: проверяем, когда сменился класс
+  // смена классов в кольце моделей и других каруселях (каждые 2 с) не повод пересчитывать всю страницу: из-за этого кольцо подтормаживало
+  var mo = window.MutationObserver ? new MutationObserver(function (rs) {
+    for (var k = 0; k < rs.length; k++) { var t = rs[k].target; if (!(t.closest && t.closest('[data-orb], [data-stage], .marq, .tabbar'))) { clearTimeout(tm); tm = setTimeout(fit, 600); return; } }
+  }) : null;
+  var tm;
+  function later() { clearTimeout(tm); tm = setTimeout(fit, 150); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { fit(); later(); }); else { fit(); later(); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(later);
+  window.addEventListener('load', function () { later(); setTimeout(fit, 1500); });
+  window.addEventListener('resize', later);
+  if (mo) mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'open', 'hidden', 'aria-expanded'], subtree: true });
+  window.ymFit = fit;
+})();

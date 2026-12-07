@@ -1,1 +1,175 @@
-:root{--akN: linear-gradient(150deg, #3C6FD1, #1F3B73);--akG: linear-gradient(150deg, #34D27B, #12A150);--akS: linear-gradient(150deg, #37BBFE, #1E96D3);--akO: linear-gradient(150deg, var(--ak-o1, #3FD9C8), var(--ak-o2, #0E9F94))}html:root body .sl-price span{display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:10px;background:var(--ak-orange-bg, #E4F7F4);color:var(--ak-orange-ink, #0A7268)!important;font-weight:600}html:root body .sl-price span strong{color:var(--ak-orange-ink, #0A7268)!important}html:root body a.cat{position:relative}html:root body a.cat:before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:var(--akN)}html:root body a.cat[href*=rentgen]:before,html:root body a.cat[href*=mikroskop]:before,html:root body a.cat[href*=skaner]:before,html:root body a.cat[href*=tsifrov]:before{background:var(--akS)}html:root body a.cat[href*=avtoklav]:before,html:root body a.cat[href*=steril]:before,html:root body a.cat[href*=kompressor]:before{background:var(--akG)}html:root body a.cat[href*=khirurg]:before,html:root body a.cat[href*=mebel]:before,html:root body a.cat[href*=meditsinsk]:before{background:var(--akO)}html:root body .perks svg{width:40px!important;height:40px!important;padding:9px;border-radius:13px;stroke:#fff!important;background:var(--akS);box-shadow:0 8px 16px -8px #1e96d3}html:root body .perks div:nth-of-type(2) svg{background:var(--akN);box-shadow:0 8px 16px -8px #1f3b73}html:root body .perks div:nth-of-type(3) svg,html:root body .perks div:nth-of-type(4) svg{background:var(--akG);box-shadow:0 8px 16px -8px #12a150}html:root body .perks div:nth-of-type(5) svg,html:root body .perks div:nth-of-type(6) svg{background:var(--akO);box-shadow:0 8px 16px -8px var(--ak-o2, #0E9F94)}html:root body .pv5-top .k,html:root body .pm-card .fx-k{display:inline-block;padding:5px 9px;border-radius:8px;color:#fff!important;background:var(--akO);letter-spacing:.08em}html:root body .pv5-card.c3 .pv5-top .k,html:root body .pm-card:nth-child(3) .fx-k{background:var(--akG)}html:root body .pv5-card.c2 .pv5-top .k{background:#ffffff2e}html:root body .pv5-card.c2 .pr{color:var(--ak-o-lt, #A6EEE5)!important}html:root body .card .badge{border:0!important;color:#fff!important;font-weight:700;padding:4px 8px;border-radius:7px;box-shadow:0 6px 12px -6px #00000059}html:root body .card .badge.hit{background:var(--akO)}html:root body .card .badge.hit:before{content:"★ "}html:root body .card .badge.new{background:var(--akS)}html:root body .card .badge.sale{background:var(--akO)}html:root body .card .badge.sale:before{content:"% "}html:root body .card .lease{display:inline-flex!important;width:fit-content;padding:3px 8px;border-radius:8px;background:var(--ak-orange-bg, #E4F7F4);color:var(--ak-orange-ink, #0A7268)!important;font-weight:600}html:root body .card .lease i{background:var(--akO)!important;color:#fff!important}html:root body .in-kp,html:root body .card .kp[aria-pressed=true]{background:#e8f8ef!important;color:#0b7a3b!important;border-color:#bfe8cf!important}html:root body .svc a>svg{width:40px!important;height:40px!important;padding:9px;border-radius:13px;stroke:#fff!important;color:#fff;background:var(--akG);margin-bottom:8px}html:root body .svc a:nth-child(2)>svg{background:var(--akS)}html:root body .svc a:nth-child(3)>svg{background:var(--akN)}html:root body .svc a:nth-child(4)>svg{background:var(--akS)}html:root body .svc a:nth-child(5)>svg{background:var(--akO)}html:root body .svc a:nth-child(6)>svg{background:var(--akO)}html:root body .svc span{color:var(--ak-o-lt, #A6EEE5)!important}html:root body .tb6 [data-contact] svg{width:52px!important;height:52px!important;padding:14px;margin-top:-26px;border-radius:50%;color:#fff;stroke:#fff;background:var(--akG);box-shadow:0 10px 22px -6px #12a15099,0 0 0 5px #fff}html:root body .tb6 .tb-cnt{background:var(--ak-o2, #0E9F94)!important}html:root body input[type=checkbox]:checked{accent-color:#12A150}html:root body .cx1-acc a.pn{position:relative}html:root body .cx1-acc a.pn:after{content:"";position:absolute;left:0;top:18%;bottom:18%;width:4px;border-radius:0 4px 4px 0;background:var(--akN);z-index:2}html:root body .cx1-acc a.pn:is(:nth-child(2),:nth-child(5),:nth-child(6)):after{background:var(--akS)}html:root body .cx1-acc a.pn:is(:nth-child(3),:nth-child(7)):after{background:var(--akG)}html:root body .hero.full .sl-h{font-family:var(--f, Montserrat, sans-serif);font-weight:800;font-size:3.3rem;letter-spacing:-.03em;line-height:1.02}html:root body .hero.full .sl-h small{font-family:var(--f, Montserrat, sans-serif);font-style:normal;font-weight:500;font-size:1.02rem;line-height:1.45;letter-spacing:0;color:#3a414b}html:root body .hero.full .sl-price b{font-family:var(--f, Montserrat, sans-serif);font-weight:800;font-size:1.75rem;letter-spacing:-.02em}html:root body .dealer-logos img.lr{max-height:none;max-width:100%;height:calc(26px * var(--f, 1));width:auto;object-fit:contain}@container site (max-width: 900px){html:root body .hero.full .sl-h{font-size:2.05rem}html:root body .hero.full .sl-h small{font-size:.86rem;margin-top:8px}html:root body .hero.full .sl-price b{font-size:1.4rem}html:root body .hero .sl-cta{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px;padding-top:4px}html:root body .hero .sl-cta .btn.grad{width:100%}html:root body .dealer-logos img.lr{height:calc(22px * var(--f, 1))}html:root body .cx1 .pn.on{height:318px}html:root body .cx1 .pn.on img{left:auto;right:12px;top:14px;bottom:auto;width:38%;height:96px;object-position:right top}html:root body .cx1 .in2{width:auto;right:18px}html:root body .cx1 .in2>b{max-width:62%;hyphens:manual;-webkit-hyphens:manual}html:root body .cx1 .in2 ul{margin-top:10px}html:root body .cx1 .in2 li b{text-wrap:balance}html:root body .pv5-card>.pv5-top{order:0}html:root body .pv5-card>h3{order:1}html:root body .pv5-card>.pr{order:2}html:root body .pv5-card>.nt{order:3}html:root body .pv5-card>.pv5-ph{order:4;margin:6px 0 4px}html:root body .pv5-card>.inc{order:5}html:root body .pv5-card>.term{order:6}html:root body .pv5-card>.act{order:7}html:root body .pv5-card:after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;border-radius:inherit;background:#0b1730;opacity:calc(var(--k, 0) * .45);pointer-events:none}html:root body #hits .tabs{gap:3px;padding:4px;margin-bottom:14px}html:root body #hits .tabs button{padding:7px 2px;line-height:1.2}html:root body #kitTabs{gap:3px;padding:4px}html:root body #kitTabs button{padding-block:9px;min-height:0}html:root body .kx1-sum{padding:8px var(--gut-r) 8px var(--gut);border-radius:14px 14px 0 0}html:root body .kx1-total{font-size:1.15rem}html:root body .kx1-lease{font-size:.68rem}html:root body .kx1-go{height:40px;padding:0 16px;font-size:.68rem}html:root body #services{margin-top:28px}html:root body .sx4{padding-top:8px}html:root body .sx4-stairs{gap:8px}html:root body .sx4 .stp{margin-left:0;border-radius:16px}html:root body .bx3>img{object-position:24% 60%}html:root body footer.ft{padding-bottom:40px}}@media (max-width: 760px){html:root body #hero.bb-in .hfilm,html:root body #hero.bb-in .film-ch .sl-photo,html:root body #hero.bb-in .slide .sl-photo{aspect-ratio:16 / 10.6!important}html:root body #hero.bb-in>#brandbar{top:calc(var(--bbtop, 250px) - var(--bbh, 54px));background:linear-gradient(180deg,#0c162800 0,#0c162880 40%,#0c1628b3);box-shadow:none}html:root body #hero.bb-in>#brandbar .btab{background:none!important;border:0!important;box-shadow:none!important}html:root body #hero.bb-in>#brandbar .btab:before{color:#ffffffb8!important}html:root body #hero.bb-in>#brandbar .btab[aria-selected=true]:before{color:#fff!important}html:root body #hero.bb-in>#brandbar .btab:after{background:#ffffff4d}html:root body #hero.bb-in>#brandbar .btab .prog{background:#fff!important}html:root body #hero.bb-in .sl-in{padding-top:14px!important}html:root body #hero.bb-in .film-toggle{top:14px!important}}@container site (min-width: 901px){html:root body .hero.full .hero-nav{top:calc(var(--fh) / 2 - 30px);bottom:auto;width:60px;height:60px;border-radius:50%;background:#fffffff0;box-shadow:0 10px 28px #1118272e;color:#1f3b73;transition:transform .2s ease,background .2s ease,color .2s ease}html:root body .hero.full .hero-nav svg{width:28px;height:28px;stroke-width:2}html:root body .hero.full .hero-nav.prev{left:28px;right:auto}html:root body .hero.full .hero-nav.next{right:28px;left:auto}html:root body .hero.full .hero-nav:hover{background:#1f3b73;color:#fff;transform:scale(1.06)}html:root body .hero.full .film-toggle{top:auto;bottom:auto;top:calc(var(--fh) - 150px)}html:root body #hero.bb-over>#brandbar{position:absolute;left:0;right:0;top:calc(var(--fh) - 124px);height:124px;z-index:3;margin:0;padding:0!important;border:0;background:linear-gradient(180deg,#0c162800 0,#0c16288c 45%,#0c1628b8)}html:root body #hero.bb-over>#brandbar .in.bb{height:100%;display:flex;align-items:flex-end;padding-bottom:16px!important}html:root body #hero.bb-over>#brandbar .rail{width:100%;justify-content:center;gap:6px}html:root body #hero.bb-over .btab{height:84px;background:linear-gradient(#ffffff47,#ffffff47) 10px 100% / calc(100% - 20px) 3px no-repeat;border:0;box-shadow:none;transform:none}html:root body #hero.bb-over .btab,html:root body #hero.bb-over .btab *{color:#ffffffb8!important}html:root body #hero.bb-over .btab:before{color:#ffffffb8!important}html:root body #hero.bb-over .btab[aria-selected=true],html:root body #hero.bb-over .btab[aria-selected=true] *,html:root body #hero.bb-over .btab[aria-selected=true]:before{color:#fff!important}html:root body #hero.bb-over .btab .prog{left:10px;right:10px;height:3px;border-radius:2px;background:#fff}html:root body #hero.bb-over .btab .lg img{filter:brightness(0) invert(1);opacity:.8}}html:root body .sl-price .sl-wd{font-style:normal}@media (max-width: 760px){html:root body #hero.bb-in .hfilm,html:root body #hero.bb-in .film-ch .sl-photo,html:root body #hero.bb-in .slide .sl-photo{aspect-ratio:auto!important;height:clamp(66.25vw,calc(100vh - 356px),100vw)!important;height:clamp(66.25vw,calc(100svh - 356px),100vw)!important}html:root body #hero .sl-price{flex-wrap:wrap;gap:4px 10px}html:root body #hero .sl-price b{font-size:min(1.32rem,5.6vw)}html:root body #hero .sl-price span{padding:5px 8px;white-space:nowrap;font-size:min(.86rem,3.5vw)}html:root body #hero .sl-price .sl-wd{display:none}html:root body #hero.bb-in .sl-in{padding-bottom:14px!important}html:root body #hero .sl-cta{align-items:center}html:root body #hero .sl-cta .btn.dark{align-self:center;padding:5px 0 4px!important;line-height:1.2}html:root body #hero.bb-in .film-toggle{width:30px;height:30px;top:12px!important;background:#11182747;color:#fff;box-shadow:none;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:.85}html:root body #hero.bb-in .film-toggle svg{width:14px;height:14px}}
+/* ===== Цветовые акценты: главная (поверх стилей start-7), 04.12.2026 ===== */
+:root { --akN: linear-gradient(150deg, #3C6FD1, #1F3B73); --akG: linear-gradient(150deg, #34D27B, #12A150); --akS: linear-gradient(150deg, #37BBFE, #1E96D3); --akO: linear-gradient(150deg, var(--ak-o1, #3FD9C8), var(--ak-o2, #0E9F94)); }
+
+/* первый экран: лизинг в бирюзовой плашке */
+html:root body .sl-price span { display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 10px; background: var(--ak-orange-bg, #E4F7F4); color: var(--ak-orange-ink, #0A7268) !important; font-weight: 600; }
+html:root body .sl-price span strong { color: var(--ak-orange-ink, #0A7268) !important; }
+
+/* разделы магазина: значок группы цветом */
+html:root body a.cat { position: relative; }
+html:root body a.cat::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 4px; border-radius: 0 4px 4px 0; background: var(--akN); }
+html:root body a.cat[href*="rentgen"]::before, html:root body a.cat[href*="mikroskop"]::before, html:root body a.cat[href*="skaner"]::before, html:root body a.cat[href*="tsifrov"]::before { background: var(--akS); }
+html:root body a.cat[href*="avtoklav"]::before, html:root body a.cat[href*="steril"]::before, html:root body a.cat[href*="kompressor"]::before { background: var(--akG); }
+html:root body a.cat[href*="khirurg"]::before, html:root body a.cat[href*="mebel"]::before, html:root body a.cat[href*="meditsinsk"]::before { background: var(--akO); }
+
+/* преимущества: значки в цветных плитках, как в окне «Связаться» */
+html:root body .perks svg { width: 40px !important; height: 40px !important; padding: 9px; border-radius: 13px; stroke: #fff !important; background: var(--akS); box-shadow: 0 8px 16px -8px #1E96D3; }
+html:root body .perks div:nth-of-type(2) svg { background: var(--akN); box-shadow: 0 8px 16px -8px #1F3B73; }
+html:root body .perks div:nth-of-type(3) svg, html:root body .perks div:nth-of-type(4) svg { background: var(--akG); box-shadow: 0 8px 16px -8px #12A150; }
+html:root body .perks div:nth-of-type(5) svg, html:root body .perks div:nth-of-type(6) svg { background: var(--akO); box-shadow: 0 8px 16px -8px var(--ak-o2, #0E9F94); }
+
+/* акции: метка карточки цветной капсулой */
+html:root body .pv5-top .k, html:root body .pm-card .fx-k { display: inline-block; padding: 5px 9px; border-radius: 8px; color: #fff !important; background: var(--akO); letter-spacing: .08em; }
+html:root body .pv5-card.c3 .pv5-top .k, html:root body .pm-card:nth-child(3) .fx-k { background: var(--akG); }
+html:root body .pv5-card.c2 .pv5-top .k { background: rgba(255, 255, 255, .18); }
+html:root body .pv5-card.c2 .pr { color: var(--ak-o-lt, #A6EEE5) !important; }
+
+/* карточки хитов: бейджи и лизинг */
+html:root body .card .badge { border: 0 !important; color: #fff !important; font-weight: 700; padding: 4px 8px; border-radius: 7px; box-shadow: 0 6px 12px -6px rgba(0, 0, 0, .35); }
+html:root body .card .badge.hit { background: var(--akO); }
+html:root body .card .badge.hit::before { content: "★ "; }
+html:root body .card .badge.new { background: var(--akS); }
+html:root body .card .badge.sale { background: var(--akO); }
+html:root body .card .badge.sale::before { content: "% "; }
+html:root body .card .lease { display: inline-flex !important; width: fit-content; padding: 3px 8px; border-radius: 8px; background: var(--ak-orange-bg, #E4F7F4); color: var(--ak-orange-ink, #0A7268) !important; font-weight: 600; }
+html:root body .card .lease i { background: var(--akO) !important; color: #fff !important; }
+html:root body .in-kp, html:root body .card .kp[aria-pressed="true"] { background: #E8F8EF !important; color: #0B7A3B !important; border-color: #BFE8CF !important; }
+
+/* услуги на тёмной полосе: цветной значок у каждой */
+html:root body .svc a > svg { width: 40px !important; height: 40px !important; padding: 9px; border-radius: 13px; stroke: #fff !important; color: #fff; background: var(--akG); margin-bottom: 8px; }
+html:root body .svc a:nth-child(2) > svg { background: var(--akS); }
+html:root body .svc a:nth-child(3) > svg { background: var(--akN); }
+html:root body .svc a:nth-child(4) > svg { background: var(--akS); }
+html:root body .svc a:nth-child(5) > svg { background: var(--akO); }
+html:root body .svc a:nth-child(6) > svg { background: var(--akO); }
+html:root body .svc span { color: var(--ak-o-lt, #A6EEE5) !important; }
+
+/* нижняя панель: «Связаться» круглой зелёной кнопкой, счётчик КП оранжевый */
+html:root body .tb6 [data-contact] svg { width: 52px !important; height: 52px !important; padding: 14px; margin-top: -26px; border-radius: 50%; color: #fff; stroke: #fff; background: var(--akG); box-shadow: 0 10px 22px -6px rgba(18, 161, 80, .6), 0 0 0 5px #fff; }
+html:root body .tb6 .tb-cnt { background: var(--ak-o2, #0E9F94) !important; }
+
+/* формы: отмеченные галочки зелёные */
+html:root body input[type=checkbox]:checked { accent-color: #12A150; }
+
+/* разделы на телефоне (полосы-аккордеон): цветная метка группы у названия */
+html:root body .cx1-acc a.pn { position: relative; }
+html:root body .cx1-acc a.pn::after { content: ""; position: absolute; left: 0; top: 18%; bottom: 18%; width: 4px; border-radius: 0 4px 4px 0; background: var(--akN); z-index: 2; }
+html:root body .cx1-acc a.pn:is(:nth-child(2), :nth-child(5), :nth-child(6))::after { background: var(--akS); }
+html:root body .cx1-acc a.pn:is(:nth-child(3), :nth-child(7))::after { background: var(--akG); }
+
+/* ===== Полировка главной по проверке с iPhone, 04.12.2026 ===== */
+
+/* первый экран: название и цена основным шрифтом сайта (без антиквы) */
+html:root body .hero.full .sl-h { font-family: var(--f, Montserrat, sans-serif); font-weight: 800; font-size: 3.3rem; letter-spacing: -0.03em; line-height: 1.02; }
+html:root body .hero.full .sl-h small { font-family: var(--f, Montserrat, sans-serif); font-style: normal; font-weight: 500; font-size: 1.02rem; line-height: 1.45; letter-spacing: 0; color: #3A414B; }
+html:root body .hero.full .sl-price b { font-family: var(--f, Montserrat, sans-serif); font-weight: 800; font-size: 1.75rem; letter-spacing: -0.02em; }
+
+/* бренды: логотипы обрезаны по краю картинки и выровнены по зрительной площади (--f из разметки) */
+html:root body .dealer-logos img.lr { max-height: none; max-width: 100%; height: calc(26px * var(--f, 1)); width: auto; object-fit: contain; }
+
+@container site (max-width: 900px) {
+  /* первый экран: кнопки «Получить КП» и «Все модели» видны над нижним меню */
+  html:root body .hero.full .sl-h { font-size: 2.05rem; }
+  html:root body .hero.full .sl-h small { font-size: 0.86rem; margin-top: 8px; }
+  html:root body .hero.full .sl-price b { font-size: 1.4rem; }
+  html:root body .hero .sl-cta { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 18px; padding-top: 4px; }
+  html:root body .hero .sl-cta .btn.grad { width: 100%; }
+
+  /* бренды */
+  html:root body .dealer-logos img.lr { height: calc(22px * var(--f, 1)); }
+
+  /* каталог: фото раздела справа вверху, список моделей во всю ширину, длинные названия не наезжают */
+  html:root body .cx1 .pn.on { height: 318px; }
+  html:root body .cx1 .pn.on img { left: auto; right: 12px; top: 14px; bottom: auto; width: 38%; height: 96px; object-position: right top; }
+  html:root body .cx1 .in2 { width: auto; right: 18px; }
+  html:root body .cx1 .in2 > b { max-width: 62%; hyphens: manual; -webkit-hyphens: manual; }
+  html:root body .cx1 .in2 ul { margin-top: 10px; }
+  html:root body .cx1 .in2 li b { text-wrap: balance; }
+
+  /* акции: цена сразу под названием, поэтому видна целиком, пока следующая карточка наезжает; нижняя карточка темнеет */
+  html:root body .pv5-card > .pv5-top { order: 0; }
+  html:root body .pv5-card > h3 { order: 1; }
+  html:root body .pv5-card > .pr { order: 2; }
+  html:root body .pv5-card > .nt { order: 3; }
+  html:root body .pv5-card > .pv5-ph { order: 4; margin: 6px 0 4px; }
+  html:root body .pv5-card > .inc { order: 5; }
+  html:root body .pv5-card > .term { order: 6; }
+  html:root body .pv5-card > .act { order: 7; }
+  html:root body .pv5-card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: #0B1730; opacity: calc(var(--k, 0) * .45); pointer-events: none; }
+
+  /* хиты: вкладки той же сеткой, но ниже: строки по 30 px вместо 42 */
+  html:root body #hits .tabs { gap: 3px; padding: 4px; margin-bottom: 14px; }
+  html:root body #hits .tabs button { padding: 7px 2px; line-height: 1.2; }
+  /* оснащение: вкладки кабинетов так же ниже */
+  html:root body #kitTabs { gap: 3px; padding: 4px; }
+  html:root body #kitTabs button { padding-block: 9px; min-height: 0; }
+
+  /* «Собрать свой»: итог компактной строкой над нижним меню */
+  html:root body .kx1-sum { padding: 8px var(--gut-r) 8px var(--gut); border-radius: 14px 14px 0 0; }
+  html:root body .kx1-total { font-size: 1.15rem; }
+  html:root body .kx1-lease { font-size: 0.68rem; }
+  html:root body .kx1-go { height: 40px; padding: 0 16px; font-size: 0.68rem; }
+
+  /* услуги: на телефоне ровный столбик вместо лесенки */
+  html:root body #services { margin-top: 28px; }
+  html:root body .sx4 { padding-top: 8px; }
+  html:root body .sx4-stairs { gap: 8px; }
+  html:root body .sx4 .stp { margin-left: 0; border-radius: 16px; }
+
+  /* «Клиника под ключ»: в кадре кресло, без обрезанной вывески на мониторе */
+  html:root body .bx3 > img { object-position: 24% 60%; }
+
+  /* подвал: последняя строка не прячется под кнопкой звонка */
+  html:root body footer.ft { padding-bottom: 40px; }
+}
+
+/* первый экран на телефоне (Илья 04.12.2026): кадр крупнее, вкладки брендов лежат поверх низа видео, цена и кнопки остаются на первом экране */
+@media (max-width: 760px) {
+  html:root body #hero.bb-in .hfilm, html:root body #hero.bb-in .film-ch .sl-photo, html:root body #hero.bb-in .slide .sl-photo { aspect-ratio: 16 / 10.6 !important; }
+  html:root body #hero.bb-in > #brandbar { top: calc(var(--bbtop, 250px) - var(--bbh, 54px)); background: linear-gradient(180deg, rgba(12, 22, 40, 0) 0, rgba(12, 22, 40, .5) 40%, rgba(12, 22, 40, .7) 100%); box-shadow: none; }
+  html:root body #hero.bb-in > #brandbar .btab { background: none !important; border: 0 !important; box-shadow: none !important; }
+  html:root body #hero.bb-in > #brandbar .btab::before { color: rgba(255, 255, 255, .72) !important; }
+  html:root body #hero.bb-in > #brandbar .btab[aria-selected="true"]::before { color: #fff !important; }
+  html:root body #hero.bb-in > #brandbar .btab::after { background: rgba(255, 255, 255, .3); }
+  html:root body #hero.bb-in > #brandbar .btab .prog { background: #fff !important; }
+  html:root body #hero.bb-in .sl-in { padding-top: 14px !important; }
+  html:root body #hero.bb-in .film-toggle { top: 14px !important; }
+}
+
+/* ===== Первый экран на компьютере: кадр прежней высоты, листание видно сразу (Илья 04.12.2026) ===== */
+@container site (min-width: 901px) {
+  /* крупные стрелки по бокам кадра, по центру высоты */
+  html:root body .hero.full .hero-nav { top: calc(var(--fh) / 2 - 30px); bottom: auto; width: 60px; height: 60px; border-radius: 50%; background: rgba(255, 255, 255, .94); box-shadow: 0 10px 28px rgba(17, 24, 39, .18); color: #1F3B73; transition: transform .2s ease, background .2s ease, color .2s ease; }
+  html:root body .hero.full .hero-nav svg { width: 28px; height: 28px; stroke-width: 2; }
+  html:root body .hero.full .hero-nav.prev { left: 28px; right: auto; }
+  html:root body .hero.full .hero-nav.next { right: 28px; left: auto; }
+  html:root body .hero.full .hero-nav:hover { background: #1F3B73; color: #fff; transform: scale(1.06); }
+  html:root body .hero.full .film-toggle { top: auto; bottom: auto; top: calc(var(--fh) - 150px); }
+
+  /* вкладки брендов поверх низа видео, на затемнённой полосе (скрипт кладёт #brandbar в #hero и ставит .bb-over) */
+  html:root body #hero.bb-over > #brandbar { position: absolute; left: 0; right: 0; top: calc(var(--fh) - 124px); height: 124px; z-index: 3; margin: 0; padding: 0 !important; border: 0; background: linear-gradient(180deg, rgba(12, 22, 40, 0) 0, rgba(12, 22, 40, .55) 45%, rgba(12, 22, 40, .72) 100%); }
+  html:root body #hero.bb-over > #brandbar .in.bb { height: 100%; display: flex; align-items: flex-end; padding-bottom: 16px !important; }
+  html:root body #hero.bb-over > #brandbar .rail { width: 100%; justify-content: center; gap: 6px; }
+  html:root body #hero.bb-over .btab { height: 84px; background: linear-gradient(rgba(255, 255, 255, .28), rgba(255, 255, 255, .28)) 10px 100% / calc(100% - 20px) 3px no-repeat; border: 0; box-shadow: none; transform: none; }
+  html:root body #hero.bb-over .btab, html:root body #hero.bb-over .btab * { color: rgba(255, 255, 255, .72) !important; }
+  html:root body #hero.bb-over .btab::before { color: rgba(255, 255, 255, .72) !important; }
+  html:root body #hero.bb-over .btab[aria-selected="true"], html:root body #hero.bb-over .btab[aria-selected="true"] *, html:root body #hero.bb-over .btab[aria-selected="true"]::before { color: #fff !important; }
+  html:root body #hero.bb-over .btab .prog { left: 10px; right: 10px; height: 3px; border-radius: 2px; background: #fff; }
+  html:root body #hero.bb-over .btab .lg img { filter: brightness(0) invert(1); opacity: .8; }
+}
+
+/* 04.12.2026 (Илья, снимок с iPhone): на телефоне под кнопками первого экрана не остаётся белой полосы, это место отдано видео; «Все модели» по центру тёмной кнопки; пауза меньше и полупрозрачная */
+html:root body .sl-price .sl-wd { font-style: normal; }
+@media (max-width: 760px) {
+  /* кадр по высоте экрана (svh, стабильно при прокрутке): первый экран заканчивается кнопками «Получить КП», следующий блок уходит за нижнюю панель (Илья, 04.12.2026) */
+  html:root body #hero.bb-in .hfilm, html:root body #hero.bb-in .film-ch .sl-photo, html:root body #hero.bb-in .slide .sl-photo { aspect-ratio: auto !important; height: clamp(66.25vw, calc(100vh - 356px), 100vw) !important; height: clamp(66.25vw, calc(100svh - 356px), 100vw) !important; }
+  html:root body #hero .sl-price { flex-wrap: wrap; gap: 4px 10px; }
+  html:root body #hero .sl-price b { font-size: min(1.32rem, 5.6vw); }
+  html:root body #hero .sl-price span { padding: 5px 8px; white-space: nowrap; font-size: min(.86rem, 3.5vw); }
+  html:root body #hero .sl-price .sl-wd { display: none; }
+  html:root body #hero.bb-in .sl-in { padding-bottom: 14px !important; }
+  html:root body #hero .sl-cta { align-items: center; }
+  html:root body #hero .sl-cta .btn.dark { align-self: center; padding: 5px 0 4px !important; line-height: 1.2; }
+  html:root body #hero.bb-in .film-toggle { width: 30px; height: 30px; top: 12px !important; background: rgba(17, 24, 39, .28); color: #fff; box-shadow: none; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); opacity: .85; }
+  html:root body #hero.bb-in .film-toggle svg { width: 14px; height: 14px; }
+}
